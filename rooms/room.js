@@ -104,7 +104,7 @@ app.addEventListener('submit',e=>{
  if(k==='save')return save(p.body,false);
  if(k==='new'||k==='join'){const v=await rpc(k,p);catalog=await rpc('home');return open(v.room)}
  if(!room?.host)return;
- if(k==='session'){if(!check())return;const v=await rpc('session',{...ctx(),...p});await open(room.id,v.meeting);say('회차를 추가했어요.')}
+ if(k==='session'){if(app.querySelector('[data-kind=attendance][data-dirty=yes]')&&!check())return;const v=await rpc('session',{...ctx(),...p});await open(room.id,v.meeting);say('회차를 추가했어요.')}
  if(k==='attendance'){const v=await rpc(k,{...ctx(),...p});f.elements.revision.value=v.revision;f.dataset.dirty='';dirty=!!app.querySelector('[data-dirty="yes"]');say('출석과 메모를 저장했어요.')}
  })
 });
