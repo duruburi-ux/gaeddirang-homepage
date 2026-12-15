@@ -1,0 +1,163 @@
+// All day/time comparisons use Seoul time, including on phones at overseas fairs.
+const seoulStamp=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,16)
+const seoulDay=()=>seoulStamp().slice(0,10)
+const eventTabs=['events','upcoming','running','past']
+const calendarLabel=()=>l('모임 달력','カレンダー','Calendar')
+const eventTabName=id=>({
+ events:l('신청 가능','受付中','Open'),upcoming:l('예정','開催予定','Upcoming'),
+ running:l('진행 중','開催中','Ongoing'),past:l('지난 프로그램','過去の会','Past')
+})[id]
+const programSource=i=>GaeddirangContent.programs.find(p=>p.slug===catalog.events[i].slug)
+const sessionEnd=s=>s.date+'T'+(s.end||'23:59')
+const dateShort=date=>new Date(date+'T00:00:00Z').toLocaleDateString(['ko-KR','ja-JP','en-GB'][lang],{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'})
+function closureMessage(long=false){
+ const [first,last]=catalog.visit.closed
+ if(seoulDay()>last)return ''
+ const a=first.slice(5).replace('-','.'),b=last.slice(-2)
+ return long?l('12월 17·18일은 쉬고 19일 오후 1시에 다시 열어요.','12月17・18日は臨時休業です。19日の13時に営業を再開します。','Closed 17–18 December. We reopen at 1 pm on 19 December.'):
+  l(a+'–'+b+' 임시 휴무','12/17・18 臨時休業','Closed 17–18 Dec')
+}
+function nextSession(i,now=seoulStamp()){
+ return catalog.events[i].sessions.find(s=>sessionEnd(s)>now)
+}
+function eventState(i,now=seoulStamp()){
+ const e=catalog.events[i],p=programSource(i),next=nextSession(i,now)
+ if(!next)return 'past'
+ const started=now>=e.sessions[0].date+'T'+e.sessions[0].start
+ if(started&&(e.feeBasis==='full_series'||now>=e.sessions.at(-1).date+'T'+e.sessions.at(-1).start))return 'running'
+ // A published session or a booking link alone does not prove open registration.
+ if(p?.is_open && p.registration_verified_on<=now.slice(0,10)&&p.registration_verified_until>=now.slice(0,10))return 'events'
+ return 'upcoming'
+}
+function orderedEvents(state){
+ const list=catalog.events.map((_,i)=>i).filter(i=>eventState(i)===state)
+ const date=i=>nextSession(i)?.date||catalog.events[i].sessions.at(-1).date
+ return list.sort((a,b)=>date(a).localeCompare(date(b))*(state==='past'?-1:1))
+}
+const preferredTab=()=>eventTabs.find(t=>orderedEvents(t).length)||'upcoming'
+function dateTime(s){return [s.start,s.end].filter(Boolean).join('–')}
+const feeText=i=>{
+ const e=catalog.events[i],n=e.sessions.length
+ return (e.feeBasis==='full_series'?l(n+'회 전체', '全'+n+'回',n+' sessions'):l('1회','1回','Per visit'))+' · '+money(e)
+}
+function frontMeetings(){
+ const order=['events','upcoming','running'].flatMap(orderedEvents)
+ const headline=l('책공방 모임','工房の集まり','Events')
+ const rows=order.slice(0,3).map(i=>{
+  const e=catalog.events[i],s=nextSession(i),dow=new Date(s.date+'T00:00:00Z').getUTCDay()
+  const day=l('일월화수목금토'[dow],'日月火水木金土'[dow],['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow])
+  const shortPlace=i===0?l('온라인','オンライン','Online'):i===1||i===5?l('온라인 + 책공방','オンラインと書店','Online + shop'):txt(s.place)
+  const price=i===3?l('1회 ','1回 ','Per visit ')+money(e):money(e)
+  const start=s.date.slice(5).replace('-','.')
+  return buttons('event'+i,`<time datetime="${s.date}">${start} <i>${day}</i></time>
+   <b>${txt(e.title)}<small>${s.start} · ${shortPlace} · ${price}</small></b>
+   <span>${eventTabName(eventState(i))}<i>›</i></span>`,'eventline')
+ }).join('')
+ return `<section class="ourdates">
+  <div class="sectionhead"><h2>${icontext('cal',headline)}</h2>
+   <div class="agendaLinks">${buttons('calendar',l('달력 보기','カレンダー','Calendar'),'calLink')}${buttons('events',l('전체 일정','一覧','All events')+' →')}</div></div>
+  ${rows||buttons('past',l('새 일정이 정해지면 여기에 알려드릴게요. 지난 프로그램 보기 →','新しい日程は決まり次第お知らせします。過去の会を見る →','More dates to come. Browse past events →'),'emptyEvents')}
+ </section>`
+}
+function eventsList(act){
+ const visible=eventTabs.filter(id=>id!=='running'||orderedEvents('running').length||id===act)
+ const ids=orderedEvents(act)
+ const rows=ids.map(i=>{
+  const e=catalog.events[i]
+  return go('event'+i,`<div><strong>${txt(e.title)}</strong>
+   <span>${txt(e.date)}</span><small>${txt(e.intro)}</small>
+   <b>${feeText(i)}</b></div><i aria-hidden="true">›</i>`,'eventitem')
+ }).join('')
+ const previous=act==='past'?catalog.past.map((t,i)=>`<p class="old">${txt(t)}${i===0?l(' · 12월 6일·9일',' · 12月6日・9日',' · 6 & 9 Dec'):''}${lang?'<small lang="ko">'+t[0]+'</small>':''}</p>`).join(''):''
+ const none=l('현재 신청이 확인된 모임이 없어요.','現在、受付を確認できた会はありません。','No events are currently confirmed open.')
+ const notice=act==='events'?l('추가 신청은 책공방 인스타그램으로 문의해 주세요. 잔여석은 네이버 예약에서 확인할 수 있어요.','追加のお申し込みは書店のInstagramへ。空席はNAVER予約でご確認ください。','Check Naver for seats or message the bookshop on Instagram about joining.'):
+  act==='upcoming'?l('일정이 정해진 모임이에요. 접수 여부는 각 모임의 네이버 예약에서 확인해 주세요.','日程が決まっている会です。受付状況は各会のNAVER予約でご確認ください。','Dates are confirmed. Check Naver for current availability.'):
+  act==='running'?l('중간 참여는 책공방에 먼저 문의해 주세요.','途中参加は書店にご相談ください。','Ask us about joining a group already in progress.'):''
+ return `<div class="scheduleTools"><b>${l('한국 시간','韓国時間','Korea time')} · KST</b>${go('calendar',icontext('cal',calendarLabel()),'calLink')}</div>
+  ${tabs(visible.map(t=>[t,eventTabName(t)]),act)}
+  ${!rows&&!previous?'<p class="emptyEvents">'+(act==='events'?none:l('새 일정이 정해지면 알려드릴게요.','次回の日程は決まり次第お知らせします。','We’ll post new dates here.'))+'</p>':''}
+  ${rows}${previous}
+  ${rows&&notice?'<p class="compact">'+notice+'</p>':''}
+  ${act!=='past'?'<div class="shopInfo">'+external(catalog.visit.dm,dmLabel(),'touch')+external(catalog.visit.booking,bookingLabel(),'touch')+'</div>':''}`
+}
+function eventDetail(i){
+ const e=catalog.events[i],p=programSource(i),state=eventState(i)
+ const last=state==='past',ongoing=state==='running'
+ const next=chosenSession(i,visitDate)
+ const pickOne=e.feeBasis==='per_visit'&&e.sessions.length>1
+ const dates=pickOne&&!last?'<div class="dayChoice"><b>'+l('참여할 날짜','参加日','Choose a date')+'</b>'+
+   e.sessions.map(s=>'<button class="key '+(s===next?'green':'')+'" type="button" data-act="pickDay:'+s.date+'" aria-pressed="'+(s===next)+'" '+(s.date+'T'+s.start<=seoulStamp()?'disabled':'')+'>'+dateShort(s.date)+'</button>').join('')+'</div>':''
+ let href=p?.apply_url
+ if(e.feeBasis==='per_visit'&&next&&href)href=href.replace(/startDate=[\d-]+/,'startDate='+next.date)
+ if(pickOne&&next&&next.date+'T'+next.start<=seoulStamp())href=''
+ const dayRows=e.sessions.map((s,n)=>`<li class="${sessionEnd(s)<=seoulStamp()?'finished':''}">
+   <span>${e.feeBasis==='full_series'?'<b>'+String(n+1).padStart(2,'0')+'</b>':''}<time datetime="${s.date}T${s.start}:00+09:00">${dateShort(s.date)}</time></span>
+   <span>${dateTime(s)}</span><span>${txt(s.place)}</span></li>`).join('')
+ const current=state==='events'
+ const status=last?l('종료된 모임입니다.','この会は終了しました。','This event has ended.'):
+  ongoing?l('진행 중인 모임입니다. 추가 참여는 책공방에 문의해 주세요.','開催中です。途中参加は書店にご相談ください。','Already underway. Ask us about joining.'):
+  current?l('추가 신청은 책공방에 DM으로 문의해 주세요. 잔여석은 네이버 예약에서 확인해 주세요.','追加のお申し込みは書店のInstagramへ。空席はNAVER予約でご確認ください。','Message the shop about joining. Check Naver for seats.'):
+  l('일정이 확정된 모임입니다. 현재 접수 여부는 네이버 예약에서 확인해 주세요.','日程は確定しています。受付状況はNAVER予約でご確認ください。','The dates are confirmed. Check Naver for availability.')
+ const call=last?'':`<div class="subgroup actionsForEvent">
+   ${href&&!ongoing?external(href,bookingLabel(),'key green reserve'):''}
+   ${external(catalog.visit.dm,dmLabel(),'key ask')}
+ </div>`
+ const how=i===0?`<blockquote>“${txt(prompts[0])}”</blockquote>
+   <p>${txt(e.detail)}</p>${writingSteps()}
+   <p>${l('숙제도, 첨삭도, 원고 공개도 모두 선택이에요.','宿題、添削、作品の共有はすべて自由です。','Homework, feedback and sharing are optional.')}</p>`:'<p>'+txt(e.detail)+'</p>'
+ const location=e.sessions.some(s=>s.place[0]==='책공방')?go('visit',icontext('pin',label('visit')),'touch'):''
+ return `<article class="eventdetail">
+   <div class="eventMeta">${eventTabName(state)} · ${l('진행','進行','With')} ${txt(e.host)}</div>
+   <h3>${txt(e.title)}</h3><p class="intro">${txt(e.intro)}</p>
+   <div class="eventFacts"><strong>${feeText(i)}</strong><p>${txt(e.date)}</p></div>
+   ${dates}${call}<p class="compact">${status}</p>
+   <h4>${l('이런 분과 함께해요','こんな方に','Who it’s for')}</h4><p>${txt(e.forWhom)}</p>
+   <h4>${l('함께 하는 일','当日の流れ','What we’ll do')}</h4>${how}
+   <h4>${l('일정과 장소','日程と会場','Dates & places')} · KST</h4><ul class="sessionList">${dayRows}</ul>
+   ${!last?go('ics',icontext('cal',l('내 캘린더에 저장','予定を保存','Save to calendar'))+' (.ics)','touch saveMeeting'):''}
+   <div class="shopInfo">${go('calendar',icontext('cal',calendarLabel()),'touch')}${location}
+   ${i===0?go('write',icontext('pencil',label('write')),'touch'):''}${go('eventList',meetingLabel()+'　›','touch')}</div>
+ </article>`
+}
+
+// Dates sold separately must keep the selected session, including after a language change.
+function chosenSession(i,day,now=seoulStamp()){
+ const options=catalog.events[i].sessions.filter(s=>s.date+'T'+s.start>now)
+ return options.find(s=>s.date===day)||options[0]||nextSession(i,now)
+}
+function calendarFile(i,day,now=seoulStamp()){
+ const e=catalog.events[i]
+ const dates=e.feeBasis==='full_series'?e.sessions:[chosenSession(i,day,now)]
+ const utc=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
+ const field=v=>v.replace(/([\\,;])/g,'\\$1').replace(/\r?\n/g,'\\n')
+ // Fold by UTF-8 bytes to avoid breaking Korean or Japanese characters.
+ const encoder=new TextEncoder()
+ function fold(line){
+  let bytes=0,value=''
+  for(const c of line){
+   const size=encoder.encode(c).length
+   if(bytes+size>75){value+='\r\n ';bytes=1}
+   value+=c;bytes+=size
+  }
+  return value
+ }
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gaeddirang//Dongtan Bookshop//EN','CALSCALE:GREGORIAN']
+ for(const s of dates){
+  if(!s||sessionEnd(s)<=now)continue
+  const time=t=>utc(new Date(s.date+'T'+t+':00+09:00'))
+  const where=s.place[0]==='책공방'?txt(s.place)+' · 동탄대로5길 21 라크몽 B동 2층 W241호':txt(s.place)
+  lines.push('BEGIN:VEVENT','UID:'+e.slug+'-'+s.date+'@gaeddirang.com','DTSTAMP:'+utc(new Date()),'DTSTART:'+time(s.start))
+  if(s.end)lines.push('DTEND:'+time(s.end))
+  lines.push('SUMMARY:'+field(txt(e.title)),'LOCATION:'+field(where),
+   'URL:https://gaeddirang.com/#home/'+languages[lang]+'/'+e.slug+(e.feeBasis==='per_visit'&&e.sessions.length>1?'/'+s.date:''),'END:VEVENT')
+ }
+ return lines.concat('END:VCALENDAR','').map(fold).join('\r\n')
+}
+function downloadCalendar(i){
+ const file=new Blob([calendarFile(i,visitDate)],{type:'text/calendar;charset=utf-8'})
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file)
+ a.download=catalog.events[i].slug+'.ics'
+ document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+}

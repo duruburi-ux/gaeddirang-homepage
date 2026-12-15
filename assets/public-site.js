@@ -15,6 +15,7 @@
   function programStatus(program, today = seoulDate()) {
     if (program.end_date && program.end_date < today) return 'ended';
     if (program.is_open === false) return 'closed';
+    if (program.registration_verified_on && program.registration_verified_on > today) return 'upcoming';
     if (program.registration_start && program.registration_start > today) return 'upcoming';
     if (program.registration_end && program.registration_end < today) return 'closed';
     if (program.schedule_needs_confirmation) return 'schedule_check';
@@ -34,11 +35,24 @@
       schedule_check: ['일정·장소 확인 중', '일정 확인 필요', '공식 일정 확인하기'],
       check_required: ['모집 상태 확인 필요', '공식 안내 확인', '공식 모집 안내 확인하기']
     };
+    if (status === 'ended') {
+      program = { ...program, apply_url: '', benefit: String(program.benefit || '').split('중간 합류')[0] };
+    } else if (program.session_dates?.length && program.apply_url?.includes('startDate=')) {
+      const next = program.session_dates.find(date => date >= today);
+      if (next) program = { ...program, apply_url: program.apply_url.replace(/startDate=[0-9-]+/, 'startDate=' + next) };
+    }
     if (status === 'open') return { ...program, status };
     const [badge_type, stat2_value, apply_label] = labels[status];
     return { ...program, status, is_open: false, badge_type, stat2_label: '상태', stat2_value, apply_label,
       time_info: status === 'ended' ? String(program.time_info || '').split('<br>')[0] + '<br>지난 회차의 일정입니다. 다음 회차는 공식 안내를 확인해 주세요.' : program.time_info,
       price: status === 'ended' && program.price ? `지난 회차: ${program.price}` : program.price };
+  }
+  function programGroup(program, today = seoulDate()) {
+    const state = programStatus(program, today);
+    if (state === 'ended') return 'past';
+    if (state === 'open') return 'open';
+    if (program.start_date <= today && !program.session_dates?.length) return 'running';
+    return 'upcoming';
   }
   function noticeDate(notice) {
     const value = String(notice.published_on || notice.created_at || '');
@@ -64,5 +78,5 @@
     const shipping = subtotal > 0 && subtotal < 30000 ? 3400 : 0;
     return { subtotal, shipping, estimatedTotal: subtotal + shipping };
   }
-  return { BOOK_SLUGS, seoulDate, programStatus, programForDisplay, noticeDate, mergeNotices, bookShareUrl, shippingEstimate };
+  return { BOOK_SLUGS, seoulDate, programStatus, programGroup, programForDisplay, noticeDate, mergeNotices, bookShareUrl, shippingEstimate };
 });

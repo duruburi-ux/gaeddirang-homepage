@@ -1,0 +1,106 @@
+a{color:inherit}
+a:focus-visible{outline:3px solid #0073bd;outline-offset:3px}
+.key,.touch,.social{text-decoration:none}
+.touch:hover,.social:hover,.connections button:hover{text-decoration:underline;text-underline-offset:4px}
+#page .subgroup a.key{white-space:normal;flex:auto;text-align:center}
+#page .purchase{margin-top:10px}
+#page .key.buy{color:#663a20;background:#ffedbb}
+#page .mailActions{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;margin-block:6px}
+.originalRoom{border-top:1px dashed #c49258;margin:15px auto 0;padding-top:5px}
+.originalRoom p{font-size:13px;color:#744b32}
+.press .imprint{margin:24px var(--marg) 0;border-top:1px solid #d7b575;text-align:center;padding:14px 0 24px}
+.press .connections,.imprint .moreLinks{display:flex;justify-content:center;align-items:center;gap:0 24px;flex-wrap:wrap}
+.imprint .connections a,.imprint .connections button,.imprint .moreLinks a{display:flex;align-items:center;color:#215c45;padding-block:5px;font:700 14px/1.55 'Noto Sans CJK KR',sans-serif;min-height:40px}
+.imprint summary{cursor:pointer;padding:8px;margin:auto;max-width:max-content}
+.imprint p{margin:8px auto;line-height:1.7}
+.imprint small{font:600 12px/1.7 sans-serif;display:block;margin-top:10px}
+.press .agendaLinks{display:flex;gap:clamp(8px,1.25vw,20px);align-items:center}
+.calLink,.press .sectionhead .calLink{display:inline-flex;align-items:center;min-height:40px;background:#faecc4;border:1px solid #c9985f;box-shadow:0 2px #c59b65;color:#633913;padding:4px 12px;border-radius:8px;font:700 14px/1.45 var(--pix);gap:7px}
+.press .calLink:hover{background:#fbe1a8;text-decoration:none;transform:translateY(-1px)}
+.press .eventline{min-height:clamp(71px,5.34vw,104px);padding:9px 0}
+.press .eventline small{display:block;color:#77553c;font:500 clamp(12px,.94vw,16px)/1.5 'Noto Sans CJK KR',sans-serif;margin-top:4px}
+.press .eventline span{font-size:clamp(13px,1vw,17px)}
+.press .eventline b{line-height:1.44}
+.press .eventline time{white-space:nowrap;letter-spacing:-.045em}
+#page .eventitem{padding:18px 0}
+#page .eventitem i{color:#865023}
+#page .eventitem small{display:block;margin:7px 0;line-height:1.58;font-size:14px;color:#634832;text-wrap:pretty}
+#page .eventitem strong{color:#20583c;font-size:18px}
+#page .eventitem b{font-size:14px;color:#904718}
+#page .eventitem:hover{background:#ffedc68a}
+#page .eventitem:focus-visible{outline-offset:0}
+#page .scheduleTools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:16px}
+#page .scheduleTools b{color:#795134;font-size:14px}
+#page .eventdetail h3{font-size:clamp(20px,2.15vw,28px);line-height:1.45;margin:6px 0 10px;letter-spacing:-.03em}
+#page .eventdetail h4{font:700 17px/1.45 var(--pix);margin:21px 0 5px;color:#235a43}
+#page .eventdetail .eventMeta{font-size:14px;font-weight:700;color:#8e4b22}
+#page .eventdetail .intro{font-weight:600;text-wrap:pretty}
+#page .eventdetail blockquote{margin:13px 0;padding:14px 18px;background:#fffdf1;border:1px solid #d9b579;border-left:4px solid #3a7659;border-radius:4px;font-weight:700;color:#1e5c40}
+#page .eventFacts{margin:15px 0 0;padding:12px 16px;background:#faeabe;border:1px solid #c69856;border-radius:8px}
+#page .eventFacts p{margin-top:3px;font-size:15px}
+#page .eventFacts strong{color:#16583d}
+#page .eventdetail .compact{font-size:14px}
+#page .eventdetail .shopInfo{gap:3px 15px;justify-content:flex-start}
+#page .sessionList{margin:8px 0 0;padding:0;border-top:1px solid #dda66d}
+#page .sessionList li{display:grid;grid-template-columns:1.65fr 1fr 1fr;gap:10px;align-items:center;border-bottom:1px dashed #d2a368;font-size:14px;padding:10px 0}
+.sessionList li span:last-child{text-align:right}
+.sessionList li span:nth-child(2){white-space:nowrap}
+.sessionList b{font:700 13px var(--pix);color:#7f4423;margin-right:9px}
+.sessionList .finished{color:#765e4f}
+.press .emptyEvents{padding:14px 0;font-size:15px;line-height:1.7;color:#285941}
+#page[data-mode=events] .chips,#page[data-mode=running] .chips,#page[data-mode=past] .chips,#page[data-mode=upcoming] .chips{margin-bottom:6px}
+#page .scheduleTools+.chips .key{font-size:14px;min-width:0}
+@media(max-width:1100px){
+ .press .ourdates h2{font-size:19px}
+ .press .ourdates .sectionhead{gap:6px}
+ .press .ourdates .sectionhead button{font-size:13px}
+ .press .ourdates .sectionhead .calLink{padding-inline:8px}
+ .press .eventline{grid-template-columns:5.4em 1fr auto;min-height:66px;gap:6px}
+}
+@media(max-width:790px){
+ .press .ourdates .sectionhead{margin-bottom:11px}
+ .press .eventline small{font-size:12px}
+ .press .eventline{grid-template-columns:4.7em 1fr auto}
+ .press .eventline:lang(en){grid-template-columns:5.55em 1fr auto}
+ .press .eventline span{font-size:12px}
+ .press .imprint{margin-top:13px}
+ .imprint .connections{gap:0 17px}
+ .imprint .connections a,.imprint .connections button{font-size:13px}
+}
+@media(max-width:680px){
+ #page .eventdetail .eventFacts p,#page .eventdetail .compact,#page .eventdetail p{font-size:14px}
+ #page .sessionList li{font-size:12px;gap:4px}
+ #page .sessionList b{font-size:11px;margin-right:5px}
+ #page .eventitem strong{font-size:16px}
+ #page .scheduleTools+.chips{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+ #page .scheduleTools+.chips .key{font-size:13px;line-height:1.35;padding:6px 1px;white-space:normal}
+ #page .scheduleTools+.chips:has(button:nth-child(4)){grid-template-columns:1fr 1fr;grid-auto-flow:row}
+ #page .subgroup a.key{font-size:13px}
+ #page .scheduleTools b{font-size:12px}
+ #page .eventMeta{font-size:13px}
+ #page .eventFacts{padding:10px 12px}
+ #page .eventdetail h4{font-size:16px}
+ #page .eventdetail .shopInfo{gap:5px 12px}
+}
+@media(max-width:370px){
+ .press .ourdates h2{font-size:16px}
+ .press .ourdates .sectionhead button{font-size:12px}
+ .press .ourdates .sectionhead .calLink{padding-inline:6px}
+ .press .eventline span{font-size:11px}
+ .press .eventline span i{display:none}
+ .press .eventline small{font-size:11px}
+ #page .scheduleTools+.chips .key{font-size:12px}
+ #page .sessionList li{font-size:11px}
+ #page .scheduleTools .calLink{font-size:13px}
+}
+
+@media(min-width:370px) and (max-width:790px){
+ .press:not(.fair) .brand{gap:6px}
+ .press:not(.fair) .brand span{display:block;padding-left:7px;font-size:11px}
+}
+
+#page .dayChoice{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#page .dayChoice b{width:100%;font-size:14px}
+#page .dayChoice .key{font-size:14px;flex:1;padding:5px;min-height:42px}
+#page .dayChoice .key:disabled{opacity:.65;text-decoration:line-through;cursor:default}
+#page .saveMeeting{margin-block:8px;display:flex;align-items:center;gap:6px;color:#17563c}

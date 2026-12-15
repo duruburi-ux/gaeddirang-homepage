@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>책·카드 | 개띠랑</title>
+<meta name="robots" content="noindex,follow">
+<!-- Google Analytics -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (location.hostname === 'gaeddirang.com' || location.hostname === 'www.gaeddirang.com') {
+const analytics = document.createElement('script');
+analytics.async = true;
+analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-PXC9NRPNSL';
+document.head.appendChild(analytics);
+gtag('js', new Date());
+gtag('config', 'G-PXC9NRPNSL');
+}
+</script>
+
+
+<meta name="description" content="개띠랑 책공방 — 감정을 기록하고 나누는 책과 카드, 워크숍 프로그램을 만나보세요. 개띠랑, 이다솜, 장두루가 함께하는 기록 메이트 프로젝트.">
+<link rel="canonical" href="https://gaeddirang.com/store.html">
+<link rel="icon" type="image/png" href="assets/images/brand/gd-universe-logomark.png">
+
+<meta name="naver-site-verification" content="54f9b325bd7295d048e84bd567bc5a1650a2e82d" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="책·카드 | 개띠랑">
+<meta property="og:description" content="감정을 기록하고 나누는 책과 카드, 워크숍 프로그램을 만나보세요.">
+<meta property="og:image" content="https://gaeddirang.com/assets/images/brand/gd-universe-logo.png">
+<meta property="og:url" content="https://gaeddirang.com/store.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="책·카드 | 개띠랑">
+<meta name="twitter:description" content="감정을 기록하고 나누는 책과 카드, 워크숍 프로그램을 만나보세요.">
+<meta name="twitter:image" content="https://gaeddirang.com/assets/images/brand/gd-universe-logo.png">
+
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gaegu&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
+
+<style>
+:root {
+--primary: #FDB95F; --accent: #F26D4F; --brown: #4E3B31; --beige: #EAD696;
+--paper: #FFFDF7; --white: #FFFFFF; --blue: #4B89C8; --green: #5AB367; --gray-bg: #F9F8F5;
+/* POP Colors */
+--pop-yellow: #FFEA00; --pop-mint: #00E5FF; --pop-border: #000;
+/* Modal Theme Colors */
+--modal-theme-bg: #4E3B31;
+--modal-theme-accent: #FDB95F;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; overflow-x: hidden; }
+/* 스크롤 동작 최적화 */
+body { font-family: 'Pretendard', sans-serif; background-color: var(--paper); color: var(--brown); line-height: 1.6; position: relative; }
+body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999999; }
+
+a { text-decoration: none; color: inherit; cursor: pointer; }
+button { cursor: pointer; font-family: inherit; border: none; outline: none; transition: 0.2s; }
+
+/* [UI COMPONENTS] */
+.btn-core { display: inline-flex; align-items: center; justify-content: center; padding: 12px 32px; border-radius: 50px; font-size: 16px; font-weight: 800; color: #fff; background: var(--brown); box-shadow: 0 4px 0 rgba(0,0,0,0.2); transition: all 0.1s ease; }
+.btn-core:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.2); }
+.pencil-scroll-container { position: fixed; top: 0; right: 10px; width: 2px; height: 100vh; z-index: 999990; pointer-events: none; }
+.scroll-ink { position: absolute; top: 0; left: 0; width: 100%; height: 0%; background: var(--accent); }
+.scroll-pencil { position: absolute; top: 0; left: -10px; font-size: 20px; transform: translateY(-50%) rotate(135deg); filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.1)); }
+
+/* [Top Button] */
+.top-btn {
+position: fixed; bottom: 30px; right: 100px; width: 50px; height: 50px;
+background: #fff; border: 2px solid var(--brown); border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-size: 20px; color: var(--brown); box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+cursor: pointer; opacity: 0; pointer-events: none; transition: 0.3s;
+z-index: 9500;
+}
+.top-btn.visible { opacity: 1; pointer-events: auto; }
+.top-btn:hover { background: var(--brown); color: #fff; transform: translateY(-3px); }
+
+/* [HEADER] */
+header { position: fixed; top: 0; width: 100%; z-index: 100000; padding: 15px 5vw; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; background: rgba(255, 253, 247, 0.95); backdrop-filter: blur(5px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+.logo-img { height: 40px; width: auto; display: block; cursor: pointer; }
+.gnb { display: flex; gap: 30px; font-weight: 700; font-size: 15px; color: var(--brown); white-space: nowrap; }
+.gnb a:hover { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.header-cta { padding: 8px 20px; font-size: 14px; background: var(--accent); color: #fff; border-radius: 20px; font-weight: bold; white-space: nowrap; }
+.header-cta:hover { background: var(--brown); transform: scale(1.05); }
+
+.hamburger-btn { display: none; background: none; border: none; font-size: 26px; color: var(--brown); cursor: pointer; padding: 0 6px; }
+.mobile-nav-panel { display: none; position: fixed; top: 0; right: -280px; width: 260px; height: 100%; background: var(--paper); z-index: 200000; box-shadow: -5px 0 20px rgba(0,0,0,0.15); transition: right 0.3s ease; flex-direction: column; padding: 90px 25px 30px; gap: 22px; }
+.mobile-nav-panel.active { right: 0; }
+.mobile-nav-panel a { font-size: 17px; font-weight: 700; color: var(--brown); }
+.mobile-nav-panel a.mnav-cta { margin-top: 6px; background: var(--accent); color: #fff; text-align: center; padding: 12px 16px; border-radius: 999px; }
+.mobile-nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 199999; }
+.mobile-nav-overlay.active { display: block; }
+
+@media (max-width: 900px) {
+.gnb { display: none; }
+.gnb-sub { display: none; }
+.hamburger-btn { display: block; }
+.mobile-nav-panel { display: flex; }
+}
+
+@media (max-width: 560px) {
+.header-cta { display: none; }
+}
+
+@media (max-width: 480px) {
+.header-cta { padding: 7px 14px; font-size: 12px; }
+}
+
+/* [CONTENT] */
+.content-area { padding-top: 80px; min-height: 100vh; }
+#page-publisher { display: none; }
+.pub-container { max-width: 1000px; margin: 0 auto; padding: 100px 5vw; }
+.pub-header { text-align: center; margin-bottom: 80px; }
+.pub-h2 { font-size: 48px; margin-bottom: 30px; line-height: 1.3; color: var(--brown); font-family: 'Gowun Batang'; word-break: keep-all; }
+.pub-desc { font-size: 19px; color: #555; line-height: 1.8; }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 100px; }
+.story-box { background: #fff; border-radius: 30px; padding: 50px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #eee; position: relative; overflow: hidden; }
+.story-box::before { content: '❝'; position: absolute; top: 20px; left: 30px; font-size: 100px; color: var(--primary); opacity: 0.2; font-family: serif; }
+.sb-title { font-size: 26px; font-weight: 800; color: var(--brown); margin-bottom: 25px; font-family: 'Gowun Batang'; }
+.sb-text { font-size: 17px; color: #555; line-height: 1.8; word-break: keep-all; }
+.sb-highlight { background: linear-gradient(to top, rgba(253, 185, 95, 0.3) 50%, transparent 50%); font-weight: bold; }
+
+/* [MARQUEE] */
+.fair-wrap { margin-top: 50px; text-align: center; overflow: hidden; margin-bottom: 80px; }
+.fair-head { font-size: 24px; font-weight: 800; color: var(--brown); margin-bottom: 40px; display: inline-block; border-bottom: 3px solid var(--accent); padding-bottom: 5px; font-family: 'Gowun Batang'; }
+
+.fair-marquee, .review-marquee { display: flex; width: 100%; overflow: hidden; white-space: nowrap; }
+.fair-track, .review-track { display: flex; width: max-content; }
+
+.fair-track { gap: 20px; animation: scrollFair 30s linear infinite; padding: 20px 0; }
+.fair-wrap:hover .fair-track { animation-play-state: paused; }
+
+.fair-card { flex-shrink: 0; min-width: 220px; height: 100px; background: #fff; border-radius: 15px; border: 1px solid #eee; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; color: #666; font-size: 13px; padding: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.03); gap: 8px; }
+.fair-logo-box { width: 40px; height: 40px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.fair-card:hover { color: var(--brown); border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+
+.pub-cta-banner { background: var(--brown); color: #fff; border-radius: 30px; padding: 60px 40px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 30px rgba(78, 59, 49, 0.3); }
+.pub-cta-title { font-size: 32px; font-weight: bold; margin-bottom: 20px; font-family: 'Gowun Batang'; word-break: keep-all; }
+.pub-cta-desc { font-size: 18px; margin-bottom: 40px; opacity: 0.9; }
+.pub-cta-btn { background: #fff; color: var(--brown); padding: 15px 40px; border-radius: 50px; font-weight: bold; font-size: 18px; box-shadow: 0 5px 0 rgba(0,0,0,0.2); transition: 0.2s; }
+
+/* [HERO] */
+.sec-hero { padding: 120px 5vw 100px; background: linear-gradient(180deg, var(--paper) 0%, #FFF8E1 100%); display: flex; align-items: center; justify-content: space-between; border-bottom-left-radius: 60px; border-bottom-right-radius: 60px; }
+
+.hero-text { max-width: 50%; z-index: 2; }
+.hero-badge { display: inline-block; background: #fff; padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; color: var(--brown); border: 1px solid var(--brown); margin-bottom: 24px; }
+.hero-h1 { font-size: 56px; line-height: 1.2; margin-bottom: 24px; color: var(--brown); font-family: 'Gowun Batang'; word-break: keep-all; }
+.hero-desc { font-size: 18px; color: #6d5d55; margin-bottom: 40px; line-height: 1.6; }
+.hero-visual { width: 45%; height: 500px; display: flex; align-items: center; justify-content: center; perspective: 1000px; }
+.book-3d { width: 260px; height: 360px; position: relative; transform-style: preserve-3d; animation: floatBook 3s ease-in-out infinite; transform: rotateY(-20deg) rotateX(10deg); }
+.b-cover { position: absolute; inset: 0; background: var(--brown); border-radius: 5px 15px 15px 5px; transform: translateZ(25px); display: flex; align-items: center; justify-content: center; box-shadow: 15px 15px 40px rgba(78, 59, 49, 0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff; padding: 30px; }
+.book-logo-img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+.b-page { position: absolute; inset: 4px; background: #fff; border-radius: 3px 12px 12px 3px; transform: translateZ(12px); border-right: 1px solid #eee; }
+.b-back { position: absolute; inset: 0; background: var(--brown); border-radius: 5px 15px 15px 5px; transform: translateZ(-25px); }
+.b-spine { position: absolute; left: 0; top: 0; bottom: 0; width: 50px; background: #3E2F28; transform: rotateY(-90deg) translateX(-25px); transform-origin: left; }
+@keyframes floatBook { 0%,100%{transform: rotateY(-20deg) rotateX(10deg) translateY(0);} 50%{transform: rotateY(-20deg) rotateX(10deg) translateY(-15px);} }
+
+/* [★ 문고리 홍보 섹션] */
+.sec-moongori {
+position: relative; overflow: hidden;
+padding: 100px 5vw;
+background: linear-gradient(135deg, #9C7378 0%, #5C4048 60%, #3E2C33 100%);
+display: flex; align-items: center; justify-content: space-between; gap: 40px;
+flex-wrap: wrap;
+}
+.mg-deco { position: absolute; top: -40px; right: -20px; font-size: 260px; color: rgba(255,255,255,0.05); pointer-events: none; }
+.mg-content { position: relative; z-index: 2; max-width: 520px; color: #FFFDF7; }
+.mg-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #F6D9C8; padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; margin-bottom: 22px; }
+.mg-title { font-family: 'Gowun Batang', serif; font-weight: 700; font-size: 76px; line-height: 1; margin-bottom: 14px; letter-spacing: 2px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.mg-subtitle { font-size: 19px; color: #F6D9C8; margin-bottom: 24px; font-weight: 600; }
+.mg-tagline { font-size: 16px; line-height: 1.7; color: rgba(255,253,247,0.85); margin-bottom: 30px; word-break: keep-all; }
+.mg-info-row { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 34px; font-size: 14px; font-weight: 700; color: #FFFDF7; }
+.mg-info-row span { display: flex; align-items: center; gap: 7px; }
+.mg-info-row i { color: #F6D9C8; }
+.mg-cta-btn { background: #F26D4F; color: #fff; font-weight: 800; font-size: 17px; padding: 16px 38px; border-radius: 50px; box-shadow: 0 8px 0 rgba(0,0,0,0.2); transition: 0.1s; }
+.mg-cta-btn:active { transform: translateY(8px); box-shadow: none; }
+
+/* [★ 문고리 출간알림 이메일] */
+.mg-alert { margin-top: 26px; max-width: 420px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 20px 22px; }
+.mg-alert-lead { font-size: 14px; line-height: 1.6; color: rgba(255,253,247,0.9); margin-bottom: 14px; word-break: keep-all; }
+.mg-alert-row { display: flex; gap: 8px; }
+.mg-alert-input { flex: 1; min-width: 0; background: rgba(255,255,255,0.95); border: none; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #3E2C33; }
+.mg-alert-input:focus { outline: 2px solid #F26D4F; }
+.mg-alert-btn { flex-shrink: 0; background: #F26D4F; color: #fff; font-weight: 800; font-size: 14px; padding: 0 20px; border-radius: 10px; transition: 0.15s; white-space: nowrap; }
+.mg-alert-btn:hover { background: #e05c3e; }
+.mg-alert-btn:disabled { opacity: 0.55; cursor: default; }
+.mg-alert-privacy { font-size: 11px; color: rgba(255,253,247,0.55); margin-top: 9px; }
+.mg-alert-done { font-size: 15px; font-weight: 700; color: #F6D9C8; line-height: 1.6; word-break: keep-all; }
+
+.mg-book-stage { position: relative; z-index: 2; flex-shrink: 0; width: 360px; height: 480px; display: flex; align-items: center; justify-content: center; perspective: 1400px; }
+.mg-book-spin { position: relative; width: 300px; height: 445px; transform-style: preserve-3d; animation: mgSpin 9s linear infinite; }
+.mg-book-face { position: absolute; top: 0; left: 0; width: 300px; height: 445px; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); backface-visibility: hidden; overflow: hidden; }
+.mg-face-front { transform: translateZ(15px); }
+.mg-face-front img, .mg-face-back img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-face-back { transform: rotateY(180deg) translateZ(15px); }
+.mg-face-spine-l, .mg-face-spine-r { width: 30px; height: 445px; left: 135px; }
+.mg-face-spine-r img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-face-spine-l { transform: rotateY(90deg) translateZ(150px); background: repeating-linear-gradient(to bottom, #FFFDF7 0px, #FFFDF7 3px, #E8E1D0 3px, #E8E1D0 4px); }
+.mg-face-spine-r { transform: rotateY(-90deg) translateZ(150px); }
+@keyframes mgSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+@media (max-width: 900px) {
+.sec-moongori { flex-direction: column; text-align: center; padding: 70px 6vw; }
+.mg-content { max-width: 100%; }
+.mg-info-row { justify-content: center; }
+.mg-alert { margin-left: auto; margin-right: auto; text-align: left; }
+.mg-title { font-size: 56px; }
+.mg-book-stage { width: 256px; height: 355px; }
+.mg-book-spin { width: 216px; height: 320px; }
+.mg-book-face { width: 216px; height: 320px; }
+.mg-face-front { transform: translateZ(11px); }
+.mg-face-back { transform: rotateY(180deg) translateZ(11px); }
+.mg-face-spine-l { transform: rotateY(90deg) translateZ(108px); }
+.mg-face-spine-r { transform: rotateY(-90deg) translateZ(108px); }
+.mg-face-spine-l, .mg-face-spine-r { width: 22px; height: 320px; left: 97px; }
+}
+
+/* [MOONGORI OST] */
+.sec-mg-ost { padding: 80px 5vw; background: var(--brown); text-align: center; }
+.mg-ost-eyebrow { color: var(--beige); font-size: 14px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.mg-ost-title { font-family: 'Gowun Batang', serif; color: var(--paper); font-size: 34px; font-weight: 700; margin-bottom: 14px; }
+.mg-ost-desc { color: rgba(255,253,247,0.75); font-size: 15px; line-height: 1.7; max-width: 520px; margin: 0 auto 36px; word-break: keep-all; }
+.mg-ost-frame-wrap { max-width: 720px; margin: 0 auto; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35); background: #000; }
+.mg-ost-frame-wrap iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+.mg-ost-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 22px; color: var(--beige); font-size: 14px; font-weight: 700; }
+.mg-ost-link:hover { text-decoration: underline; }
+
+/* [NOTICE] */
+.sec-notice-search { padding: 60px 5vw; background: var(--white); }
+.search-wrapper { text-align: center; margin-bottom: 60px; position: relative; max-width: 600px; margin-left: auto; margin-right: auto; }
+.search-box { display: inline-flex; align-items: center; justify-content: space-between; width: 100%; max-width: 600px; padding: 10px 10px 10px 30px; border: 2px solid var(--primary); border-radius: 50px; background: #fff; box-shadow: 0 5px 20px rgba(253, 185, 95, 0.2); }
+.search-input { border: none; outline: none; font-size: 16px; flex-grow: 1; min-width: 0; color: var(--brown); font-family: 'Pretendard'; }
+.search-btn { background: var(--primary); color: #fff; font-weight: bold; padding: 12px 30px; border-radius: 30px; font-size: 16px; flex-shrink: 0; white-space: nowrap; }
+.search-btn:hover { background: var(--accent); }
+
+.search-results { display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0; background: #fff; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); border: 1px solid #eee; max-height: 380px; overflow-y: auto; z-index: 500; text-align: left; }
+.search-results.active { display: block; }
+.sr-item { display: flex; align-items: center; gap: 12px; padding: 14px 20px; cursor: pointer; border-bottom: 1px solid #f5f5f5; transition: 0.15s; }
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--gray-bg); }
+.sr-badge { flex-shrink: 0; background: var(--primary); color: #fff; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 20px; }
+.sr-text { min-width: 0; }
+.sr-title { font-size: 14.5px; font-weight: 700; color: var(--brown); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-sub { font-size: 12.5px; color: #999; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.sr-empty { padding: 20px; text-align: center; color: #999; font-size: 14px; }
+
+@media (max-width: 600px) {
+.search-box { padding: 8px 8px 8px 20px; }
+.search-input { font-size: 15px; }
+.search-btn { padding: 10px 18px; font-size: 14px; }
+}
+.notice-board { max-width: 1000px; margin: 0 auto; background: #fff; border-radius: 30px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; gap: 50px; border: 1px solid #eee; }
+
+@media (max-width: 700px) {
+.notice-board { flex-direction: column; gap: 25px; padding: 25px 20px; }
+}
+.nb-col { flex: 1; }
+.nb-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #f0f0f0; padding-bottom: 15px; }
+.nb-title { font-size: 20px; font-weight: 800; color: var(--brown); }
+.nb-item { display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px; color: #555; border-bottom: 1px solid #f9f9f9; cursor: pointer; transition: 0.2s; }
+.nb-item:hover { color: var(--accent); transform: translateX(5px); }
+.nb-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.nb-date { font-size: 13px; color: #999; font-weight: bold; }
+
+
+
+/* [NOTICE MODAL] */
+.notice-modal-overlay{
+position: fixed; inset: 0;
+background: rgba(0,0,0,0.45);
+display: none;
+align-items: center;
+justify-content: center;
+z-index: 5000;
+padding: 20px;
+}
+.notice-modal{
+width: min(760px, 92vw);
+background: #fff;
+border-radius: 28px;
+padding: 54px 34px 28px;
+box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+border: 6px solid var(--primary);
+position: relative;
+max-height: calc(100vh - 80px);
+overflow: auto;
+}
+.notice-modal .nm-close{
+position:absolute; top:18px; right:18px;
+width:44px; height:44px; border-radius:50%;
+background: var(--primary); color:#fff;
+display:flex; align-items:center; justify-content:center;
+cursor:pointer; font-size:22px; font-weight:900;
+box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+.notice-meta{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top: 6px; margin-bottom: 16px; }
+.notice-badge{ background: var(--brown); color:#fff; font-weight:900; border-radius:999px; padding:8px 14px; font-size:13px; letter-spacing:0.4px; }
+.notice-date{ color:#888; font-weight:700; font-size:13px; }
+.notice-title{ padding-right: 70px; font-family:'Gowun Batang'; font-size:28px; color:var(--brown); font-weight:800; letter-spacing:-0.5px; margin:6px 0 14px; line-height:1.25; }
+.notice-body{ color:#444; font-size:16px; line-height:1.85; white-space:pre-line; overflow-wrap: anywhere;
+}
+.notice-actions{ margin-top:22px; display:flex; justify-content:flex-end; gap:10px; }
+@media (max-width: 480px){
+.notice-modal{ padding: 26px 22px 22px; border-width: 5px; }
+.notice-title{ font-size: 22px; }
+}
+/* [COMMON] */
+.sec-common { padding: 80px 0; }
+.sec-title-area { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; padding: 0 5vw; max-width: 1300px; margin-left: auto; margin-right: auto; }
+.sec-h2 { font-size: 32px; font-weight: 800; color: var(--brown); letter-spacing: -1px; font-family: 'Gowun Batang'; word-break: keep-all; }
+.category-tabs { display: flex; gap: 10px; margin-bottom: 30px; padding: 0 5vw; max-width: 1300px; margin-left: auto; margin-right: auto; }
+.cat-btn { padding: 10px 20px; border-radius: 30px; border: 1px solid #ddd; background: #fff; font-size: 14px; font-weight: bold; color: #666; transition: 0.2s; }
+.cat-btn.active { background: var(--brown); color: #fff; border-color: var(--brown); }
+.library-wrapper { position: relative; max-width: 1300px; margin: 0 auto; padding: 0 5vw; }
+
+@media (max-width: 700px) {
+.library-wrapper .scroll-arrow { display: none; }
+.library-wrapper::after { content: ''; position: absolute; top: 0; right: 0; width: 40px; height: 100%; background: linear-gradient(to right, rgba(255,255,255,0), var(--paper)); pointer-events: none; }
+}
+.ranking-scroll { display: flex; gap: 30px; overflow-x: auto; padding: 20px 5px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.ranking-scroll::-webkit-scrollbar { display: none; }
+.scroll-arrow { position: absolute; top: 50%; transform: translateY(-20%); width: 50px; height: 50px; border-radius: 50%; background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 10; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 1px solid #eee; transition: 0.2s; color: var(--brown); font-size: 20px; }
+.scroll-arrow:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+.scroll-arrow.left { left: 1vw; } .scroll-arrow.right { right: 1vw; }
+.book-card { flex: 0 0 auto; scroll-snap-align: start; cursor: pointer; transition: 0.3s; display: block; text-align: center; }
+.book-card:hover { transform: translateY(-10px); }
+.book-img-wrap { display: inline-flex; width: fit-content; height: 320px; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 15px; background: #eee; display:flex; align-items:center; justify-content:center; }
+.book-img-wrap.no-bg { background: transparent; box-shadow:none; }
+.book-img { width: auto; height: 100%; object-fit: contain; transition:0.3s; display:block; }
+.book-card:hover .book-img { transform: scale(1.05); }
+.b-title { font-size: 18px; font-weight: bold; margin: 0 auto 5px; color: var(--brown); line-height: 1.3; max-width: 260px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.b-author { font-size: 13px; color: #888; }
+
+/* [★ 개띠랑 온에어 (청음실) : LP 스타일 통일 ] */
+.sec-video {
+padding: 80px 5vw;
+background: #fff;
+border-top: 1px solid #eee;
+position: relative;
+overflow: hidden;
+}
+.sec-video::before {
+content: '♬'; position: absolute; top: 50px; left: 5%;
+font-size: 100px; color: var(--primary); opacity: 0.1; transform: rotate(-15deg);
+}
+.sec-video::after {
+content: '🎧'; position: absolute; bottom: 50px; right: 5%;
+font-size: 80px; color: var(--accent); opacity: 0.1; transform: rotate(15deg);
+}
+
+.vid-scroll {
+display: flex; gap: 30px; overflow-x: auto;
+padding: 20px 10px 40px;
+scrollbar-width: none; max-width: 1300px; margin: 0 auto;
+align-items: stretch;
+}
+
+.media-card {
+flex: 0 0 320px;
+background: #fff;
+border-radius: 20px;
+cursor: pointer;
+transition: 0.3s;
+position: relative;
+border: 2px solid #f0f0f0;
+overflow: hidden;
+box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+display: flex; flex-direction: column;
+}
+.media-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); border-color: var(--primary); }
+
+/* [LP 디자인 통합 (OST/PODCAST 공통)] */
+.mc-ost-cover {
+padding: 30px;
+background: linear-gradient(135deg, #fffdf7 0%, #fff 100%);
+display: flex; align-items: center; justify-content: center;
+position: relative;
+overflow: hidden;
+height: 240px;
+}
+.mc-lp-disk {
+width: 180px; height: 180px;
+background: #111;
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+animation: spinLP 10s linear infinite;
+animation-play-state: paused;
+background-image: repeating-radial-gradient(#111 0, #111 4px, #222 5px, #111 6px);
+}
+.media-card:hover .mc-lp-disk { animation-play-state: running; }
+
+.mc-album-art {
+width: 80px; height: 80px;
+border-radius: 50%;
+object-fit: cover;
+border: 3px solid #fff;
+background: #fff;
+}
+
+.mc-tag.ost { background: var(--accent); color: #fff; }
+.mc-tag.pod { background: var(--brown); color: #fff; }
+
+.mc-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid #f5f5f5; }
+.mc-tag {
+display: inline-block; padding: 4px 12px; border-radius: 20px;
+font-size: 11px; font-weight: 800; margin-bottom: 10px; width: fit-content;
+}
+.mc-title { font-size: 18px; font-weight: bold; line-height: 1.4; color: #333; margin-bottom: 5px; word-break: keep-all; }
+.mc-meta { font-size: 13px; color: #999; margin-top: 10px; display: flex; align-items: center; gap: 5px; }
+
+@keyframes spinLP { 100% { transform: rotate(360deg); } }
+
+/* [AUTHOR SCROLL CENTERED] */
+.author-scroll {
+display: flex; gap: 30px; padding: 0 5vw;
+justify-content: center; /* CENTER ITEMS */
+flex-wrap: wrap; /* WRAP ON SMALL SCREENS */
+}
+.author-card {
+flex: 0 0 360px; width: 360px; /* Uniform width */
+border-radius: 20px; overflow: hidden; cursor: pointer; transition: 0.3s;
+box-shadow: 0 10px 20px rgba(0,0,0,0.05); background-color: #fff; margin-bottom: 20px;
+}
+.author-card:hover { transform: translateY(-10px); }
+.ac-banner { background: var(--brown); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; text-align: center; padding: 20px; font-family: 'Gowun Batang'; }
+.ac-mustard { background-color: var(--primary); } .ac-orange { background-color: var(--accent); } .ac-green { background-color: #5AB367; }
+.author-img-wrap { height: 280px; position: relative; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.author-real-img { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px; z-index: 2; background-color: #eee; }
+.author-info { padding: 20px; background: #fff; border-top: 1px solid #eee; }
+.a-name { font-size: 18px; font-weight: bold; margin-bottom: 5px; color: var(--brown); }
+.a-desc { font-size: 14px; color: #666; line-height: 1.5; word-break: keep-all; }
+
+.sec-game { padding: 100px 5vw; background: #FFF8E7; text-align: center; }
+.game-wrapper { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 40px; padding: 60px 40px; position: relative; box-shadow: 0 10px 0 rgba(78, 59, 49, 0.1); border: 3px solid var(--brown); background-image: radial-gradient(#ddd 1px, transparent 1px); background-size: 20px 20px; }
+.g-step { display: none; animation: fadeIn 0.5s; }
+.g-step.active { display: block; }
+.walking-area { height: 80px; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; }
+.path-options { display: flex; justify-content: center; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+.path-btn { width: 140px; height: 140px; background: #fff; border: 2px solid var(--brown); border-radius: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: 0.1s; box-shadow: 0 5px 0 var(--brown); }
+.path-btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--brown); }
+.path-icon { font-size: 40px; margin-bottom: 10px; }
+.q-box { font-family: 'Gowun Batang'; font-size: 24px; margin-bottom: 30px; color: var(--brown); font-weight: bold; }
+.ans-input { width: 100%; max-width: 400px; border: none; border-bottom: 3px solid var(--brown); padding: 10px; font-size: 20px; text-align: center; outline: none; margin-bottom: 30px; background: transparent; color: var(--brown); font-family: 'Gowun Batang'; }
+.res-badge {
+width: 150px; height: 150px;
+background: var(--primary);
+border-radius: 50%;
+margin: 0 auto 20px;
+overflow: hidden;
+border: 4px solid #fff;
+outline: 3px solid var(--brown);
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+animation: popIn 0.5s;
+}
+.res-badge > span{
+width: 100%;
+height: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 70px;
+}
+.res-badge > img,
+.res-badge img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+display:block;
+}
+.res-img-result { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+
+.sec-card-finder { padding: 100px 5vw; background: var(--white); border-top: 1px solid #eee; }
+.finder-box { width: 100%; max-width: 700px; margin: 0 auto; background: var(--gray-bg); border-radius: 40px; padding: 60px 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+.quiz-step { display: none; }
+.quiz-step.active { display: block; animation: fadeIn 0.5s; }
+.f-title { font-size: 32px; font-weight: bold; margin-bottom: 20px; color: var(--brown); word-break: keep-all; }
+.start-btn { background: var(--brown); color: #fff; padding: 15px 50px; border-radius: 50px; font-size: 18px; font-weight: bold; }
+.q-opt { background: #fff; padding: 20px; border-radius: 20px; border: 2px solid #eee; font-size: 16px; font-weight: bold; color: var(--brown); cursor: pointer; transition: 0.2s; box-shadow: 0 4px 0 #eee; margin-bottom: 15px; display: block; width: 100%; }
+.q-opt:hover { border-color: var(--primary); background: #FFFDF7; transform: translateY(-2px); }
+.res-card { background: #fff; border: 2px solid var(--primary); border-radius: 30px; padding: 30px; display: inline-block; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(253, 185, 95, 0.2); max-width: 300px; }
+.res-img-card { width: 100%; height: auto; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.res-btn-group { display: flex; gap: 10px; justify-content: center; }
+.res-btn-small { background: #eee; color: #333; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 14px; cursor: pointer; }
+.res-btn-small:hover { background: var(--brown); color: #fff; }
+
+.sec-program { padding: 100px 5vw; background: #fff; }
+.prog-grid-wrap{
+display:flex;
+justify-content:center;
+overflow:hidden;
+}
+.prog-grid{
+/* 4장 대형 유지 + 전체 스케일로 화면에 맞추기 */
+display:flex;
+flex-wrap:nowrap;
+justify-content:center;
+align-items:stretch;
+--pcw: 300px;
+--pcgap: 30px;
+grid-template-columns: repeat(4, var(--pcw));
+gap: var(--pcgap);
+width: max-content;
+margin: 0; /* wrap이 중앙 정렬 */
+transform-origin: center top;
+will-change: transform;
+}
+@media (max-width: 1200px){
+.prog-grid{ --pcw: 280px; --pcgap: 26px; }
+}
+@media (max-width: 980px){
+.prog-grid{ --pcw: 260px; --pcgap: 22px; }
+}
+
+
+@media (max-width: 768px){
+.sec-program .prog-grid { gap: var(--pcgap); padding: 0; }
+.sec-program .prog-card { width: var(--pcw); height: 450px; }
+}
+@media (max-width: 700px){
+.prog-grid-wrap { overflow-x: auto; justify-content: flex-start; padding: 0 5vw; -webkit-overflow-scrolling: touch; }
+.prog-grid { --pcw: 230px; --pcgap: 16px; margin: 0 auto; }
+.sec-program .prog-card { height: 380px; }
+}
+.sec-program .prog-card { width: var(--pcw); height: 450px; border-radius: 20px; border: 8px solid var(--brown); background: #fff; color: #333; display: flex; flex-direction: column; overflow: hidden; box-shadow: 10px 10px 0 rgba(0,0,0,0.1); transition: 0.3s; cursor: pointer; position: relative; }
+.prog-card:hover { transform: translateY(-15px) rotate(2deg); box-shadow: 15px 15px 0 rgba(0,0,0,0.15); }
+.prog-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+.pc-header { padding: 15px; border-bottom: 4px solid rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 14px; letter-spacing: 1px; }
+.pc-img-area { flex-grow: 1; display: flex; align-items: center; justify-content: center; background: #fff; margin: 15px; border: 4px solid rgba(0,0,0,0.1); border-radius: 10px; overflow:hidden; font-size:60px; }
+.pc-img-area img { width:100%; height:100%; max-height:260px; object-fit:contain; padding:12px; }
+.pc-img { width:100%; height:100%; object-fit:cover; }
+.pc-body { padding: 0 20px 20px; text-align: center; }
+.pc-title { font-size: 20px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; word-break: keep-all; }
+.pc-stat-bar { display: flex; justify-content: space-between; margin-top: 15px; background: rgba(255,255,255,0.5); padding: 8px; border-radius: 10px; font-size: 12px; font-weight: bold; }
+.prog-btn-card { width: 100%; background: #333; color: #fff; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 14px; border: none; margin-top: 10px; transition: 0.1s; cursor: pointer;}
+.prog-btn-card:hover { background: #000; transform: scale(1.02); }
+
+.sec-reviews { padding: 60px 0; background: var(--gray-bg); overflow: hidden; border-top: 1px solid #eee; }
+.review-track { gap: 20px; animation: scrollReview 30s linear infinite; padding-left: 20px; }
+.review-card-mini { flex: 0 0 280px; background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.03); border: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between; height: 180px; }
+.sec-reviews:hover .review-track { animation-play-state: paused; }
+
+.sec-video { padding: 80px 5vw; background: #fff; border-top:1px solid #eee; }
+.vid-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px; scrollbar-width: none; max-width: 1300px; margin: 0 auto; }
+.vid-card { flex: 0 0 300px; cursor: pointer; transition: 0.3s; display: block; }
+.vid-card:hover { transform: translateY(-5px); }
+.vid-thumb { width: 100%; height: 180px; background: #eee; border-radius: 20px; overflow: hidden; position: relative; margin-bottom: 15px; border: 2px solid transparent; transition:0.3s;}
+.vid-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+.play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; box-shadow: 0 5px 15px rgba(242, 109, 79, 0.4); }
+
+.sec-last-proposal { padding: 100px 5vw; background: var(--paper); border-top: 1px solid #eee; }
+.last-header { text-align: center; margin-bottom: 50px; }
+.last-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+.last-card { border-radius: 30px; padding: 40px; position: relative; overflow: hidden; min-height: 240px; display: flex; align-items: center; justify-content: space-between; transition: 0.3s; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.last-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+.card-yellow { background: linear-gradient(135deg, #FDB95F 0%, #FFD580 100%); color: #4E3B31; }
+.card-green { background: linear-gradient(135deg, #5AB367 0%, #88D498 100%); color: #fff; }
+.card-blue { background: linear-gradient(135deg, #4B89C8 0%, #7BAEDE 100%); color: #fff; }
+.last-btn { padding: 12px 25px; border-radius: 30px; font-weight: 800; border: none; font-size: 14px; background: #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.card-yellow .last-btn { color: #4E3B31; } .card-green .last-btn { color: #5AB367; } .card-blue .last-btn { color: #4B89C8; }
+.last-icon { font-size: 100px; position: absolute; right: 20px; bottom: -20px; opacity: 0.4; transform: rotate(-15deg); }
+
+@media (max-width: 700px) {
+.last-grid { grid-template-columns: 1fr; gap: 20px; }
+.last-card { padding: 30px 25px; min-height: auto; flex-direction: column; align-items: flex-start; gap: 20px; }
+.last-btn { white-space: nowrap; }
+.last-icon { font-size: 70px; opacity: 0.25; }
+}
+
+footer { background: #fff; border-top: 1px solid #eee; padding: 40px 5vw; }
+.footer-content { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.footer-left h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; color: var(--brown); }
+.footer-info { font-size: 13px; color: #888; line-height: 1.6; }
+.footer-text-btn, .em-consent-link { appearance: none; border: 0; padding: 0; background: none; font: inherit; }
+.footer-text-btn { color: inherit; text-decoration: underline; cursor: pointer; }
+.footer-sns { display: flex; gap: 15px; }
+.sns-icon { width: 40px; height: 40px; border: 1px solid #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #888; font-size: 18px; transition: 0.3s; }
+.sns-icon:hover { background: var(--brown); color: #fff; border-color: var(--brown); }
+
+.chat-launcher { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: var(--primary); border-radius: 50%; z-index: 9000; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); cursor: pointer; transition: 0.3s; border: 3px solid #fff; overflow: hidden; }
+.chat-launcher img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.chat-window { position: fixed; bottom: 100px; right: 30px; width: 320px; height: 450px; background: #fff; border-radius: 20px; z-index: 9000; box-shadow: 0 20px 50px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; border: 2px solid var(--primary); animation: slideUpChat 0.3s; }
+.chat-window.active { display: flex; }
+.chat-header { background: var(--primary); padding: 15px; font-weight: bold; color: var(--brown); display: flex; justify-content: space-between; align-items: center; }
+.chat-close { cursor: pointer; font-size: 18px; border: 0; background: none; color: inherit; padding: 2px 5px; }
+.chat-body { flex: 1; padding: 15px; overflow-y: auto; background: #FFFDF7; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { max-width: 80%; padding: 10px 15px; border-radius: 15px; font-size: 14px; line-height: 1.4; animation: fadeIn 0.3s; }
+.chat-msg.bot { background: #fff; border: 1px solid #eee; align-self: flex-start; border-bottom-left-radius: 0; }
+.chat-msg.user { background: var(--brown); color: #fff; align-self: flex-end; border-bottom-right-radius: 0; }
+.chat-options { padding: 15px; border-top: 1px solid #eee; display: flex; gap: 5px; flex-wrap: wrap; }
+.chat-btn { background: #f0f0f0; border: none; padding: 8px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; font-weight: bold; color: #555; transition: 0.2s; }
+.chat-btn:hover { background: var(--primary); color: var(--brown); }
+.chat-tooltip {
+position: fixed; bottom: 100px; right: 30px; background: #fff; padding: 8px 15px; border-radius: 15px;
+box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; font-weight: bold; color: var(--brown);
+z-index: 8999; animation: floatBubble 2s infinite; pointer-events: none; border: 1px solid #eee;
+}
+.chat-tooltip::after { content: ''; position: absolute; bottom: -6px; right: 20px; width: 10px; height: 10px; background: #fff; transform: rotate(45deg); border-bottom: 1px solid #eee; border-right: 1px solid #eee; }
+
+@media (max-width: 600px) {
+.chat-tooltip { display: none; }
+.chat-launcher { width: 50px; height: 50px; font-size: 24px; bottom: 20px; right: 15px; }
+.chat-window { width: 92vw; right: 4vw; left: 4vw; }
+}
+
+/* [MODALS] */
+.overlay-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999999; display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+.overlay-bg.active { display: flex; }
+.modal-book-container { width: 1000px; max-width: 95vw; height: 600px; background: transparent; position: relative; perspective: 2000px; overflow: visible; }
+
+.close-book-btn { position: absolute; top: -50px; right: 0; font-size: 30px; color: #fff; cursor: pointer; opacity: 0.8; transition: 0.3s; }
+.close-book-btn:hover { transform: rotate(90deg); opacity: 1; }
+
+/* [★ REAL BOOK MODAL DESIGN ★] */
+.real-book { width: 100%; height: 100%; display: flex; background: #fdfbf7; border-radius: 4px 15px 15px 4px; box-shadow: 0 20px 40px rgba(0,0,0,0.4), inset 0 0 40px rgba(0,0,0,0.05), 5px 5px 0 #e0e0e0, 10px 10px 0 #d0d0d0; position: relative; animation: bookFloat 0.5s ease-out; }
+@keyframes bookFloat { from { transform: translateY(50px) rotateX(5deg); opacity: 0; } to { transform: translateY(0) rotateX(0); opacity: 1; } }
+.real-book::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 60px; transform: translateX(-50%); background: linear-gradient(to right, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.15) 65%, rgba(0,0,0,0.05) 100%); z-index: 10; pointer-events: none; }
+
+.rb-left { width: 50%; padding: 60px 40px; border-right: 1px solid #e0e0e0; background-color: #fcfcfc; background-image: linear-gradient(#f0f0f0 1px, transparent 1px), linear-gradient(90deg, #f0f0f0 1px, transparent 1px); background-size: 20px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; }
+.rb-profile-img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 5px 20px rgba(0,0,0,0.15); margin-bottom: 25px; }
+.rb-role { font-size: 12px; font-weight: bold; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.rb-name { font-family: 'Gowun Batang'; font-size: 34px; font-weight: 800; color: var(--brown); margin-bottom: 15px; }
+.rb-desc { font-size: 16px; color: #666; line-height: 1.6; margin-bottom: 30px; word-break: keep-all; padding: 0 20px; }
+.rb-contact-box { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 15px; font-size: 13px; color: #666; font-weight: bold; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.rb-contact-item { margin-bottom: 5px; }
+.rb-contact-item:last-child { margin-bottom: 0; }
+
+.rb-right { width: 50%; background-color: #fffdf7; position: relative; display: flex; flex-direction: column; padding: 0; }
+.rb-bookmarks { position: absolute; top: 50px; right: -55px; display: flex; flex-direction: column; gap: 15px; z-index: 5; }
+.rb-bookmark { width: 55px; height: 100px; border-radius: 0 10px 10px 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; font-weight: 800; font-size: 15px; letter-spacing: 2px; cursor: pointer; transition: 0.2s; box-shadow: 4px 4px 10px rgba(0,0,0,0.15); color: #fff; opacity: 0.7; }
+.rb-tab-books { background: #FFCCBC; color:#4E3B31; } .rb-tab-history { background: #C5E1A5; color:#4E3B31; }
+.rb-bookmark.active { width: 65px; transform: translateX(-5px); opacity: 1; z-index: 10; font-size: 16px; box-shadow: 5px 5px 15px rgba(0,0,0,0.2); }
+.rb-bookmark:hover:not(.active) { transform: translateX(5px); opacity: 1; }
+
+.rb-content-wrapper { padding: 50px 40px; height: 100%; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+.rb-page-content { flex: 1; display: none; flex-direction: column; animation: fadeIn 0.3s; height: 100%; overflow:hidden; }
+.rb-page-content.active { display: flex; }
+.rb-items-container { flex: 1; overflow: hidden; position: relative; }
+.rb-page-view { display: none; height: 100%; flex-direction: column; animation: fadeIn 0.3s; }
+.rb-page-view.active { display: flex; }
+
+.rb-section-title { font-size: 18px; font-weight: 800; color: var(--brown); border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; display: block; font-family: 'Gowun Batang'; }
+
+.rb-books-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; align-content: start; }
+.rb-book-cover { aspect-ratio: 1/1.5; background: #eee; border-radius: 4px; box-shadow: 3px 5px 10px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; text-align: center; padding: 5px; font-size: 11px; font-weight: bold; color: #555; cursor: pointer; transition: 0.2s; border: 1px solid #ddd; position:relative; overflow:hidden; }
+.rb-book-cover img{ width:100%; height:100%; object-fit:contain; border-radius:4px; background:#f9f9f9; display:block; }
+.rb-book-cover.spacer{ background: transparent; box-shadow: none; cursor: default; pointer-events: none; }
+
+.rb-book-cover:hover { transform: translateY(-5px); box-shadow: 5px 10px 20px rgba(0,0,0,0.2); border-color: var(--primary); }
+.rb-book-cover img { width:100%; height:100%; object-fit:contain; border-radius:4px; background:#f9f9f9; }
+
+.rb-timeline { border-left: 2px dashed #ddd; padding-left: 20px; margin-left: 10px; }
+.rb-t-item { margin-bottom: 20px; position: relative; }
+.rb-t-item::before { content:''; position: absolute; left: -27px; top: 6px; width: 12px; height: 12px; background: #fff; border: 3px solid var(--accent); border-radius: 50%; }
+.rb-t-date { font-size: 13px; font-weight: 800; color: var(--accent); display: block; margin-bottom: 2px; letter-spacing: 0.5px; }
+.rb-t-text { font-size: 15px; color: #444; line-height: 1.5; }
+
+@media (max-width: 800px) {
+.modal-book-container { height: 85vh; max-height: 720px; }
+.real-book { flex-direction: column; overflow-y: auto; border-radius: 15px; }
+.real-book::before { display: none; }
+.rb-left { width: 100%; padding: 35px 20px 25px; border-right: none; border-bottom: 1px solid #e0e0e0; flex-shrink: 0; }
+.rb-profile-img { width: 110px; height: 110px; margin-bottom: 15px; }
+.rb-name { font-size: 26px; margin-bottom: 10px; }
+.rb-desc { font-size: 14px; margin-bottom: 20px; padding: 0; }
+.rb-right { width: 100%; flex: 1; min-height: 0; }
+.rb-bookmarks { position: static; flex-direction: row; justify-content: center; padding: 15px 0 0; gap: 10px; }
+.rb-bookmark { width: auto; height: auto; padding: 8px 22px; writing-mode: horizontal-tb; border-radius: 20px; font-size: 13px; box-shadow: none; }
+.rb-bookmark.active { width: auto; transform: none; }
+.rb-content-wrapper { padding: 20px; overflow-y: auto; }
+.rb-books-grid { gap: 10px; }
+.close-book-btn { top: -38px; right: 5px; font-size: 24px; }
+.author-nav-fixed { width: 40px; height: 40px; font-size: 18px; }
+.author-nav-fixed.left { left: 6px; }
+.author-nav-fixed.right { right: 6px; }
+}
+
+.rb-pagination { margin-top: auto; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #eee; }
+.rb-page-btn { background: transparent; border: 1px solid var(--brown); color: var(--brown); padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+.rb-page-btn:hover { background: var(--brown); color: #fff; }
+.rb-page-btn:disabled { opacity: 0; cursor: default; }
+.rb-page-indicator { font-size: 12px; color: #999; font-weight: bold; letter-spacing: 2px; }
+
+/* [★ NEW DETAIL MODAL: BROWN THEME & SIDE LAYOUT] */
+.new-modal-wrapper {
+background: #fff;
+width: 750px; /* 요청하신 750px 크기 유지 */
+max-width: 90vw;
+border-radius: 20px; /* 라운드 약간 줄임 (세련된 느낌) */
+position: relative;
+overflow: hidden;
+box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+text-align: left;
+padding: 0; /* 패딩 제거 (헤더 꽉 채우기 위해) */
+display: flex;
+flex-direction: column;
+animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.nm-close {
+position: absolute;
+top: 20px;
+right: 20px;
+font-size: 24px;
+color: rgba(255,255,255,0.8); /* 흰색으로 변경 */
+cursor: pointer;
+transition: 0.2s;
+z-index: 20;
+}
+.nm-close:hover { color: #fff; transform: rotate(90deg); }
+
+/* 1. 상단 갈색 헤더 (이미지 참고, 컬러 수정) */
+.nm-header-banner {
+background-color: var(--modal-theme-bg); /* BROWN */
+padding: 35px 30px 25px;
+text-align: center;
+color: #fff;
+position: relative;
+}
+.nm-header-sub {
+font-size: 14px;
+opacity: 0.9;
+letter-spacing: 1px;
+margin-bottom: 5px;
+font-weight: 300;
+}
+.nm-header-main {
+font-family: 'Gowun Batang';
+font-size: 24px;
+font-weight: bold;
+line-height: 1.3;
+}
+/* 헤더 아래 장식용 화살표 */
+.nm-header-deco {
+position: absolute;
+bottom: -10px;
+left: 50%;
+transform: translateX(-50%);
+width: 20px;
+height: 20px;
+background: var(--modal-theme-bg); /* BROWN */
+transform: translateX(-50%) rotate(45deg);
+}
+
+/* 2. 본문 레이아웃 (좌:이미지 / 우:정보) */
+.nm-body {
+display: flex;
+gap: 30px;
+padding: 40px 35px 30px;
+align-items: flex-start;
+max-height: 500px; /* 내용 길어질 경우 스크롤 */
+overflow-y: auto;
+}
+.nm-body::-webkit-scrollbar { width: 6px; }
+.nm-body::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+/* 왼쪽: 책 표지 (직사각형 + 그림자) */
+.nm-left {
+flex: 0 0 200px; /* 너비 고정 */
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+/* [FIXED: SQUARE BOOK SUPPORT] */
+.nm-book-shadow {
+width: 180px;
+height: auto; /* 자동 높이 */
+max-height: 270px;
+object-fit: contain; /* 이미지 잘림 방지 */
+box-shadow: 10px 10px 30px rgba(0,0,0,0.25);
+border-radius: 5px 15px 15px 5px;
+transform: perspective(1000px) rotateY(-5deg);
+background: #fff; /* 투명 배경 이미지일 경우를 대비해 흰색 배경 */
+}
+
+/* 오른쪽: 정보 영역 */
+.nm-right {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+/* 타이틀 디자인 (이미지의 말풍선/리본 느낌) */
+.nm-title-box {
+border-left: 4px solid var(--modal-theme-bg); /* BROWN */
+padding-left: 15px;
+margin-bottom: 5px;
+}
+.nm-title-text {
+font-family: 'Gowun Batang';
+font-size: 26px;
+font-weight: 800;
+color: #222;
+line-height: 1.2;
+margin-bottom: 5px;
+}
+.nm-author-text {
+font-size: 14px;
+color: #666;
+font-weight: bold;
+}
+
+/* 스펙 정보 (테이블 형태) */
+.nm-specs-table {
+width: 100%;
+border-top: 1px solid #eee;
+border-bottom: 1px solid #eee;
+padding: 15px 0;
+margin: 5px 0;
+font-size: 13px;
+color: #555;
+line-height: 1.8;
+}
+.nm-spec-row { display: flex; gap: 10px; }
+.nm-spec-label { color: var(--modal-theme-bg); font-weight: bold; min-width: 50px; }
+
+/* 설명글 (리뷰 별점 제거됨) */
+.nm-desc-text {
+font-family: 'Gowun Batang'; /* 본문도 세리프 */
+font-size: 15px;
+color: #444;
+line-height: 1.7;
+word-break: keep-all;
+background: #f9f9f9;
+padding: 20px;
+border-radius: 10px;
+}
+
+/* 하단 버튼 */
+.nm-footer {
+padding: 0 35px 35px;
+display: flex;
+gap: 12px;
+}
+.nm-shop-btn {
+background: var(--modal-theme-bg); /* BROWN */
+color: #fff;
+font-size: 16px;
+font-weight: bold;
+padding: 15px 0;
+width: 100%;
+border-radius: 8px;
+border: none;
+box-shadow: 0 5px 15px rgba(78, 59, 49, 0.3);
+transition: 0.2s;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+}
+.nm-shop-btn:hover { background: #3E2F28; transform: translateY(-2px); }
+.nm-order-btn { background: var(--accent); }
+.nm-order-btn:hover { background: #d94f31; }
+.nm-share-btn { background: #fff; color: var(--modal-theme-bg); border: 2px solid var(--modal-theme-bg); box-shadow: none; flex: 0 0 auto; width: auto; padding: 15px 20px; }
+.nm-share-btn:hover { background: #f5f0ec; transform: translateY(-2px); }
+
+/* [★ PROGRAM CARD MODAL: THEMED & DYNAMIC COLOR] */
+:root { --pm-color: #000; /* Default (will be overridden by JS) */ }
+
+.pm-wrapper {
+background: #fff;
+width: 700px; /* Reduced width */
+max-width: 95vw;
+border-radius: 40px;
+position: relative;
+padding: 40px; /* Reduced padding */
+border: 4px solid var(--pm-color); /* Dynamic Theme Color */
+box-shadow: 20px 20px 0px var(--pm-color); /* Dynamic Shadow */
+text-align: center;
+animation: flipIn 0.6s ease-out;
+background-image: radial-gradient(#eee 2px, transparent 2px);
+background-size: 20px 20px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+@keyframes flipIn {
+0% { transform: perspective(1000px) rotateY(90deg); opacity: 0; }
+100% { transform: perspective(1000px) rotateY(0deg); opacity: 1; }
+}
+
+.pm-close {
+position: absolute;
+top: 25px;
+right: 25px;
+width: 45px; height: 45px;
+background: var(--pm-color); /* Dynamic */
+color: #fff;
+border-radius: 50%;
+font-size: 24px;
+font-weight: bold;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer;
+transition: 0.2s;
+z-index: 10;
+}
+.pm-close:hover { transform: rotate(90deg) scale(1.1); }
+.pm-nav {
+width: 100%; display: flex; align-items: center; justify-content: space-between;
+position: sticky; top: 0; z-index: 20; margin-bottom: 10px;
+}
+.pm-back, .pm-close { font-family: inherit; border: 0; cursor: pointer; }
+.pm-back {
+background: #fff; color: var(--pm-color); border: 2px solid var(--pm-color);
+border-radius: 999px; padding: 10px 16px; font-weight: 800;
+box-shadow: 3px 3px 0 var(--pm-color);
+}
+.pm-close {
+position: static; border-radius: 999px; width: auto; height: 45px; padding: 0 15px;
+font-size: 16px; gap: 7px;
+}
+.pm-close:hover { transform: translateY(-1px); }
+
+.pm-center-box {
+margin: 30px 0 50px;
+position: relative;
+z-index: 2;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+}
+.pm-badge {
+background: var(--pm-color); color: #fff;
+padding: 6px 16px; border-radius: 999px;
+font-family: 'Gaegu'; font-size: 18px;
+position: static;
+transform: none;
+margin-bottom: 6px;
+letter-spacing: 0.5px;
+}
+.pm-title {
+font-family: 'Black Han Sans', sans-serif;
+font-size: 50px;
+color: var(--pm-color);
+text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(0,0,0,0.1);
+line-height: 1.1;
+background: #fff;
+padding: 20px 40px;
+border: 3px solid var(--pm-color);
+border-radius: 20px;
+display: inline-block;
+
+margin-top: 6px;
+}
+
+.pm-quick-facts {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px 24px;
+margin-bottom: 30px;
+font-size: 15px;
+font-weight: 700;
+color: var(--brown);
+}
+.pm-quick-facts span { display: flex; align-items: center; gap: 6px; }
+.pm-quick-facts i { color: var(--pm-color); }
+.pm-quick-facts .pm-fact-hidden { display: none; }
+
+.pm-grid-layout {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 40px 100px;
+width: 100%;
+position: relative;
+}
+
+.pm-info-box {
+background: #fff;
+border: 2px solid var(--pm-color); /* Dynamic */
+border-radius: 20px;
+padding: 20px;
+text-align: left;
+position: relative;
+box-shadow: 5px 5px 0 rgba(0,0,0,0.1);
+transition: 0.2s;
+}
+.pm-info-box:hover { transform: translateY(-5px); box-shadow: 8px 8px 0 rgba(0,0,0,0.2); }
+
+.pm-ib-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pm-ib-num {
+background: var(--pm-color); color: #fff;
+width: 28px; height: 28px; border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-weight: 900; font-size: 14px;
+}
+.pm-ib-title { font-family: 'Jua'; font-size: 20px; color: #000; }
+.pm-ib-desc { font-size: 15px; line-height: 1.5; color: #555; word-break: keep-all; font-weight: 500;}
+
+/* Removed dashed lines as requested */
+
+.pm-apply-btn {
+margin-top: 40px;
+background: var(--pm-color); /* Dynamic */
+color: #fff;
+font-family: 'Jua';
+font-size: 24px;
+padding: 15px 60px;
+border-radius: 50px;
+border: none;
+box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+transition: 0.1s;
+cursor: pointer;
+}
+.pm-apply-btn:active { transform: translateY(5px); box-shadow: none; }
+
+@media (max-width: 800px) {
+.new-modal-wrapper { width: 90vw; }
+.nm-body { flex-direction: column; align-items: center; padding: 25px; }
+.nm-left { margin-bottom: 20px; }
+.nm-book-shadow { width: 140px; }
+.nm-header-main { font-size: 20px; }
+.nm-title-text { font-size: 22px; }
+
+#programModal { align-items:flex-start; overflow-y:auto; padding:16px 0; }
+.pm-wrapper { width: 95vw; padding: 30px 20px; flex:0 0 auto; }
+.pm-title { font-size: 32px; padding: 15px 20px; }
+.pm-grid-layout { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* [★ 오늘의 감정 기록 모달] */
+.em-wrapper { width: 560px; max-width: 92vw; max-height: 88vh; overflow-y: auto; background: #FFFDF7; border-radius: 24px; padding: 45px 40px; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.25); }
+.em-close { position: absolute; top: 20px; right: 25px; font-size: 26px; color: var(--brown); cursor: pointer; opacity: 0.6; transition: 0.2s; border: 0; background: none; padding: 2px 6px; }
+.em-close:hover { opacity: 1; transform: rotate(90deg); }
+.em-title { font-family: 'Gowun Batang', serif; font-size: 30px; font-weight: 700; color: var(--brown); text-align: center; margin-bottom: 8px; }
+.em-subtitle { text-align: center; color: #888; font-size: 14px; margin-bottom: 30px; }
+.em-textarea { width: 100%; min-height: 110px; border: 2px solid #eee; border-radius: 14px; padding: 16px; font-family: 'Pretendard', sans-serif; font-size: 15px; resize: vertical; margin-bottom: 14px; }
+.em-textarea:focus { outline: none; border-color: var(--primary); }
+.em-nickname { width: 100%; border: 2px solid #eee; border-radius: 14px; padding: 12px 16px; font-family: 'Pretendard', sans-serif; font-size: 14px; margin-bottom: 20px; }
+.em-nickname:focus { outline: none; border-color: var(--primary); }
+.em-submit-btn { width: 100%; background: var(--brown); color: #fff; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 50px; box-shadow: 0 4px 0 rgba(0,0,0,0.2); cursor: pointer; transition: 0.1s; }
+.em-submit-btn:active { transform: translateY(4px); box-shadow: none; }
+.em-submit-btn:disabled { opacity: 0.5; cursor: default; }
+
+.em-result { display: none; text-align: center; }
+.em-result.active { display: block; }
+.em-form.hidden { display: none; }
+.hidden { display: none; }
+.em-thanks-icon { font-size: 48px; margin-bottom: 10px; }
+.em-thanks-msg { font-size: 16px; color: #555; line-height: 1.6; margin-bottom: 25px; word-break: keep-all; }
+.em-cta-box { background: var(--gray-bg); border-radius: 16px; padding: 22px; margin-bottom: 25px; }
+.em-cta-desc { font-size: 14px; color: #777; margin-bottom: 14px; }
+.em-cta-btn { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; padding: 12px 28px; border-radius: 50px; font-size: 14px; }
+
+.em-feed-title { font-size: 14px; font-weight: 800; color: var(--brown); border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 12px; text-align: left; }
+.em-feed { max-height: 180px; overflow-y: auto; text-align: left; }
+.em-feed-item { padding: 10px 0; border-bottom: 1px dashed #eee; font-size: 13.5px; color: #555; word-break: keep-all; }
+.em-feed-item:last-child { border-bottom: none; }
+.em-feed-nick { font-weight: 800; color: var(--brown); margin-right: 6px; }
+.em-feed-empty { font-size: 13px; color: #aaa; padding: 10px 0; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+
+.em-consent-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #666; margin-bottom: 18px; flex-wrap: wrap; gap: 8px; }
+.em-consent-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.em-consent-link { text-decoration: underline; cursor: pointer; color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* [★ 장바구니] */
+.auth-nav-btn { background: none; border: none; font-size: 13px; font-weight: 700; color: var(--brown); padding: 8px 10px; white-space: nowrap; }
+.auth-nav-btn i { margin-right: 4px; }
+.cart-icon-btn { position: relative; background: none; border: none; font-size: 20px; color: var(--brown); padding: 8px; margin-right: 6px; }
+.cart-badge { position: absolute; top: 0; right: 0; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; min-width: 16px; height: 16px; border-radius: 50%; display: none; align-items: center; justify-content: center; padding: 0 3px; }
+.cart-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #eee; }
+.cart-item-img { width: 52px; height: 68px; object-fit: cover; border-radius: 4px; background: var(--gray-bg); flex-shrink: 0; }
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-title { font-size: 14px; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+.cart-item-price { font-size: 13px; color: #888; margin-bottom: 6px; }
+.cart-item-qty { display: flex; align-items: center; gap: 10px; }
+.cart-item-qty button { width: 24px; height: 24px; border-radius: 50%; background: var(--gray-bg); font-size: 14px; font-weight: 800; color: var(--brown); }
+.cart-item-qty span { font-size: 14px; font-weight: 700; min-width: 16px; text-align: center; }
+.cart-item-remove { font-size: 16px; color: #ccc; cursor: pointer; flex-shrink: 0; padding: 6px; }
+.cart-item-remove:hover { color: var(--accent); }
+.cart-empty { text-align: center; color: #999; font-size: 14px; padding: 40px 0; }
+.cart-footer { display: none; margin-top: 18px; }
+.cart-total { text-align: right; font-weight: 800; font-size: 17px; color: var(--brown); margin-bottom: 16px; }
+.co-summary-box { background: var(--gray-bg); border-radius: 14px; padding: 16px 18px; margin-bottom: 20px; }
+.co-order-guide { font-size: 12.5px; line-height: 1.6; color: #777; background: #FBF6EF; border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; word-break: keep-all; }
+.co-summary-row { display: flex; justify-content: space-between; font-size: 13.5px; color: #555; padding: 4px 0; }
+.co-summary-total { text-align: right; font-weight: 800; font-size: 16px; color: var(--brown); margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; }
+
+/* [★ 로그인/회원가입/주문내역] */
+.auth-switch-text { text-align: center; font-size: 13px; color: #888; margin-top: 16px; }
+.auth-switch-text span { color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: underline; }
+.my-order-card { border: 1px solid #eee; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.my-order-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; color: #888; }
+.my-order-status { background: var(--gray-bg); color: var(--brown); font-weight: 700; padding: 3px 12px; border-radius: 20px; font-size: 12px; }
+.my-order-item-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--brown); padding: 3px 0; }
+.my-order-total { text-align: right; font-weight: 800; font-size: 14px; color: var(--brown); margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; }
+.em-privacy-text { text-align: left; font-size: 13.5px; color: #555; line-height: 1.7; max-height: 55vh; overflow-y: auto; }
+.em-privacy-text h4 { font-size: 15px; color: var(--brown); margin: 16px 0 6px; }
+.em-privacy-text h4:first-child { margin-top: 0; }
+
+@keyframes scrollReview { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scrollFair { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes slideIn { from{transform:translateY(100%);} to{transform:translateY(0);} }
+@keyframes slideUpChat { from{transform:translateY(20px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+@keyframes floatBubble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes popIn { from{transform:scale(0);} to{transform:scale(1);} }
+
+/* [USER ADDED: FIXED AUTHOR NAV ARROWS] */
+.author-nav-fixed {
+position: fixed;
+top: 50%;
+transform: translateY(-50%);
+width: 60px;
+height: 60px;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.7); /* 검은색 반투명 */
+color: #ffffff;
+font-size: 30px;
+display: none; /* 기본적으로는 숨김 */
+align-items: center;
+justify-content: center;
+cursor: pointer;
+z-index: 10000000; /* 모달보다 위에 오도록 설정 */
+transition: all 0.2s ease;
+border: 2px solid rgba(255, 255, 255, 0.2);
+user-select: none;
+}
+
+.author-nav-fixed:hover {
+background: rgba(0, 0, 0, 0.9);
+transform: translateY(-50%) scale(1.1);
+}
+
+.author-nav-fixed.left { left: 30px; }
+.author-nav-fixed.right { right: 30px; }
+
+/* 모달이 활성화되었을 때(body에 클래스가 있을 때)만 화살표 표시 */
+body.author-modal-open .author-nav-fixed {
+display: flex;
+}
+
+/* 모바일에서는 화살표가 너무 크지 않게 조절 */
+@media (max-width: 800px) {
+.author-nav-fixed {
+width: 45px;
+height: 45px;
+font-size: 20px;
+background: rgba(0, 0, 0, 0.5);
+}
+.author-nav-fixed.left { left: 10px; }
+.author-nav-fixed.right { right: 10px; }
+}
+
+
+/* [모바일 타이포그래피 보정] 큰 제목이 좁은 화면에서 한두 글자씩 줄바꿈되는 문제 방지 */
+@media (max-width: 600px) {
+.hero-h1 { font-size: 30px; }
+.sec-h2 { font-size: 24px; }
+.pub-h2 { font-size: 28px; }
+.pub-cta-title { font-size: 22px; }
+.f-title { font-size: 22px; }
+}
+@media (max-width: 400px) {
+.hero-h1 { font-size: 26px; }
+.sec-h2 { font-size: 21px; }
+}
+
+/* [모바일 히어로 레이아웃 보정] - 이 블록은 항상 파일 맨 끝 쪽에 있어야 기존 스타일을 확실히 덮어씀 */
+@media (max-width: 800px) {
+.sec-hero { flex-direction: column; padding: 110px 6vw 60px; text-align: center; gap: 30px; }
+.hero-text { max-width: 100%; }
+.hero-visual { width: 100%; height: auto; }
+.book-3d { width: 170px; height: 220px; }
+}
+
+.img-slot.filled{border:none!important;background:none!important;padding:0;overflow:hidden;gap:0}
+.img-slot.filled img{width:100%;height:100%;object-fit:contain;display:block}
+.mgd-author .img-slot.filled img{object-fit:cover}
+</style>
+
+<style>
+/* DASOM modal books layout (page 1): 2 rows (2 books / 3 books) + square for Wootangtang */
+#authorModal .dasom-books-fixed{display:flex;flex-direction:column;gap:18px;}
+#authorModal .dasom-books-fixed .dasom-row{display:flex;justify-content:center;gap:16px;}
+#authorModal .dasom-books-fixed .rb-book-cover{height:180px; aspect-ratio:1/1.5; display:flex; align-items:center; justify-content:center;}
+#authorModal .dasom-books-fixed .rb-book-cover.square-frame{aspect-ratio:1/1;}
+#authorModal .dasom-books-fixed .rb-book-cover img{width:100%;height:100%;object-fit:contain;display:block;margin:0;background:#f9f9f9;border-radius:4px;}
+
+/* [★ 히어로 세 캐릭터] 3D 책 대체 (책 코드는 백업/git에 보존) */
+.hero-crew{display:flex;align-items:flex-end;justify-content:center;position:relative;padding-top:50px}
+.crew{position:relative;display:flex;flex-direction:column;align-items:center}
+.crew img{border-radius:50%;border:4px solid #fff;box-shadow:0 12px 28px rgba(78,59,49,.22);background:#fff;object-fit:cover;width:165px;height:165px}
+.crew.c2 img{width:195px;height:195px}
+.crew.c1{transform:translate(16px,6px) rotate(-4deg);animation:crewBob 3.2s .5s ease-in-out infinite}
+.crew.c2{z-index:2;animation:crewBob 3.2s ease-in-out infinite}
+.crew.c3{transform:translate(-16px,10px) rotate(4deg);animation:crewBob 3.2s 1s ease-in-out infinite}
+@keyframes crewBob{0%,100%{margin-bottom:0}50%{margin-bottom:12px}}
+.crew-name{margin-top:12px;font-size:14px;font-weight:800;color:var(--brown);background:#fff;border:1.5px solid var(--brown);padding:4px 14px;border-radius:20px}
+.crew-bubble{position:absolute;top:-44px;left:50%;transform:translateX(-58%);font-family:'Gaegu',cursive;font-weight:700;font-size:19px;color:var(--brown);background:#fff;border:2px solid var(--brown);padding:7px 16px;border-radius:18px;white-space:nowrap;box-shadow:0 4px 0 rgba(78,59,49,.15)}
+.crew-bubble:after{content:"";position:absolute;bottom:-9px;left:26px;width:14px;height:14px;background:#fff;border-right:2px solid var(--brown);border-bottom:2px solid var(--brown);transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.crew{animation:none !important}}
+@media (max-width:900px){
+.hero-crew{transform:scale(.72);padding-top:40px;margin:-30px 0 -20px}
+}
+</style>
+
+<style>
+/* ===== [새 디자인 병합] 상단 4탭 ===== */
+.gnb .mtab{padding:8px 14px;border-radius:12px;font-weight:800;transition:.15s}
+.gnb a.mtab:hover{border-bottom:none}
+.mtab.mt-y:hover,.mtab.mt-y.active{background:#FDE8BF;color:var(--brown)}
+.mtab.mt-g:hover,.mtab.mt-g.active{background:#DDEBB0;color:var(--brown)}
+.mtab.mt-b:hover,.mtab.mt-b.active{background:#CBE4F5;color:var(--brown)}
+.mtab.mt-l:hover,.mtab.mt-l.active{background:#E4DAF6;color:var(--brown)}
+.gnb-sub{display:flex;gap:16px;font-size:13px;font-weight:700;color:var(--brown);white-space:nowrap;align-items:center;padding-left:14px;margin-left:2px;border-left:1px solid rgba(0,0,0,.12);opacity:.8}
+.gnb-sub a{cursor:pointer}
+.gnb-sub a:hover{color:var(--accent)}
+@media(max-width:1180px){.gnb-sub{display:none}}
+
+/* ===== [새 디자인] 문고리 NEW 배지 분리 ===== */
+.mg-release-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;max-width:100%}
+.mg-new-badge{flex:0 0 auto;width:50px;height:50px;display:grid;place-items:center;border-radius:46%;background:var(--accent);color:#fff;font-size:14px;font-weight:900;transform:rotate(-7deg);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.mg-new-line{margin:0;color:#FBE6DA;font-size:14px;font-weight:800;line-height:1.4}
+.mg-new-time{color:#FFD9C6;font-size:13px;font-weight:800}
+
+/* ===== [새 디자인] 이미지 슬롯(그림 대기) ===== */
+.img-slot{border:2px dashed rgba(78,59,49,.28);border-radius:16px;background:repeating-linear-gradient(-45deg,#ffffff66 0 12px,#ffffffaa 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#8a7c71;gap:5px;line-height:1.3}
+.img-slot b{font-size:13px}
+.img-slot code{font-size:10.5px;background:#ffffffcc;padding:3px 6px;border-radius:5px;word-break:break-all}
+
+/* ===== [새 디자인] 작가 화면 ===== */
+#page-authors{background:var(--gray-bg);min-height:72vh;padding:38px 5vw 90px}
+.ap-wrap{max-width:1120px;margin:0 auto}
+.ap-head{text-align:center;padding:26px 0 32px}
+.ap-kicker{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:900}
+.ap-title{font-family:'Gowun Batang',serif;font-size:clamp(32px,5vw,52px);margin:10px 0;color:var(--brown);line-height:1.15}
+.ap-sub{color:#8a817a;font-size:17px}
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ap-card{border:0;width:100%;text-align:left;padding:20px;border-radius:22px;cursor:pointer;transition:.2s;background:#FDE8BF;font-family:inherit}
+.ap-card:nth-child(2){background:#DDEBB0}.ap-card:nth-child(3){background:#CBE4F5}.ap-card:nth-child(4){background:#E4DAF6}
+.ap-card:hover{transform:translateY(-6px);box-shadow:0 15px 30px rgba(80,58,41,.14)}
+.ap-card .img-slot{aspect-ratio:4/5;background:repeating-linear-gradient(-45deg,#ffffff77 0 12px,#ffffffbb 12px 24px)}
+.ap-card h3{font-size:25px;margin:13px 0 3px;color:var(--brown)}
+.ap-card .ap-role{color:#7a6f64;font-size:12.5px;font-weight:800;display:block;min-height:32px}
+.ap-tip{width:max-content;max-width:100%;margin:26px auto 0;padding:10px 16px;border-radius:999px;background:#fff;color:#8a817a;font-size:13px;font-weight:800;text-align:center}
+.ap-list.hidden-x{display:none}
+.ap-detail{display:none}
+.ap-detail.active{display:block;animation:apShow .25s ease}
+@keyframes apShow{from{opacity:.3;transform:translateY(6px)}}
+.ap-back{border:1px solid #e0d6cb;border-radius:999px;background:#fff;padding:10px 16px;font-weight:800;cursor:pointer;color:var(--brown);font-family:inherit}
+.ap-hero{display:grid;grid-template-columns:minmax(220px,.7fr) 1.3fr;gap:44px;align-items:center;margin-top:18px;padding:40px;border-radius:30px}
+.ap-hero.tone-y{background:#FDE8BF}.ap-hero.tone-g{background:#DDEBB0}.ap-hero.tone-b{background:#CBE4F5}.ap-hero.tone-l{background:#E4DAF6}
+.ap-hero .img-slot{aspect-ratio:4/5;border-radius:30% 30% 16px 16px;background:repeating-linear-gradient(-45deg,#ffffff88 0 12px,#ffffffcc 12px 24px)}
+.ap-bio h2{font-family:'Gowun Batang',serif;font-size:clamp(38px,6vw,60px);line-height:1;margin:6px 0 4px;color:var(--brown)}
+.ap-bio .ap-fullname{color:#8a817a;font-size:14px;font-weight:700}
+.ap-bio h4{font-size:18px;margin:10px 0 14px;color:var(--brown)}
+.ap-bio p{color:#6f655d;line-height:1.75;margin-bottom:8px}
+.ap-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ap-tags span{padding:7px 12px;border:1px solid rgba(78,59,49,.2);border-radius:999px;background:#ffffff88;font-size:13px;font-weight:800;color:var(--brown)}
+.ap-workhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:44px 4px 16px;flex-wrap:wrap}
+.ap-workhead h3{font-family:'Gowun Batang',serif;font-size:29px;margin:2px 0;color:var(--brown)}
+.ap-works{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ap-works.single{grid-template-columns:minmax(240px,360px)}
+.ap-work{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;min-height:210px;padding:16px;border:1px solid #e7ddd2;border-radius:20px;background:#ffffffaa}
+.ap-work .img-slot{aspect-ratio:2/3}
+.ap-work h4{font-size:18px;margin:0 0 6px;color:var(--brown)}
+.ap-work p{color:#8a817a;font-size:12px;line-height:1.5}
+@media(max-width:900px){.ap-grid{grid-template-columns:1fr 1fr}.ap-hero{grid-template-columns:220px 1fr;gap:28px;padding:26px}.ap-works,.ap-works.single{grid-template-columns:1fr}}
+@media(max-width:600px){.ap-grid{grid-template-columns:1fr}.ap-card{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center}.ap-card h3{margin-top:0}.ap-hero{grid-template-columns:1fr;gap:22px;padding:22px}.ap-hero .img-slot{width:66%;margin:0 auto}.ap-workhead{align-items:flex-start;flex-direction:column}}
+
+/* ===== [새 디자인] 홈 포탈 카드 ===== */
+.portals-row{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;max-width:1240px;margin:6px auto 46px;padding:0 5vw}
+.portal-card{border:0;text-align:left;border-radius:34px 34px 18px 18px;padding:22px;cursor:pointer;font-family:inherit;transition:.2s;background:#FDE8BF;color:var(--brown)}
+.portal-card:nth-child(2){background:#DDEBB0}.portal-card:nth-child(3){background:#CBE4F5}.portal-card:nth-child(4){background:#E4DAF6}
+.portal-card:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(80,58,41,.14)}
+.portal-card h3{margin:0 0 12px;font-size:21px;font-weight:800}
+.portal-card .img-slot{aspect-ratio:3/2;background:repeating-linear-gradient(-45deg,#ffffff66 0 12px,#ffffffaa 12px 24px)}
+@media(max-width:900px){.portals-row{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.portals-row{grid-template-columns:1fr}}
+
+/* ===== 프로젝트 아카이브 ===== */
+.sec-projects{background:var(--gray-bg);padding:58px 5vw 92px;min-height:72vh}
+.project-wrap{max-width:1180px;margin:0 auto}
+.project-head{max-width:760px;margin-bottom:42px}
+.project-kicker{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:900}
+.project-title{font-family:'Gowun Batang',serif;font-size:clamp(34px,5vw,54px);line-height:1.16;color:var(--brown);margin:9px 0 12px}
+.project-lead{color:#746b64;font-size:16px;line-height:1.75}
+.team-activity{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 38px}
+.team-person{border-radius:22px;padding:22px;background:#FDE8BF;color:var(--brown)}.team-person:nth-child(2){background:#DDEBB0}.team-person:nth-child(3){background:#CBE4F5}
+.team-person-name{display:flex;align-items:center;gap:9px;font-family:'Gowun Batang',serif;font-size:24px;font-weight:800;margin-bottom:5px}.team-person-role{font-size:12px;font-weight:900;opacity:.72;margin-bottom:13px}
+.team-person p{font-size:13px;line-height:1.65;margin:0 0 14px}.team-person ul{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid rgba(78,59,49,.16)}.team-person li{font-size:12px;line-height:1.55;font-weight:750;margin:4px 0}
+.project-browser{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 18px}
+.project-browser-copy{font-size:14px;line-height:1.6;color:#746b64}.project-filter-count{display:block;margin-top:3px;color:var(--brown);font-size:12px;font-weight:900}
+.project-filters{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.project-filter{border:1px solid #ddcfc4;background:#fff;color:var(--brown);border-radius:999px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:850;cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.project-filter:hover{border-color:var(--accent)}.project-filter.active{background:var(--brown);border-color:var(--brown);color:#fff}.project-filter:focus-visible{outline:3px solid rgba(234,106,56,.32);outline-offset:2px}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.project-card[hidden]{display:none!important}
+.project-card{position:relative;overflow:hidden;background:#fff;border:1px solid #e7ddd2;border-radius:30px;padding:28px;display:flex;flex-direction:column;gap:13px;min-height:390px;box-shadow:0 12px 34px rgba(82,62,48,.06);transition:transform .22s ease,box-shadow .22s ease}
+.project-card:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(82,62,48,.12)}
+.project-card:nth-child(2){background:#F7F9ED}.project-card:nth-child(3){background:#F2F8FC}.project-card:nth-child(4){background:#FBF6EE}.project-card:nth-child(5){background:#F7F3FC}
+.project-card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);grid-template-rows:auto auto auto 1fr auto;column-gap:42px;min-height:430px;padding:38px}
+.project-card.featured .project-visual{grid-column:2;grid-row:1/6;height:100%;min-height:350px;margin:0}
+.project-card.featured .project-meta,.project-card.featured h3,.project-card.featured p,.project-card.featured .project-result,.project-card.featured .project-link{grid-column:1}
+.project-no{position:absolute;right:22px;top:14px;font-family:'Gowun Batang',serif;font-size:72px;line-height:1;color:rgba(78,59,49,.09);font-weight:800;z-index:1}
+.project-visual{position:relative;height:145px;margin:-28px -28px 8px;overflow:hidden;background:#FDE8BF;isolation:isolate}
+.project-visual:before,.project-visual:after{content:'';position:absolute;border-radius:50%;z-index:-1}
+.project-visual:before{width:180px;height:180px;background:#DDEBB0;right:-25px;top:-75px}
+.project-visual:after{width:120px;height:120px;background:#F6B18F;left:-28px;bottom:-62px}
+.project-symbol{position:absolute;inset:0;display:grid;place-items:center;font-size:62px;filter:drop-shadow(0 8px 8px rgba(78,59,49,.12));transform:rotate(-5deg)}
+.project-card:nth-child(2) .project-visual{background:#DDEBB0}.project-card:nth-child(2) .project-visual:before{background:#FDE8BF}.project-card:nth-child(2) .project-visual:after{background:#CBE4F5}
+.project-card:nth-child(3) .project-visual{background:#CBE4F5}.project-card:nth-child(3) .project-visual:before{background:#E4DAF6}.project-card:nth-child(3) .project-visual:after{background:#FDE8BF}
+.project-card:nth-child(4) .project-visual{background:#F8D6C4}.project-card:nth-child(4) .project-visual:before{background:#FDE8BF}.project-card:nth-child(4) .project-visual:after{background:#DDEBB0}
+.project-card:nth-child(5) .project-visual{background:#E4DAF6}.project-card:nth-child(5) .project-visual:before{background:#CBE4F5}.project-card:nth-child(5) .project-visual:after{background:#F8D6C4}
+.project-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.project-tag,.project-status{font-size:12px;font-weight:900;border-radius:999px;padding:6px 10px}
+.project-tag{background:var(--brown);color:#fff}.project-status{background:#FDE8BF;color:var(--brown)}
+.project-card h3{position:relative;z-index:2;font-family:'Gowun Batang',serif;font-size:28px;line-height:1.3;color:var(--brown);margin:2px 0 0}
+.project-card.featured h3{font-size:clamp(32px,4vw,46px);margin-top:8px}
+.project-card p{font-size:14px;line-height:1.72;color:#6f655d;margin:0}
+.project-result{margin-top:auto;padding-top:12px;border-top:1px dashed #d9cec4;font-size:13px;font-weight:800;color:var(--brown);line-height:1.6}
+.project-link{width:max-content;max-width:100%;border:0;background:transparent;padding:0;color:var(--accent);font-family:inherit;font-size:13px;font-weight:900;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.project-note{margin-top:22px;padding:18px 20px;background:#fff;border-radius:16px;color:#746b64;font-size:14px;line-height:1.65}
+.project-card[role="button"]{cursor:pointer}.project-card[role="button"]:focus-visible{outline:4px solid rgba(234,106,56,.35);outline-offset:4px}
+.project-detail-wrap{background:#fff;width:min(820px,94vw);max-height:92vh;overflow-y:auto;border-radius:30px;padding:30px;box-shadow:0 24px 70px rgba(43,31,23,.28)}
+.project-detail-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:12px;margin-bottom:22px;background:#fff;padding-bottom:12px}
+.project-detail-back,.project-detail-close{border:0;border-radius:999px;padding:11px 16px;font-family:inherit;font-weight:900;cursor:pointer}.project-detail-back{background:#F5EEE8;color:var(--brown)}.project-detail-close{background:var(--brown);color:#fff}
+.project-detail-hero{border-radius:24px;padding:34px;background:linear-gradient(135deg,#FDE8BF,#F7F9ED);margin-bottom:20px}
+.project-detail-kicker{font-size:12px;letter-spacing:1.5px;font-weight:900;color:var(--accent)}
+.project-detail-title{font-family:'Gowun Batang',serif;color:var(--brown);font-size:clamp(30px,5vw,46px);line-height:1.25;margin:9px 0 8px}.project-detail-period{font-weight:800;color:#77685e}
+.project-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.project-detail-box{border:1px solid #eadfd6;border-radius:18px;padding:20px}.project-detail-box h4{color:var(--brown);font-size:15px;margin:0 0 9px}.project-detail-box p{color:#6f655d;line-height:1.75;font-size:14px;margin:0;white-space:pre-line}
+.project-detail-photo{margin-top:16px;border:2px dashed #ddcfc4;border-radius:18px;padding:24px;text-align:center;color:#8b7c72;background:#FAF7F3;font-size:13px;line-height:1.6}
+@media(max-width:800px){.team-activity{grid-template-columns:1fr}.team-person{padding:19px}.project-browser{display:block}.project-filters{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:14px -5vw 0;padding:0 5vw 7px;scrollbar-width:none}.project-filters::-webkit-scrollbar{display:none}}
+@media(max-width:620px){.project-detail-wrap{padding:18px;border-radius:24px}.project-detail-hero{padding:24px}.project-detail-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.sec-projects{padding-top:38px}.project-grid{grid-template-columns:1fr;gap:16px}.project-card,.project-card.featured{grid-column:auto;display:flex;min-height:0;padding:22px;border-radius:24px}.project-card.featured .project-visual{order:-1;width:auto;height:190px;min-height:0;margin:-22px -22px 7px}.project-visual{height:125px;margin:-22px -22px 7px}.project-card.featured h3{font-size:30px}.project-no{font-size:58px}}
+
+/* ===== [화면 전환형] 활성 탭 강조 + 문고리 홈 버튼 ===== */
+.gnb a.nav-active, .gnb-sub a.nav-active{ color:var(--accent); font-weight:800; }
+.st-cta-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.st-cta-ghost{ border:1.5px solid var(--brown); background:transparent; color:var(--brown); border-radius:999px; padding:12px 22px; font-weight:800; font-size:15px; font-family:inherit; }
+.st-cta-ghost:hover{ background:var(--brown); color:#fff; }
+.st-new-tag{ display:inline-block; background:var(--accent); color:#fff; font-weight:900; font-size:12px; letter-spacing:1px; padding:5px 12px; border-radius:999px; margin-bottom:10px; }
+
+/* ===== [문고리 상세] 어두운 문학 + 오렌지 톤 (본진 확정 서지) ===== */
+.mgd{background:#221C19;color:#EDE4DC;padding:64px 5vw;}
+.mgd-in{max-width:1040px;margin:0 auto}
+.mgd-eyebrow{color:#EA6A38;font-weight:900;letter-spacing:2px;font-size:13px}
+.mgd-h{font-size:clamp(26px,3vw,38px);color:#fff;margin:8px 0 18px;letter-spacing:-1px}
+.mgd-hero{display:grid;grid-template-columns:210px 1fr;gap:36px;align-items:center;margin-bottom:40px}
+.mgd-cover{border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mgd-cover img{width:100%;display:block}
+.mgd-lead{color:#C9BEB4;line-height:1.9;font-size:16px;max-width:760px}
+@media(max-width:640px){.mgd-hero{grid-template-columns:1fr;gap:22px}.mgd-cover{width:58%;margin:0 auto}}
+.mgd-lead b{color:#F3A06E}
+.mgd-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.mgd-card{background:#2C2521;border:1px solid #3d332d;border-radius:18px;padding:24px 26px}
+.mgd-card h4{color:#EA6A38;font-size:14px;font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.mgd-stories{display:flex;flex-wrap:wrap;gap:8px}
+.mgd-stories span{background:#221C19;border:1px solid #46392f;color:#F0E3D6;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.mgd-spec{list-style:none;padding:0;margin:0}
+.mgd-spec li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed #3d332d;font-size:14px}
+.mgd-spec li:last-child{border-bottom:none}
+.mgd-spec .k{color:#9c8f83;flex:0 0 auto}
+.mgd-spec .v{color:#EDE4DC;text-align:right;font-weight:600}
+.mgd-author{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start;background:#2C2521;border:1px solid #3d332d;border-radius:18px;padding:24px 26px}
+.mgd-author .img-slot{aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(-45deg,#33291f 0 10px,#3a2f24 10px 20px);color:#9c8f83}
+.mgd-author h4{color:#fff;font-size:19px;margin-bottom:2px}
+.mgd-author .who{color:#EA6A38;font-size:13px;font-weight:800;margin-bottom:10px}
+.mgd-author p{color:#C9BEB4;line-height:1.8;font-size:14px}
+.mgd-author a{color:#F3A06E;font-weight:700}
+.mgd-ost-note{margin-top:20px;background:linear-gradient(100deg,#EA6A38,#c9542a);border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.mgd-ost-note b{color:#fff;font-size:16px}
+.mgd-ost-note small{color:#ffe6d8;display:block;margin-top:4px}
+.mgd-ost-note a{background:#221C19;color:#fff;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
+.mgd-buy{margin-top:14px;background:#2C2521;border:1px solid #3d332d;border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.mgd-buy-txt b{color:#fff;font-size:17px;display:block}
+.mgd-buy-txt small{color:#C9BEB4;display:block;margin-top:4px}
+.mgd-buy-btn{background:var(--accent);color:#fff;padding:14px 26px;border-radius:999px;font-weight:900;font-size:15px;white-space:nowrap;transition:.15s}
+.mgd-buy-btn:hover{background:#c9542a}
+@media(max-width:760px){.mgd-grid{grid-template-columns:1fr}.mgd-author{grid-template-columns:72px 1fr;gap:14px}}
+
+/* ===== [새 디자인] 화면별 페이지 헤드 (이진이 시안) ===== */
+.pg-head{display:grid;grid-template-columns:230px 1fr;gap:36px;align-items:center;max-width:1240px;margin:0 auto 34px;padding:0 5vw}
+.pg-head .img-slot{aspect-ratio:4/3}
+.pg-kicker{font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:900}
+.pg-title{font-size:clamp(30px,3.4vw,46px);line-height:1.16;letter-spacing:-1.5px;margin:8px 0 10px;color:var(--brown)}
+.pg-sub{color:#7d7069;font-size:16px;line-height:1.7}
+.pg-head-solo{grid-template-columns:1fr;text-align:center;max-width:820px}
+.pg-head-prog{grid-template-columns:.85fr 1.15fr}
+@media(max-width:760px){.pg-head{grid-template-columns:1fr;gap:20px}}
+
+/* 기록 도구: 퀴즈 + 아트 2단 (시안) */
+.tools-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;max-width:1240px;margin:0 auto;padding:0 5vw}
+.toolart{min-height:420px;border-radius:45%;background:#CBE4F5;display:grid;place-items:center;padding:48px}
+.toolart .img-slot{width:100%;height:100%;background:transparent;border-color:rgba(52,43,39,.28)}
+@media(max-width:900px){.tools-layout{grid-template-columns:1fr}.toolart{min-height:280px;border-radius:40px;padding:26px;order:-1}}
+
+/* ===== [새 디자인] 작가 실제 초상 (슬롯 자리에 사진) ===== */
+.ap-portrait{aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#fff}
+.ap-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.ap-hero .ap-portrait{border-radius:36% 36% 20px 20px}
+.ap-cover{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#f3ede7;box-shadow:0 4px 12px rgba(78,59,49,.12)}
+.ap-cover img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== [새 디자인] 홈: 카피 + 코랄 스테이지 (이진이 시안) ===== */
+.sec-home{display:grid;grid-template-columns:.85fr 1.35fr;gap:38px;align-items:center;max-width:1320px;margin:0 auto;padding:34px 5vw 14px}
+.home-copy .hero-badge{margin-bottom:6px}
+.home-h1{font-size:clamp(36px,4.3vw,58px);line-height:1.18;letter-spacing:-2px;margin:20px 0 16px;color:var(--brown)}
+.home-desc{color:#7d7069;line-height:1.8;margin-bottom:26px}
+.stage{position:relative;min-height:620px;background:#FCE0CF;border-radius:100px 96px 32px 32px;display:grid;grid-template-columns:1fr .6fr .38fr;gap:14px;align-items:center;padding:44px 26px 154px 46px;color:var(--brown)}
+.stage .mg-release-head{margin-bottom:12px}
+.st-new-line{margin:0;color:#C7452A;font-size:14px;font-weight:900;line-height:1.42}
+.st-time{display:block;color:#C7452A;font-weight:900;margin-bottom:4px}
+.st-title{font-size:clamp(46px,4.6vw,64px);letter-spacing:6px;margin:6px 0 4px;color:var(--brown)}
+.st-sub{font-size:17px;color:#6d6058;margin-bottom:10px}
+.st-tag{line-height:1.6;color:#6d6058;margin-bottom:14px}
+.st-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.st-meta span{padding:7px 11px;border-radius:999px;background:#FFF7F0;border:1px solid #E8B8A8;font-size:12px;font-weight:800}
+.st-cta{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:13px 24px;font-weight:800;font-size:15px}
+.stage-book{align-self:center}
+.stage-book img{width:100%;border-radius:6px;box-shadow:0 16px 34px rgba(120,60,40,.28)}
+.stage-char{aspect-ratio:4/5}
+.stage-cassette{position:absolute;width:18%;left:53%;bottom:18%;aspect-ratio:4/3;min-height:0}
+.stage-notify{position:absolute;left:28px;right:28px;bottom:22px;display:grid;grid-template-columns:minmax(170px,1fr) minmax(150px,.8fr) auto;align-items:center;gap:10px;padding:13px 15px;border-radius:20px;background:rgba(255,250,245,.95);border:1px solid #E8B8A8;box-shadow:0 9px 24px rgba(143,80,54,.14)}
+.stage-notify strong{display:block;font-size:14px}
+.stage-notify small{display:block;margin-top:3px;color:#7d7069;font-size:11.5px;line-height:1.45}
+.st-notify-input{min-width:0;height:44px;border:1px solid #DDC6B9;border-radius:12px;padding:0 13px;background:#fff;font-family:inherit;font-size:14px}
+.st-notify-btn{height:44px;border:0;border-radius:12px;padding:0 18px;background:var(--brown);color:#fff;font-weight:800;font-family:inherit}
+.stage-notify .mg-alert-done{grid-column:1/-1;text-align:center;font-weight:800;color:#2e7d55;margin:0}
+@media(max-width:900px){.sec-home{grid-template-columns:1fr;gap:26px}.stage{min-height:640px}}
+@media(max-width:600px){
+  .stage{grid-template-columns:1fr;min-height:900px;border-radius:28px;padding:32px 22px 210px}
+  .st-title{font-size:46px}
+  .stage-book{position:absolute;right:20px;bottom:228px;width:40%}
+  .stage-char{display:none}
+  .stage-cassette{left:20px;right:auto;bottom:228px;width:28%}
+  .stage-notify{left:14px;right:14px;bottom:14px;grid-template-columns:1fr auto}
+  .stage-notify>div:first-child{grid-column:1/-1}
+}
+</style>
+
+<link rel="stylesheet" href="assets/public-site.css">
+<link rel="stylesheet" href="assets/site-ux.css">
+<style>
+#page-main:not(.store-ready) > [data-cat]:not([data-cat="library"]) {display:none}
+#library .library-finder {display:block;width:fit-content;margin:20px auto;color:var(--brown)}
+#library .newsletter-strip {margin-inline:auto}
+</style>
+<script src="assets/site-ux.js" defer></script>
+</head>
+<body class="interior-view">
+<a class="skip-link" href="#page-main">본문으로 바로 가기</a>
+<div id="uxStatus" class="ux-toast" role="status" aria-live="polite"></div>
+
+<div class="pencil-scroll-container"><div class="scroll-ink" id="scrollInk"></div><div class="scroll-pencil" id="scrollPencil">✏️</div></div>
+<button type="button" id="topBtn" class="top-btn" onclick="scrollToTop()" aria-label="페이지 맨 위로">↑</button>
+
+<header id="header">
+<a href="/" aria-label="개띠랑 홈"><img src="assets/images/brand/gd-universe-logo.png" class="logo-img" alt="개띠랑"></a>
+<nav class="gnb" aria-label="주 메뉴">
+<a class="mtab mt-y" href="#library" onclick="return navigatePublic(event,'library')">책·카드</a>
+<a class="mtab mt-l" href="/#program">수업·모임</a>
+<a class="mtab mt-g" href="#projects" onclick="return navigatePublic(event,'projects')">프로젝트</a>
+<a class="mtab mt-b" href="#institutions" onclick="return navigatePublic(event,'institutions')">학교·기관 의뢰</a>
+</nav>
+<details class="nav-more"><summary>소개와 더보기</summary><nav class="gnb-sub" aria-label="소개와 더보기">
+<a href="/#authors">작가들</a>
+<a href="/#publisher">출판사 소개</a>
+<a href="#finder" onclick="return navigatePublic(event,'finder')">나에게 맞는 기록 도구</a>
+<a href="#game" onclick="return navigatePublic(event,'game')">게임</a>
+<a href="#gaedditv" onclick="return navigatePublic(event,'gaedditv')">개띠랑TV</a>
+</nav></details>
+<button type="button" class="header-search" onclick="openSiteSearch()" aria-label="사이트 전체 검색"><i class="fas fa-search" aria-hidden="true"></i></button>
+<button class="auth-nav-btn" id="authNavBtn" onclick="openAuthModal()"><i class="fas fa-user"></i> 로그인</button>
+<button class="cart-icon-btn" onclick="openCartModal()" aria-label="장바구니 열기"><i class="fas fa-shopping-bag" aria-hidden="true"></i><span class="cart-badge" id="cartBadge">0</span></button>
+<button class="hamburger-btn" onclick="toggleMobileNav()" aria-label="메뉴 열기" aria-controls="mobileNavPanel" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
+</header>
+
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="toggleMobileNav()"></div>
+<div class="mobile-nav-panel" id="mobileNavPanel" inert aria-hidden="true">
+<button type="button" class="mobile-menu-close" onclick="toggleMobileNav()" aria-label="메뉴 닫기">✕ 닫기</button>
+<a href="/">홈</a>
+<a href="#library" onclick="toggleMobileNav();return navigatePublic(event,'library')">책·카드</a>
+<a href="/#program">수업·모임</a>
+<a href="#projects" onclick="toggleMobileNav();return navigatePublic(event,'projects')">프로젝트</a>
+<a href="#institutions" onclick="toggleMobileNav();return navigatePublic(event,'institutions')">학교·기관 의뢰</a>
+<a href="/#authors">작가들</a>
+<a href="#finder" onclick="toggleMobileNav();return navigatePublic(event,'finder')">기록 도구</a>
+<a href="/#publisher">출판사 소개</a>
+<a href="#game" onclick="toggleMobileNav();return navigatePublic(event,'game')">게임</a>
+<a href="#gaedditv" onclick="toggleMobileNav();return navigatePublic(event,'gaedditv')">개띠랑TV</a>
+<button type="button" class="mnav-cta" onclick="toggleMobileNav(); openEmotionModal()">오늘의 감정 공개하기 ›</button>
+</div>
+<nav id="pageTrail" class="page-trail" aria-label="현재 위치" hidden><a href="/">홈</a><span aria-hidden="true"> / </span><span id="pageTrailCurrent" aria-current="page"></span></nav>
+
+<div id="page-main" class="content-area">
+<section data-cat="institutions" class="sec-institutions" id="institutions" aria-labelledby="institutionTitle">
+<div class="project-kicker">학교 · 도서관 · 기관 담당자께</div>
+<h2 id="institutionTitle" class="project-title serif">한 번의 기록 수업부터,<br>함께 만드는 책까지</h2>
+<p class="project-lead">참여 대상과 목적에 맞춰 감정 기록, 글쓰기, 편집과 책 만들기를 함께 설계합니다. 아래는 운영 사례이며, 새로운 의뢰의 일정·회차·비용은 협의 후 확정합니다.</p>
+<div class="evidence-grid">
+<a href="?project=schools#projects" onclick="openProjectDetail('schools',this);return false"><span>학교 출판교육</span><strong>학생들의 이야기를<br>학교의 공동문집으로</strong><small>흥업초·호저초의 과정과 결과 보기 →</small></a>
+<a href="?project=dasom-programs#projects" onclick="openProjectDetail('dasom-programs',this);return false"><span>이다솜의 감정·AI 기록</span><strong>마음을 발견하고<br>자기 말로 쓰는 시간</strong><small>대상별 프로그램 구성 살펴보기 →</small></a>
+<a href="?project=daerim#projects" onclick="openProjectDetail('daerim',this);return false"><span>두루의 시민 기록</span><strong>일상과 계절을<br>글과 이미지로 엮기</strong><small>대림도서관 기록공작소 보기 →</small></a>
+</div>
+<div class="institution-guide">
+<h3>이 다섯 가지만 알려주세요</h3>
+<p>기관명 · 참여 대상과 예상 인원 · 희망 시기와 회차 · 예산 범위 · 원하는 결과물</p>
+<p>일정과 운영 가능 범위를 확인한 뒤, 수업 구성과 제작 범위를 함께 정합니다. 참여자 사진·원고·후기는 별도 공개 동의 없이 홍보 자료로 사용하지 않습니다.</p>
+<a class="btn-core" href="mailto:gaeddirang085@naver.com?subject=%ED%95%99%EA%B5%90%C2%B7%EA%B8%B0%EA%B4%80%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AC%B8%EC%9D%98">기관 프로그램 문의 메일 작성 →</a>
+<small>메일 앱이 열립니다. 작성 후 직접 보내주세요.</small>
+</div>
+</section>
+
+<section data-cat="moongori" class="sec-mg-ost">
+<div class="mg-ost-eyebrow">읽고 듣는 북OST</div>
+<h3 class="mg-ost-title">문고리, 여섯 편의 노래로 먼저 만나보세요</h3>
+<p class="mg-ost-desc">각 단편마다 어울리는 곡을 직접 만들었어요. 책을 펼치기 전, 혹은 다 읽은 뒤 다시 이야기 속으로 들어가고 싶을 때 들어보세요.</p>
+<div class="mg-ost-frame-wrap">
+<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLCyYpdh2SxGE" title="문고리 북OST 재생목록" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<a class="mg-ost-link" href="https://www.youtube.com/playlist?list=PLCyYpdh2SxGE" target="_blank" rel="noopener">유튜브에서 전체 재생목록 보기 →</a>
+</section>
+
+<section data-cat="moongori" class="mgd" id="moongori-detail">
+<div class="mgd-in">
+<div class="mgd-hero">
+<div class="mgd-cover"><img src="assets/moongori/cover.png" alt="문고리 표지" loading="lazy"></div>
+<div>
+<div class="mgd-eyebrow">ABOUT 《문고리》</div>
+<h2 class="mgd-h serif">불안은 엉뚱한 곳으로 튄다</h2>
+<p class="mgd-lead">《문고리》는 평범한 일상 속 사물과 관계에 숨어 있던 불안을 따라가는 단편소설집입니다. 별일 없던 하루가 문득 낯설어지는 순간에서 이야기가 시작됩니다. 인물들은 불안을 말끔히 해결하지 못하고, 저마다의 방식으로 흔들리고 견디며 살아갑니다. 그리고 여기에 작가가 직접 만든 여섯 곡의 <b>북OST</b>가 더해진, <b>읽고 듣는 소설</b>입니다.</p>
+</div>
+</div>
+
+<div class="mgd-grid">
+<div class="mgd-card">
+<h4>수록작 6편</h4>
+<div class="mgd-stories">
+<span>문고리</span><span>최백호</span><span>퍼런 복숭아</span><span>N의 징크스</span><span>전업자녀 사용설명서</span><span>간장게장</span>
+</div>
+</div>
+<div class="mgd-card">
+<h4>도서 정보</h4>
+<ul class="mgd-spec">
+<li><span class="k">지은이 · 펴낸곳</span><span class="v">신태림 지음 · 개띠랑 펴냄</span></li>
+<li><span class="k">정가</span><span class="v">17,000원</span></li>
+<li><span class="k">쪽수 · 판형</span><span class="v">188쪽 · 117×180mm 무선날개제본</span></li>
+<li><span class="k">ISBN</span><span class="v">979-11-992715-2-4 (03810)</span></li>
+<li><span class="k">출간</span><span class="v">2026.7.28 초판 1쇄</span></li>
+</ul>
+</div>
+</div>
+
+<div class="mgd-author">
+<div class="img-slot filled"><img src="assets/images/author-shin-taerim.webp" alt="신태림 작가" loading="lazy"></div>
+<div>
+<h4>신태림</h4>
+<div class="who">지은이 · 소설가</div>
+<p>1988년생. 중앙대학교 문예창작학과를 졸업하고, 2013년부터 활동해 온 14년 차 예능 방송작가입니다. 사람 사는 이야기를 가장 가까이서 지켜봐 온 시선이 첫 단편소설집 《문고리》가 되었습니다. &nbsp;<a href="https://www.instagram.com/shin.tr_" target="_blank" rel="noopener">@shin.tr_</a></p>
+</div>
+</div>
+
+<div class="mgd-ost-note">
+<div><b>🎧 읽고 듣는 소설 — 북OST 6곡</b><small>작가가 직접 만든 곡. 음악이 있는 편은 첫 장에 안내가 담겨 있어요.</small></div>
+<a href="https://www.youtube.com/@gaeddirangverse6184" target="_blank" rel="noopener">북OST 들으러 가기 →</a>
+</div>
+
+<div class="mgd-buy">
+<div class="mgd-buy-txt"><b>《문고리》 지금 만나보세요</b><small>정가 17,000원 · 스마트스토어에서 바로 구매</small></div>
+<a class="mgd-buy-btn" href="https://smartstore.naver.com/gaeddirang/products/13684718722" target="_blank" rel="noopener">구매하러 가기 →</a>
+</div>
+</div>
+</section>
+
+<section data-cat="library" class="sec-common" id="library" style="background:#fff;">
+<div class="pg-head">
+<div class="img-slot filled"><img src="assets/images/library-open-book.webp" alt="펼쳐진 책과 새싹" loading="lazy"></div>
+<div>
+<div class="pg-kicker">GAEDDIRANG LIBRARY</div>
+<h2 class="pg-title serif">책과 이야기를<br>만나는 서재</h2>
+<p class="pg-sub">마음에 오래 남는 문장과 이야기를 골라보세요.</p>
+</div>
+</div>
+<div class="category-tabs">
+<button class="cat-btn active" aria-pressed="true" onclick="filterBooks('all',this)">전체</button>
+<button class="cat-btn" aria-pressed="false" onclick="filterBooks('book',this)">도서</button>
+<button class="cat-btn" aria-pressed="false" onclick="filterBooks('card',this)">카드</button>
+</div>
+<div class="library-tools"><label for="libraryQuery">제목·저자로 찾기</label><input type="search" id="libraryQuery" placeholder="예: 감정, 두루" oninput="renderBooks()"><span id="libraryCount" role="status" aria-live="polite"></span></div>
+<div id="libraryLoadState" class="load-state" hidden><span>저장된 책 목록을 보여드려요. 최신 판매 정보는 다시 연결해 확인해 주세요.</span><button type="button" onclick="loadAllContent()">다시 불러오기</button></div>
+<div class="library-wrapper">
+<div class="ranking-scroll" id="bookContainer"></div>
+</div>
+<div id="libraryEmpty" class="ux-empty" hidden>찾는 책·카드가 없어요.<button type="button" onclick="resetBookFilters()">검색과 분류 초기화</button></div>
+<a class="library-finder" href="#finder" onclick="return navigatePublic(event,'finder')">어떤 카드가 맞을지 고민된다면, 기록 도구 추천받기 →</a>
+<button type="button" class="library-finder" onclick="openLeadModal()">나의 책 씨앗 질문지 받기 →</button>
+<section class="newsletter-strip" id="bookAlert" aria-label="개띠랑 소식 구독">
+<input type="text" class="hp-field" id="mgAlertHoneypot" name="website" tabindex="-1" autocomplete="off">
+<div><strong>북OST와 개띠랑의 새 이야기, 메일로 받아보세요.</strong><small>《문고리》 북OST 링크와 다음 소식을 보내드려요.</small></div>
+<input type="email" class="st-notify-input" id="mgAlertEmail" placeholder="이메일 주소" autocomplete="email" aria-label="소식 받을 이메일 주소">
+<button class="st-notify-btn" id="mgAlertBtn" onclick="submitBookAlert()">소식 받기</button>
+</section>
+</section>
+
+<section data-cat="game" class="sec-game" id="game">
+<h2 class="sec-h2 serif" style="margin-bottom:10px;">나만의 기록가 키우기</h2>
+<p style="opacity:0.7; margin-bottom:5px;">질문에 답하고 메이트를 성장시켜보세요.</p>
+<p style="font-size:12px; color:#999; margin-bottom:40px;">이 게임에 입력한 답은 서버에 저장되지 않아요.</p>
+<div class="game-wrapper">
+<div class="g-step active" id="gStep1">
+<div class="walking-area"><h3 class="serif" style="font-size:28px; color:var(--brown);">어떤 길로 떠날까요?</h3></div>
+<div class="path-options">
+<button type="button" class="path-btn btn-core" style="width:140px; height:140px; background:#fff; color:var(--brown);" onclick="startGame('bread')"><span class="path-icon">🥐</span><span>빵의 길</span></button>
+<button type="button" class="path-btn btn-core" style="width:140px; height:140px; background:#fff; color:var(--brown);" onclick="startGame('emotion')"><span class="path-icon">🎨</span><span>감정의 길</span></button>
+<button type="button" class="path-btn btn-core" style="width:140px; height:140px; background:#fff; color:var(--brown);" onclick="startGame('mind')"><span class="path-icon">🌱</span><span>마음의 길</span></button>
+</div>
+</div>
+<div class="g-step" id="gStep2">
+<div class="q-box" id="qBox">Q. 질문</div>
+<input type="text" class="ans-input" id="ansInput" placeholder="당신의 이야기를 기록해주세요" onkeypress="if(event.key==='Enter') finishGame()">
+<button class="btn-core" onclick="finishGame()">기록 완료하기 📝</button>
+</div>
+<div class="g-step" id="gStep3">
+<div class="res-badge"><span id="resIcon">🏆</span></div>
+<h3 class="serif" style="font-size:28px; margin-bottom:10px;" id="resTitle">축하합니다!</h3>
+<p>오늘의 기록이 모여 멋진 성장이 되었습니다.</p>
+<button class="btn-core" style="background:#eee; color:#333; box-shadow:none; margin-top:20px;" onclick="resetGame()">처음으로</button>
+</div>
+</div>
+</section>
+
+<section data-cat="finder" class="sec-card-finder" id="finder">
+<div class="pg-head pg-head-solo">
+<div>
+<div class="pg-kicker">FIND YOUR TOOL</div>
+<h2 class="pg-title serif">오늘의 마음,<br>어디부터 기록할까요?</h2>
+<p class="pg-sub">몇 가지 질문에 답하면 지금의 나에게 맞는 기록 도구를 골라드려요.</p>
+</div>
+</div>
+<div class="tools-layout">
+<div class="finder-box">
+<div class="quiz-step active" id="qStep0">
+<div class="f-title serif">나에게 딱 맞는<br>기록 도구를 찾아볼까요?</div>
+<p class="f-desc">몇 가지 질문에 답하면,<br>당신의 상황에 꼭 필요한 카드를 추천해 드려요.</p>
+<button class="btn-core" onclick="nextQuiz(1)">테스트 시작하기</button>
+</div>
+<div class="quiz-step" id="qStep1"><span class="q-num">Q1</span><div class="q-text">기록을 누구와 함께 하고 싶나요?</div><div class="q-options"><button class="q-opt" onclick="answerQuiz('together')">친구, 연인, 가족과 함께</button><button class="q-opt" onclick="answerQuiz('alone')">오롯이 나 혼자서</button></div></div>
+<div class="quiz-step" id="qStep2"><span class="q-num">Q2</span><div class="q-text">지금 당신의 기분은 어떤가요?</div><div class="q-options"><button class="q-opt" onclick="answerQuiz('happy')">평온하거나 즐거워요</button><button class="q-opt" onclick="answerQuiz('sad')">조금 복잡하고 우울해요</button></div></div>
+<div class="quiz-step" id="qStep3"><span class="q-num">Q3</span><div class="q-text">어떤 방식의 기록을 선호하나요?</div><div class="q-options"><button class="q-opt" onclick="answerQuiz('talk')">말로 대화하며 풀기</button><button class="q-opt" onclick="answerQuiz('write')">글이나 체크리스트로 적기</button></div></div>
+<div class="quiz-step" id="qStep4"><span class="q-num">Q4</span><div class="q-text">기록을 통해 얻고 싶은 것은?</div><div class="q-options"><button class="q-opt" onclick="showResult('fun')">즐거운 추억과 대화</button><button class="q-opt" onclick="showResult('deep')">내면의 성찰과 위로</button></div></div>
+<div class="quiz-step" id="qResult">
+<div class="f-title serif" style="font-size:24px;">당신에게 추천하는 도구는</div>
+<div class="res-card"><img id="resCardImg" class="res-img-card" src=""><div class="res-name" id="resName"></div><p class="res-desc" id="resDesc"></p></div><br>
+<div class="res-btn-group">
+<button class="res-btn-small" onclick="resetQuiz()">다시 하기</button>
+<button class="res-btn-small" onclick="shareResult()">결과 공유하기</button>
+</div>
+<a id="resDetailLink" class="library-finder" href="#library">추천 카드 자세히 보기 →</a>
+</div>
+</div>
+<div class="toolart"><div class="img-slot filled"><img src="assets/images/gaeddirang-card-drawer.webp" alt="카드 서랍을 여는 개띠랑" loading="lazy"></div></div>
+</div>
+</section>
+
+<section data-cat="projects" class="sec-projects" id="projects">
+<div class="project-wrap">
+<div class="project-head">
+<div class="project-kicker">WHAT WE HAVE MADE</div>
+<h2 class="project-title">기록이 책과 수업,<br>새로운 이야기로 이어진 과정</h2>
+<p class="project-lead">개띠랑은 출판부터 공공문화 프로그램, 도서관 기록 수업, 오리지널 콘텐츠까지 함께 기획하고 운영합니다. 완료된 결과와 현재 이어가는 일을 확인된 범위에서 소개합니다.</p>
+</div>
+<div class="team-activity" aria-label="팀 개띠랑의 활동 영역">
+<article class="team-person">
+<div class="team-person-name">🌿 이다솜</div><div class="team-person-role">작가 · 감정 기록가 · 숲 해설가</div>
+<p>감정카드와 질문, AI 글쓰기를 연결해 어린이부터 성인까지 자기 경험을 자기 문장으로 남기도록 돕습니다.</p>
+<ul><li>도서관·학교·복지기관 감정 기록</li><li>생성형 AI 글쓰기 장기 과정</li><li>숲 관찰·감정 ZINE과 책 만들기</li></ul>
+</article>
+<article class="team-person">
+<div class="team-person-name">🎨 개띠랑</div><div class="team-person-role">이진이 · 작가 · 일러스트레이터 · 편집자</div>
+<p>사람들의 기록이 눈에 보이는 책과 이미지가 되도록 편집하고, 캐릭터와 만들기를 결합한 창작 경험을 설계합니다.</p>
+<ul><li>출판 편집·디자인과 책 제작</li><li>아동 ZINE·캐릭터 창작 수업</li><li>개띠랑 오리지널 IP 개발</li></ul>
+</article>
+<article class="team-person">
+<div class="team-person-name">✍️ 두루</div><div class="team-person-role">장진호 · 기획자 · 작가 · 인문학 강사</div>
+<p>일상의 경험을 발견하는 질문과 글쓰기 과정을 기획하고, 시민의 기록이 한 편의 글과 책으로 이어지도록 함께합니다.</p>
+<ul><li>도서관 시민 기록 장기 과정</li><li>인문학·생애 기록 워크숍</li><li>프로젝트 기획과 기록 아카이빙</li></ul>
+</article>
+</div>
+<div class="project-browser">
+<div class="project-browser-copy">관심 있는 사람의 활동만 골라보세요. 카드를 누르면 진행 과정과 맡은 역할을 자세히 볼 수 있습니다.<span class="project-filter-count" id="projectFilterCount" aria-live="polite">프로젝트 7개</span></div>
+<div class="project-filters" role="group" aria-label="프로젝트 참여자 필터">
+<button class="project-filter active" type="button" data-filter="all" aria-pressed="true" onclick="filterProjects('all',this)">전체</button>
+<button class="project-filter" type="button" data-filter="dasom" aria-pressed="false" onclick="filterProjects('dasom',this)">이다솜</button>
+<button class="project-filter" type="button" data-filter="gaeddit" aria-pressed="false" onclick="filterProjects('gaeddit',this)">개띠랑</button>
+<button class="project-filter" type="button" data-filter="duru" aria-pressed="false" onclick="filterProjects('duru',this)">두루</button>
+<button class="project-filter" type="button" data-filter="team" aria-pressed="false" onclick="filterProjects('team',this)">팀 프로젝트</button>
+</div>
+</div>
+<div class="project-grid">
+<article class="project-card featured" role="button" tabindex="0" aria-label="숲숲학교 프로젝트 자세히 보기" onclick="openProjectDetail('forest',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('forest',this)}" data-team="team dasom gaeddit duru" data-project="숲숲학교 숲의 문장들 경기상상캠퍼스 책 만들기">
+<span class="project-no" aria-hidden="true">01</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">🌳📖</span></div>
+<div class="project-meta"><span class="project-tag">공공문화 · 출판교육</span><span class="project-status">2026.05–11 · 봄·가을 학기</span></div>
+<h3>숲숲학교 〈숲의 문장들〉</h3>
+<p>경기상상캠퍼스의 숲을 읽고 걷고 쓰며, 각자의 기록을 한 권의 책으로 완성하는 10회 과정입니다. 다솜·개띠랑·두루와 아홉프레스 박지현이 함께 기획하고 운영합니다.</p>
+<div class="project-result">봄학기 10회 운영 · 참여자의 아홉 권 개인 책 완성<br>가을학기 일정 2026.09.20–11.22</div>
+<a class="project-link" href="https://members.ggcf.kr/events/3451" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">가을학기 공식 안내 보기 →</a>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="이다솜 감정 AI 기록 프로그램 자세히 보기" onclick="openProjectDetail('dasom-programs',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('dasom-programs',this)}" data-team="dasom" data-project="이다솜 감정 기록 AI 글쓰기 도서관 학교 복지기관 병점 향남 둥지나래 노을빛 삼괴 동탄중앙 다원이음터">
+<span class="project-no" aria-hidden="true">02</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">💛📝</span></div>
+<div class="project-meta"><span class="project-tag">감정 기록 · AI 글쓰기</span><span class="project-status">2024–2026 · 도서관·기관 과정</span></div>
+<h3>이다솜의 감정·AI 기록 프로그램</h3>
+<p>감정을 정답처럼 설명하지 않고, 참여자가 자기 경험에서 장면과 문장을 발견하도록 돕는 프로그램입니다. 도서관·학교·평생학습·복지 현장에서 연령과 목적에 맞게 이어가고 있습니다.</p>
+<div class="project-result">병점 9월 과정 · 향남·둥지나래·노을빛 9–11월 운영 일정<br>감정카드 · 글쓰기 · 숲 관찰 · 생성형 AI 활용</div>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="대림도서관 기록공작소 자세히 보기" onclick="openProjectDetail('daerim',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('daerim',this)}" data-team="duru" data-project="대림도서관 기록공작소 마음기록공작소 나의 계절 도감">
+<span class="project-no" aria-hidden="true">03</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">🍂✍️</span></div>
+<div class="project-meta"><span class="project-tag">도서관 · 시민기록</span><span class="project-status">2025–2026 · 연속 기록 과정</span></div>
+<h3>대림도서관 기록공작소</h3>
+<p>마음과 계절을 관찰하고 글과 이미지로 엮어보는 시민 기록 과정입니다. 5기 〈마음기록공작소〉에 이어 6기 〈나의 계절 도감〉을 두루가 진행합니다.</p>
+<div class="project-result">6기 2026.08.20–10.15 · 8회 과정<br>완성 기록을 함께 나누는 출간기념회 예정</div>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="개띠랑 빵탐정 프로젝트 자세히 보기" onclick="openProjectDetail('detective',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('detective',this)}" data-team="gaeddit" data-project="개띠랑 빵탐정 오리지널 IP 미스터리 코미디 연재">
+<span class="project-no" aria-hidden="true">04</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">🥐🔎</span></div>
+<div class="project-meta"><span class="project-tag">오리지널 IP · 연재</span><span class="project-status">제작·연재 프로젝트</span></div>
+<h3>개띠랑 빵!탐정</h3>
+<p>빵과 재료가 살아 움직이는 세계에서 벌어지는, 가볍고 조금 이상한 미스터리 코미디입니다. 파일럿 이야기를 시작으로 개띠랑의 새 연재 세계를 만들어갑니다.</p>
+<div class="project-result">파일럿·티저 제작 기록 · 최신 연재는 공식 채널에서 확인</div>
+<a class="project-link" href="https://www.instagram.com/gaeddirangverse/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">개띠랑 인스타그램에서 보기 →</a>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="문고리 출간 프로젝트 자세히 보기" onclick="openProjectDetail('moongori-project',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('moongori-project',this)}" data-team="gaeddit" data-project="문고리 신태림 단편소설집 북OST 출판 북토크">
+<span class="project-no" aria-hidden="true">05</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">📕🎧</span></div>
+<div class="project-meta"><span class="project-tag">출판 · 음악</span><span class="project-status">2026.07 · 출간</span></div>
+<h3>《문고리》 출간과 북OST</h3>
+<p>신태림 작가의 첫 단편소설집을 기획·출간하고, 여섯 편의 이야기와 작가가 만든 여섯 곡을 함께 경험하는 ‘읽고 듣는 소설’로 선보였습니다.</p>
+<div class="project-result">단편 6편 · 북OST 6곡 · 출간 북토크 진행</div>
+<button class="project-link" type="button" onclick="event.stopPropagation();switchView('main','moongori')">책 자세히 보기 →</button>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="흥업초 호저초 책 만들기 자세히 보기" onclick="openProjectDetail('schools',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('schools',this)}" data-team="team dasom gaeddit duru" data-project="문막교육도서관 한 학기 한 권 읽기 출판 과정 원주 흥업초 호저초 감정탐험대 공동문집">
+<span class="project-no" aria-hidden="true">06</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">🏫📚</span></div>
+<div class="project-meta"><span class="project-tag">학교 · 출판교육</span><span class="project-status">2026.04–07 · 완료</span></div>
+<h3>흥업초·호저초 책 만들기</h3>
+<p>문막교육도서관 〈한 학기 한 권 읽기: 출판 과정〉으로 원주 흥업초와 호저초 학생들이 감정을 발견하고 글과 그림으로 표현하도록 함께했습니다. 개띠랑은 수업부터 원고 편집·디자인·인쇄까지 맡아 기록을 실제 책으로 완성했습니다.</p>
+<div class="project-result">학교별 수업 6회 + 출간기념회 1회<br>학교별 학급 공동문집 1종 · 총 두 권 출간</div>
+</article>
+<article class="project-card" role="button" tabindex="0" aria-label="누릴인권센터 두루 글쓰기 과정 자세히 보기" onclick="openProjectDetail('nurile',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('nurile',this)}" data-team="duru" data-project="누릴인권센터 두루 장진호 찾아가는 평생학습 배달강좌 내 글이 하나의 이야기가 될 때 글쓰기">
+<span class="project-no" aria-hidden="true">07</span>
+<div class="project-visual" aria-hidden="true"><span class="project-symbol">📝📖</span></div>
+<div class="project-meta"><span class="project-tag">평생학습 · 글쓰기</span><span class="project-status">2026.09–11 · 운영 일정</span></div>
+<h3>내 글이 하나의 이야기가 될 때</h3>
+<p>누릴인권센터에서 두루가 진행한 찾아가는 평생학습 배달강좌입니다. 자신의 경험을 글로 풀어 하나의 이야기로 이어가는 연속 과정입니다.</p>
+<div class="project-result">2026.09.07–11.23 · 찾아가는 평생학습 배달강좌<br>운영 사례이며 신규 모집 안내는 아닙니다.</div>
+</article>
+</div>
+<p class="project-note">학교·도서관·기관과 함께할 기록 프로젝트를 찾고 계신가요? 대상과 목적에 맞춰 출판, 수업, 워크숍을 함께 설계합니다. <a href="mailto:gaeddirang085@naver.com">협업 문의하기 →</a></p>
+</div>
+</section>
+
+<section data-cat="gaedditv" class="sec-video" id="gaedditv">
+<div class="sec-title-area">
+<div>
+<h2 class="sec-h2 serif">개띠랑 온에어</h2>
+<p style="color:#666; margin-top:5px;">책의 감동을 음악과 이야기로 들어보세요 🎧</p>
+</div>
+<a href="https://www.youtube.com/@gaeddirangverse6184" target="_blank" rel="noopener noreferrer" class="sec-more">채널 바로가기 ></a>
+</div>
+
+<div class="vid-scroll" id="vidScroll"></div>
+</section>
+
+</div>
+
+<footer>
+<nav class="footer-quick" aria-label="다시 찾기"><a href="#library" onclick="return navigatePublic(event,'library')">책·카드</a><a href="/#program">수업·모임</a><a href="#projects" onclick="return navigatePublic(event,'projects')">프로젝트</a><a href="#institutions" onclick="return navigatePublic(event,'institutions')">학교·기관 의뢰</a></nav>
+<div class="footer-content">
+<div class="footer-left">
+<h3>개띠랑</h3>
+<div class="footer-info">
+대표 : 개띠랑(이진이) | 사업자등록번호 : 663-05-02444<br>
+통신판매업 신고번호 : 제2026-화성동탄-3131호<br>
+주소 : 경기도 화성시 동탄구 동탄대로5길 21, B동 W241호(송동, 라크몽) · <a href="https://map.naver.com/p/entry/place/2052456243" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">네이버 지도</a><br>
+고객센터 : 010-3343-0936 | 이메일 : gaeddirang085@naver.com<br>
+Copyright © 2022 Gaeddirang. All rights reserved. &nbsp;|&nbsp; <button type="button" class="footer-text-btn" onclick="openOverlaySafe('shippingModal')">배송·교환·반품 안내</button> &nbsp;|&nbsp; <button type="button" class="footer-text-btn" onclick="openOverlaySafe('privacyModal')">개인정보처리방침</button>
+</div>
+</div>
+<div class="footer-right">
+<div class="footer-sns">
+<a href="https://www.instagram.com/gaeddirangverse" target="_blank" rel="noopener" class="sns-icon" aria-label="개띠랑 인스타그램 열기"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+<a href="https://www.youtube.com/@gaeddirangverse6184" target="_blank" rel="noopener" class="sns-icon" aria-label="개띠랑 유튜브 열기"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+<a href="https://smartstore.naver.com/gaeddirang" target="_blank" rel="noopener" class="sns-icon" aria-label="개띠랑 스마트스토어 열기"><i class="fas fa-store" aria-hidden="true"></i></a>
+<a href="https://pf.kakao.com/_xgLxeKb" target="_blank" rel="noopener" class="sns-icon" aria-label="개띠랑 카카오톡 채널 열기"><i class="fas fa-comment" aria-hidden="true"></i></a>
+</div>
+</div>
+</div>
+</footer>
+
+<div class="chat-tooltip">오늘 뭐 찾아요? 개띠랑이 안내할게요 🐾</div>
+<button type="button" class="chat-launcher" onclick="toggleChat()" aria-label="개띠랑 안내 챗봇 열기" aria-expanded="false" aria-controls="chatWindow"><img src="assets/images/authors/gaeddirang.jpg" alt=""></button>
+<div class="chat-window" id="chatWindow" aria-label="개띠랑 안내 챗봇">
+<div class="chat-header">무엇이든 물어보세요 🐾 <button type="button" class="chat-close" onclick="toggleChat()" aria-label="챗봇 닫기">✕</button></div>
+<div class="chat-body" id="chatBody"><div class="chat-msg bot">안녕하세요, 개띠랑이에요 🐾<br>오늘은 뭐가 궁금해서 오셨어요? 아래에서 골라주시면 바로 안내해 드릴게요.</div></div>
+<div class="chat-options">
+<button class="chat-btn" onclick="sendChat('classes','수업·모임이 뭐가 있어요?')">수업·모임이 뭐가 있어요?</button>
+<button class="chat-btn" onclick="sendChat('apply','어떻게 신청해요?')">어떻게 신청해요?</button>
+<button class="chat-btn" onclick="sendChat('price','가격이 궁금해요')">가격이 궁금해요</button>
+<button class="chat-btn" onclick="sendChat('location','어디서 해요?')">어디서 해요?</button>
+<button class="chat-btn" onclick="sendChat('blindbook','블라인드북이 뭐예요?')">블라인드북이 뭐예요?</button>
+<button class="chat-btn" onclick="sendChat('delivery','배송 안내')">배송 안내</button>
+<button class="chat-btn" onclick="sendChat('refund','교환·환불')">교환·환불</button>
+<button class="chat-btn" onclick="sendChat('lecture','강연·기관 의뢰')">강연·기관 의뢰</button>
+</div>
+</div>
+
+<div class="overlay-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="nmTitle">
+<div class="new-modal-wrapper">
+<button type="button" class="nm-close" onclick="closeOverlay('detailModal')" aria-label="책 상세 닫기">✕</button>
+
+<div class="nm-header-banner">
+<button type="button" class="book-back" onclick="closeOverlay('detailModal')">← 책·카드 목록</button>
+</div>
+
+<div class="nm-body">
+<div class="nm-left">
+<img src="" class="nm-book-shadow" id="nmImage">
+</div>
+
+<div class="nm-right">
+<div class="nm-title-box">
+<h3 class="nm-title-text" id="nmTitle">제목</h3>
+<span class="nm-author-text" id="nmAuthor">저자명</span>
+<p id="nmPrice" class="nm-price"></p>
+</div>
+
+<div class="nm-specs-table" id="nmSpecs">
+</div>
+
+<div class="nm-desc-text" id="nmDesc">
+책 소개 내용이 들어갑니다.
+</div>
+</div>
+
+</div>
+
+<div class="nm-footer">
+<button class="nm-shop-btn nm-order-btn" onclick="addToCart(currentOrderBook)">
+<span>장바구니에 담기</span>
+</button>
+<button class="nm-shop-btn nm-share-btn" onclick="shareBook()" title="이 책 공유하기">
+<i class="fas fa-share-nodes"></i> <span>공유</span>
+</button>
+<a href="https://smartstore.naver.com/gaeddirang" target="_blank" rel="noopener noreferrer" class="nm-shop-btn">
+<span>스마트스토어</span> <i class="fas fa-chevron-right" style="font-size:12px;"></i>
+</a>
+</div>
+</div>
+</div>
+
+<div class="overlay-bg" id="siteSearchModal" role="dialog" aria-modal="true" aria-labelledby="siteSearchTitle">
+<div class="ux-search-panel"><button type="button" class="em-close" onclick="closeOverlay('siteSearchModal')" aria-label="검색 닫기">✕</button><h2 id="siteSearchTitle">어떤 이야기를 찾으세요?</h2><p>책·카드, 작가, 프로그램, 프로젝트를 함께 찾습니다.</p>
+<div class="search-wrapper" id="searchWrapper"><div class="search-box"><label class="visually-hidden" for="searchInput">사이트 검색어</label><input type="text" class="search-input" id="searchInput" placeholder="예: 감정, 다솜, 숲숲학교" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="search" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" aria-haspopup="listbox" oninput="liveSearch()" onkeydown="handleSearchKeys(event)"><button class="search-btn" onclick="performSearch()">검색</button></div><div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과"></div><p id="searchCount" role="status" aria-live="polite"></p></div>
+</div></div>
+
+<div class="overlay-bg" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle">
+<div class="project-detail-wrap" tabindex="-1">
+<div class="project-detail-nav">
+<button class="project-detail-back" type="button" onclick="closeProjectDetail()">← 프로젝트 목록</button>
+<button class="project-detail-close" type="button" onclick="closeProjectDetail()" aria-label="프로젝트 상세 닫기">✕ 닫기</button>
+</div>
+<div class="project-detail-hero">
+<div class="project-detail-kicker" id="projectDetailType"></div>
+<h2 class="project-detail-title" id="projectDetailTitle"></h2>
+<div class="project-detail-period" id="projectDetailPeriod"></div>
+</div>
+<div class="project-detail-grid">
+<div class="project-detail-box"><h4>프로젝트 소개</h4><p id="projectDetailIntro"></p></div>
+<div class="project-detail-box"><h4>진행 과정</h4><p id="projectDetailProcess"></p></div>
+<div class="project-detail-box"><h4>개띠랑의 역할</h4><p id="projectDetailRole"></p></div>
+<div class="project-detail-box"><h4>확인된 결과</h4><p id="projectDetailResult"></p></div>
+</div>
+<div class="project-detail-actions"><button type="button" class="btn-core" onclick="shareProject()">이 프로젝트 링크 복사</button><a class="btn-core" href="#institutions" onclick="closeProjectForInquiry();return false">비슷한 프로그램 의뢰하기 →</a></div>
+</div>
+</div>
+
+<div class="overlay-bg" id="cartModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('cartModal')" aria-label="장바구니 닫기">✕</button>
+<h2 class="em-title">장바구니</h2>
+<p class="em-subtitle">담은 책을 확인하고 한번에 주문해보세요</p>
+<div id="cartList"></div>
+<p class="cart-empty" id="cartEmpty">아직 담은 책이 없어요.</p>
+<div class="cart-footer" id="cartFooter">
+<p class="cart-total" id="cartTotal"></p>
+<button class="em-submit-btn" onclick="openCheckoutForm()">주문하러 가기</button>
+</div>
+</div>
+</div>
+
+<div class="overlay-bg" id="checkoutModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('checkoutModal')" aria-label="주문 창 닫기">✕</button>
+
+<div class="em-form" id="coForm">
+<h2 class="em-title">주문하기</h2>
+<p class="em-subtitle">주문하실 정보를 입력해주세요</p>
+<div class="co-summary-box">
+<div id="coSummaryList"></div>
+<p class="co-summary-total" id="coSummaryTotal"></p>
+</div>
+<p class="co-order-guide">🛒 주문 접수 → <b>입금 계좌 문자 안내</b> → 입금 확인 후 발송 순으로 진행돼요.<br>주문하시면 안내 문자를 보내드립니다. · <button type="button" class="em-consent-link" onclick="openOverlaySafe('shippingModal')">배송·교환·반품 안내</button></p>
+<input type="text" class="hp-field" id="coHoneypot" name="website" tabindex="-1" autocomplete="off">
+<label class="ux-field-label" for="coName">이름</label><input type="text" class="em-nickname" id="coName" autocomplete="name" placeholder="받는 분 이름">
+<label class="ux-field-label" for="coContact">연락처</label><input type="tel" class="em-nickname" id="coContact" autocomplete="tel" placeholder="주문 안내를 받을 전화번호">
+<label class="ux-field-label" for="coEmail">이메일</label><input type="email" class="em-nickname" id="coEmail" autocomplete="email" placeholder="이메일 주소">
+<label class="ux-field-label" for="coAddress">배송 주소</label><input type="text" class="em-nickname" id="coAddress" autocomplete="street-address" placeholder="우편번호와 상세 주소">
+<label class="ux-field-label" for="coMessage">배송 요청사항 (선택)</label><textarea class="em-textarea" id="coMessage" placeholder="배송 시 필요한 내용을 남겨주세요"></textarea>
+<div class="em-consent-row">
+<label><input type="checkbox" id="coConsent"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+<button type="button" class="em-consent-link" onclick="openOverlaySafe('privacyModal')">자세히 보기</button>
+</div>
+<button class="em-submit-btn" id="coSubmitBtn" onclick="submitCheckout()">주문하기</button>
+</div>
+
+<div class="em-result" id="coResult">
+<div class="em-thanks-icon">📦</div>
+<p class="em-thanks-msg">주문이 접수됐어요!<br>입금 계좌 안내를 문자로 보내드릴게요.</p>
+</div>
+
+</div>
+</div>
+
+<div class="overlay-bg" id="authModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('authModal')" aria-label="로그인 창 닫기">✕</button>
+
+<div id="authLoginView">
+<h2 class="em-title">로그인</h2>
+<p class="em-subtitle">주문 내역을 확인하려면 로그인해주세요</p>
+<label class="ux-field-label" for="authLoginEmail">이메일</label><input type="email" class="em-nickname" id="authLoginEmail" autocomplete="username" placeholder="이메일">
+<label class="ux-field-label" for="authLoginPassword">비밀번호</label><input type="password" class="em-nickname" id="authLoginPassword" autocomplete="current-password" placeholder="비밀번호">
+<button class="em-submit-btn" id="authLoginBtn" onclick="submitLogin()">로그인</button>
+<p class="auth-switch-text">계정이 없으신가요? <button type="button" onclick="showAuthView('signup')">회원가입</button></p>
+</div>
+
+<div id="authSignupView" class="hidden">
+<h2 class="em-title">회원가입</h2>
+<p class="em-subtitle">이메일과 비밀번호로 간단하게 가입해요</p>
+<label class="ux-field-label" for="authSignupEmail">이메일</label><input type="email" class="em-nickname" id="authSignupEmail" autocomplete="username" placeholder="이메일">
+<label class="ux-field-label" for="authSignupPassword">비밀번호 (6자 이상)</label><input type="password" class="em-nickname" id="authSignupPassword" autocomplete="new-password" placeholder="비밀번호">
+<div class="em-consent-row">
+<label><input type="checkbox" id="authMarketingConsent"> 신간·프로그램 소식을 이메일로 받아볼게요 (선택)</label>
+</div>
+<button class="em-submit-btn" id="authSignupBtn" onclick="submitSignup()">회원가입</button>
+<p class="auth-switch-text">이미 계정이 있으신가요? <button type="button" onclick="showAuthView('login')">로그인</button></p>
+</div>
+
+<div id="authResultView" class="em-result">
+<div class="em-thanks-icon">✉️</div>
+<p class="em-thanks-msg" id="authResultMsg">확인 메일을 보냈어요!</p>
+</div>
+
+</div>
+</div>
+
+<div class="overlay-bg" id="myOrdersModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('myOrdersModal')" aria-label="주문 내역 닫기">✕</button>
+<h2 class="em-title">내 주문 내역</h2>
+<div id="myOrdersList"></div>
+<p class="cart-empty" id="myOrdersEmpty">아직 주문 내역이 없어요.</p>
+<p class="auth-switch-text"><span onclick="logout(); closeOverlay('myOrdersModal');">로그아웃</span></p>
+</div>
+</div>
+
+<div class="overlay-bg" id="shippingModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('shippingModal')" aria-label="배송 안내 닫기">✕</button>
+<h2 class="em-title" style="font-size:22px;">배송·교환·반품 안내</h2>
+<div class="em-privacy-text">
+<h4>📦 배송 안내</h4>
+<p>· 택배(한진택배)로 발송하며, 배송비는 3,400원입니다. <b>3만원 이상 구매 시 무료</b>입니다.<br>
+· 입금 확인 후 <b>2~3영업일 이내 발송</b>되며, 발송 후 1~3일 내 도착합니다.</p>
+<h4>↩️ 교환·반품 안내</h4>
+<p>· <b>단순 변심</b>: 상품 수령 후 7일 이내 신청 가능하며, 반품 배송비는 구매자 부담입니다(3,400원, 무료배송으로 받으신 경우 6,800원).<br>
+· <b>파본·불량·오배송</b>: 상품 수령 후 7일 이내 신청 시 배송비 판매자 부담으로 교환·환불해 드립니다.<br>
+· <b>교환 배송비</b>: 6,800원<br>
+· <b>환불</b>: 반품 상품 확인 후 3영업일 이내에 입금하신 계좌로 환불해 드립니다.</p>
+<h4>⚠️ 교환·반품이 불가한 경우</h4>
+<p>· 도서의 포장(비닐 등)을 개봉한 경우<br>
+· 감정카드 등 굿즈를 개봉한 경우<br>
+· 구매자의 책임으로 상품이 훼손된 경우<br>
+· 반품 요청 기간(수령 후 7일)이 지난 경우</p>
+<h4>문의</h4>
+<p>반품·교환은 먼저 아래로 연락 주신 뒤 진행해 주세요.<br>
+고객센터 010-3343-0936 · 이메일 gaeddirang085@naver.com</p>
+</div>
+</div>
+</div>
+
+<div class="overlay-bg" id="privacyModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('privacyModal')" aria-label="개인정보처리방침 닫기">✕</button>
+<h2 class="em-title" style="font-size:22px;">개인정보 수집·이용 안내</h2>
+<div class="em-privacy-text">
+<h4>1. 수집 항목</h4>
+<p>이름, 연락처, 신청/문의 내용</p>
+<h4>2. 수집 목적</h4>
+<p>프로그램 신청 접수 및 안내, 문의 응대</p>
+<h4>3. 보유 및 이용 기간</h4>
+<p>신청 접수일로부터 1년간 보관 후 파기합니다. 단, 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.</p>
+<h4>4. 동의 거부 권리</h4>
+<p>이용자는 개인정보 수집·이용에 동의하지 않을 권리가 있습니다. 다만 동의하지 않으실 경우 프로그램 신청 접수가 제한될 수 있습니다.</p>
+<h4>문의</h4>
+<p>gaeddirang085@naver.com</p>
+</div>
+</div>
+</div>
+
+<div class="overlay-bg" id="emotionModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('emotionModal')" aria-label="감정 기록 창 닫기">✕</button>
+
+<div class="em-form" id="emForm">
+<h2 class="em-title">오늘의 감정을 남겨주세요</h2>
+<p class="em-subtitle">오늘 당신의 마음은 어땠나요? 짧게라도 괜찮아요 :)</p>
+<input type="text" class="hp-field" id="emHoneypot" name="website" tabindex="-1" autocomplete="off">
+<p class="ux-public-note" id="emotionPublicNote">남기신 기록은 닉네임과 함께 홈페이지에 공개됩니다. 연락처 등 개인 정보는 적지 말아 주세요.</p>
+<label class="ux-field-label" for="emContent">오늘의 기록</label><textarea class="em-textarea" id="emContent" aria-describedby="emotionPublicNote" placeholder="오늘의 마음을 짧게 적어주세요"></textarea>
+<label class="ux-field-label" for="emNickname">닉네임 (선택)</label><input type="text" class="em-nickname" id="emNickname" placeholder="비워두면 익명으로 남아요">
+<button class="em-submit-btn" id="emSubmitBtn" onclick="submitEmotionRecord()">기록하기</button>
+</div>
+
+<div class="em-result" id="emResult">
+<div class="em-thanks-icon">🍞</div>
+<p class="em-thanks-msg">마음을 남겨주셔서 고마워요.<br>당신의 오늘과 닮은 이야기가 여기 있어요.</p>
+<div class="em-cta-box">
+<p class="em-cta-desc">감정을 기록하고 나누는 개띠랑의 책과 카드들, 지금 만나보세요.</p>
+<a class="em-cta-btn" href="https://smartstore.naver.com/gaeddirang" target="_blank" rel="noopener noreferrer">감정 기록물 보러가기 →</a>
+</div>
+<div class="em-feed-title">다른 사람들의 오늘의 감정</div>
+<div class="em-feed" id="emFeed"><div class="em-feed-empty">불러오는 중...</div></div>
+</div>
+
+</div>
+</div>
+
+<div class="overlay-bg" id="leadModal">
+<div class="em-wrapper">
+<button type="button" class="em-close" onclick="closeOverlay('leadModal')" aria-label="소식 신청 창 닫기">✕</button>
+
+<div class="em-form" id="leadForm">
+<h2 class="em-title">나의 책 씨앗 질문지</h2>
+<p class="em-subtitle">아직 책이 되지 못한 이야기를 위한, 질문 여덟 가지. 신청을 마치면 이 화면에서 무료 PDF를 바로 내려받을 수 있어요.</p>
+<input type="text" class="hp-field" id="leadHoneypot" name="website" tabindex="-1" autocomplete="off">
+<label class="ux-field-label" for="leadEmail">이메일</label><input type="email" class="em-nickname" id="leadEmail" autocomplete="email" placeholder="이메일 주소">
+<div class="em-consent-row">
+<label><input type="checkbox" id="leadConsent"> 개인정보 수집·이용에 동의합니다 (필수)</label>
+<button type="button" class="em-consent-link" onclick="openOverlaySafe('privacyModal')">자세히 보기</button>
+</div>
+<button class="em-submit-btn" id="leadSubmitBtn" onclick="submitLead()">무료로 받기</button>
+</div>
+
+<div class="em-result" id="leadResult">
+<div class="em-thanks-icon">🌱</div>
+<p class="em-thanks-msg">신청해주셔서 고마워요.<br>아래 버튼으로 바로 받아보세요.</p>
+<div class="em-cta-box">
+<p class="em-cta-desc">질문에 답하다 보면, 자꾸 눈길이 가는 문장이 남을 거예요. 그게 당신 책의 씨앗이에요.</p>
+<a class="em-cta-btn" href="assets/downloads/gaeddirang-book-seed-questions.pdf" target="_blank" rel="noopener noreferrer" download>PDF 다운로드 →</a>
+</div>
+</div>
+
+</div>
+</div>
+
+
+<script src="assets/public-site.js"></script>
+<script src="assets/public-content.js"></script>
+<script src="assets/front/catalog.js"></script>
+<script>
+const lenis=typeof Lenis === 'function' ? new Lenis() : {raf(){},on(){}};function raf(time){lenis.raf(time);requestAnimationFrame(raf);}requestAnimationFrame(raf);
+const scrollInk=document.getElementById('scrollInk'), scrollPencil=document.getElementById('scrollPencil');
+lenis.on('scroll',(e)=>{
+const p=(e.scroll/(document.body.scrollHeight-window.innerHeight))*100; scrollInk.style.height=`${p}%`; scrollPencil.style.top=`${p}%`;
+const topBtn = document.getElementById('topBtn');
+if(window.scrollY > 300) topBtn.classList.add('visible'); else topBtn.classList.remove('visible');
+});
+const header=document.querySelector('header');
+window.addEventListener('scroll',()=>{if(window.scrollY>50)header.classList.add('scrolled');else header.classList.remove('scrolled');});
+const book=document.querySelector('.book-3d');
+document.addEventListener('mousemove',(e)=>{if(!book || typeof gsap === 'undefined')return;const x=(window.innerWidth/2-e.clientX)/25,y=(window.innerHeight/2-e.clientY)/25;gsap.to(book,{rotationY:-20+x,rotationX:10+y,duration:0.5});});
+
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function navigatePublic(event, category) {
+  if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0)) return true;
+  switchView('main',category);
+  return false;
+}
+
+function __afterNav(){ window.scrollTo({ top:0, left:0, behavior:'auto' }); setTimeout(()=>window.dispatchEvent(new Event('resize')),100); }
+function __setActiveTab(cat){
+  document.body.classList.toggle('interior-view',cat!=='home');
+  document.querySelectorAll('#header nav a, #mobileNavPanel a').forEach(a=>{const active=a.getAttribute('href')==='#'+cat;a.classList.toggle('nav-active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.querySelector('.nav-more')?.removeAttribute('open');
+  const names={library:'책·카드',authors:'작가들',finder:'기록 도구',program:'수업·모임',projects:'프로젝트',institutions:'학교·기관 의뢰',publisher:'출판사 소개',game:'게임',gaedditv:'개띠랑TV',moongori:'문고리'};
+  document.getElementById('pageTrail').hidden=cat==='home';
+  document.getElementById('pageTrailCurrent').textContent=names[cat]||'';
+  if(!location.search)document.title=names[cat]?`${names[cat]} | 개띠랑`:'개띠랑 | 책공방';
+}
+// The storefront owns only these sections. Keep all home and event links on the main site.
+const storeViews = new Set(['library','moongori','finder','projects','institutions','game','gaedditv']);
+function switchView(viewName, targetId = null, push = true) {
+  const requested = viewName === 'main' ? targetId : viewName;
+  if (['home','program','authors','publisher'].includes(requested)) {
+    location.assign(requested === 'home' ? '/' : '/#'+requested);
+    return;
+  }
+  const cat = storeViews.has(requested) ? requested : 'library';
+  const main = document.getElementById('page-main');
+  main.querySelectorAll('[data-cat]').forEach(el => {el.style.display = el.dataset.cat === cat ? '' : 'none';});
+  main.classList.add('store-ready');
+  if (push && (location.hash !== '#'+cat || location.search)) {
+    history.pushState({cat}, '', location.pathname+'#'+cat);
+  }
+  __setActiveTab(cat);
+  __afterNav();
+}
+function __routeFromHash() {
+  const hash = location.hash.slice(1);
+  const params = new URLSearchParams(location.search);
+  const cat = params.has('book') ? 'library' : params.has('project') ? 'projects' : params.has('program') ? 'program' : hash;
+  switchView('main', cat, false);
+  if (cat === 'cart' || cat === 'login') {
+    history.replaceState({}, '', location.pathname+'#library');
+    if (cat === 'cart') openCartModal();
+    else if (supabaseClient) openMyOrders();
+    else openAuthModal();
+  }
+}
+let books = [];
+
+let activeBookCategory = 'all';
+function renderBooks(filterCat = activeBookCategory) {
+activeBookCategory=filterCat;
+const container = document.getElementById('bookContainer');
+container.innerHTML = '';
+const query=(document.getElementById('libraryQuery')?.value||'').trim().toLowerCase();
+const visible=books.filter(book=>(filterCat==='all'||book.cat===filterCat)&&(`${book.title} ${book.author}`.toLowerCase().includes(query)));
+visible.forEach(book => {
+const card = document.createElement('button');
+card.type = 'button';
+card.dataset.bookTitle = book.title;
+card.className = 'book-card';
+card.onclick = () => openBookDetail(book.title);
+const typeLabel = book.cat === 'card' ? '카드' : '도서';
+card.innerHTML = `<span class="book-img-wrap ${book.title === '이러나저러나 불편한 거야 불편한 건' ? 'no-bg' : ''}"><img src="${srEscape(book.img||'')}" class="book-img" loading="lazy" alt="${srEscape(book.title)} 표지"></span><span class="book-type">${typeLabel}</span><span class="b-title">${srEscape(book.title)}</span><span class="b-author">${srEscape(book.author||'')}</span><span class="b-price">${book.price>0?Number(book.price).toLocaleString()+'원':'가격은 상세 안내에서 확인'}</span><span class="book-view">자세히 보기 →</span>`;
+container.appendChild(card);
+});
+document.getElementById('libraryCount').textContent=`${visible.length}개`;
+document.getElementById('libraryEmpty').hidden=visible.length>0;
+}
+function filterBooks(cat, trigger) { document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.toggle('active',b===trigger);b.setAttribute('aria-pressed',String(b===trigger));});renderBooks(cat); }
+function resetBookFilters(){document.getElementById('libraryQuery').value='';filterBooks('all',document.querySelector('.cat-btn'));document.getElementById('libraryQuery').focus();}
+
+function scrollLibrary(direction) {
+const container = document.getElementById('bookContainer');
+const scrollAmount = 300;
+if(direction === 'left') container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+else container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+}
+
+// [★ NEW: 상세 모달 로직 업데이트 - SIDE LAYOUT]
+let currentOrderBook = null;
+let lastBookTrigger = null;
+function openBookDetail(title, fromUrl = false) {
+const bookData = books.find(b => b.title === title) || books.find(b => b.title.includes(title));
+if (!bookData) return;
+currentOrderBook = bookData;
+if(!fromUrl)lastBookTrigger=document.activeElement;
+
+// [딥링크] 주소창에 ?book=제목 반영 → 공유 가능
+if (!fromUrl) {
+const url = `${location.pathname}?book=${encodeURIComponent(bookData.title)}#library`;
+history.pushState({ book: bookData.title }, '', url);
+}
+document.title = `${bookData.title} | 개띠랑`;
+
+// 이미지
+document.getElementById('nmImage').src = bookData.img;
+document.getElementById('nmImage').alt = `${bookData.title} 표지`;
+
+// [RIGHT COLUMN]
+// 1. Title
+document.getElementById('nmTitle').textContent = bookData.title;
+document.getElementById('nmAuthor').innerText = bookData.author;
+document.getElementById('nmPrice').textContent=bookData.price>0?Number(bookData.price).toLocaleString()+'원':'가격은 구매 안내에서 확인해 주세요';
+document.querySelector('#detailModal .nm-order-btn').disabled=!(bookData.price>0);
+
+// 2. Specs
+const specDiv = document.getElementById('nmSpecs');
+if(bookData.spec) {
+specDiv.style.display = 'block';
+specDiv.innerHTML = bookData.spec;
+} else {
+specDiv.style.display = 'none';
+}
+
+// 3. Desc
+document.getElementById('nmDesc').innerHTML = bookData.desc;
+
+setBookJsonLd(bookData); // [구조화 데이터] 이 책의 상품 정보를 구글에 전달
+const wasOpen=document.getElementById('detailModal').classList.contains('active');
+document.getElementById('detailModal').classList.add('active');
+if(!wasOpen)document.querySelector('#detailModal .nm-close')?.focus();
+}
+
+/* [★ 구조화 데이터] 열린 책의 Product 스키마를 head에 주입/갱신 */
+function setBookJsonLd(b) {
+const plainDesc = (b.desc || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+const imgUrl = b.img ? (b.img.startsWith('http') ? b.img : `https://gaeddirang.com/${b.img}`) : '';
+const data = {
+"@context": "https://schema.org",
+"@type": "Product",
+"name": b.title,
+"image": imgUrl,
+"description": plainDesc,
+"brand": { "@type": "Brand", "name": "개띠랑" },
+"offers": {
+"@type": "Offer",
+"price": String(b.price || ''),
+"priceCurrency": "KRW",
+"availability": "https://schema.org/InStock",
+"url": bookShareUrl(b),
+"seller": { "@type": "Organization", "name": "개띠랑" }
+}
+};
+let el = document.getElementById('book-jsonld');
+if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'book-jsonld'; document.head.appendChild(el); }
+el.textContent = JSON.stringify(data);
+}
+function clearBookJsonLd() {
+const el = document.getElementById('book-jsonld');
+if (el) el.remove();
+}
+
+/* [★ 공유] 미리보기 썸네일이 뜨는 전용 페이지(/b/슬러그/) 주소를 공유 */
+function bookShareUrl(b) { return GaeddirangPublic.bookShareUrl(b); }
+async function shareBook() {
+if (!currentOrderBook) return;
+const url = bookShareUrl(currentOrderBook);
+const title = currentOrderBook.title;
+if (navigator.share) {
+try { await navigator.share({ title: `${title} | 개띠랑`, url }); } catch(e) {}
+} else {
+try {
+await navigator.clipboard.writeText(url);
+alert('공유 링크를 복사했어요!\n' + url);
+} catch(e) {
+prompt('이 링크를 복사해 공유하세요:', url);
+}
+}
+}
+
+const PROJECT_DETAILS = {
+forest:{type:'공공문화 · 출판교육',title:'숲숲학교 〈숲의 문장들〉',period:'2026.05–11 · 경기상상캠퍼스',intro:'숲을 읽고 걷고 쓰며 각자의 기록을 한 권의 책으로 완성하는 봄·가을 각 10회 과정입니다.',process:'숲 관찰과 인문 활동\n개인 글쓰기와 원고 발전\n편집과 책 만들기\n완성한 책 함께 나누기',role:'다솜(이다솜): 숲해설가·감정기록가\n개띠랑(이진이): 디자이너·편집자\n두루(장진호): 기획자·인문학 강사\n아홉프레스 박지현: 책 만들기 강사',result:'봄학기 10회 운영 · 아홉 권의 개인 책 완성\n가을학기 운영 일정: 2026.09.20–11.22, 일요일 10:00–12:00\n교육1964 교육랩1·2와 야외 숲: 회차별 장소 공지 확인\n가을학기 결과와 추가 참여 여부는 별도 확인'},
+'dasom-programs':{type:'감정 기록 · AI 글쓰기',title:'이다솜의 감정·AI 기록 프로그램',period:'2024–2026 · 도서관·학교·평생학습·복지기관',intro:'감정을 정답으로 가르치거나 AI가 글을 대신 쓰게 하지 않고, 참여자가 자기 경험을 발견해 자기 말로 기록하도록 돕는 이다솜의 프로그램군입니다.',process:'감정카드로 현재 마음 발견\n경험 속 구체적인 장면 찾기\n글·그림·숲 관찰 기록으로 표현\n필요한 과정에서 생성형 AI를 보조 도구로 활용',role:'이다솜 프로그램 기획·진행\n대상과 기관에 맞춘 커리큘럼 구성\n참여자의 언어를 지키는 질문과 피드백\n감정 기록 도구와 책 만들기 연결',result:'2026년 확인된 운영 일정 (전체 횟수는 완료 실적이 아닙니다)\n병점도서관 감정기록: 9/3·10·17, 3회 일정\n향남 도서관 초등 감정 과정: 9/11–11/27, 10회 일정\n둥지나래도서관 AI 과정: 9/16–11/18, 10회 일정\n노을빛도서관 AI 과정: 9/18–11/20, 8회 일정\n삼괴도서관×장안여중 숲 관찰: 9/15·10/6·13, 3회 일정\n그 밖의 기존 활동: 동탄중앙·다원이음터·오산장애인복지관 등'},
+daerim:{type:'도서관 · 시민기록',title:'대림도서관 기록공작소',period:'2025–2026 · 영등포구립 대림도서관',intro:'시민이 자신의 마음과 계절을 관찰하고 글과 이미지로 엮어보는 연속 기록 과정입니다.',process:'5기 〈마음기록공작소〉\n6기 〈나의 계절 도감〉\n관찰·글쓰기·이미지 기록\n완성 기록 함께 나누기',role:'두루 진행\n회차별 기록 활동 구성\n개인의 기록이 한 권의 도감으로 이어지도록 지원',result:'6기 2026.08.20–10.15\n8회 과정 운영\n완성 기록 출간기념회 예정'},
+detective:{type:'오리지널 IP · 연재',title:'개띠랑 빵!탐정',period:'개띠랑 오리지널 콘텐츠 · 제작·연재 프로젝트',intro:'빵과 재료가 살아 움직이는 세계에서 벌어지는 가볍고 조금 이상한 미스터리 코미디입니다.',process:'세계관과 캐릭터 기획\n파일럿 에피소드 제작\n티저 제작\n연재 이야기 확장',role:'오리지널 IP 기획\n스토리·캐릭터 개발\n연재 콘텐츠 제작과 채널 운영',result:'파일럿·티저 제작 기록\n최신 공개 여부와 연재 일정은 공식 채널에서 확인'},
+'moongori-project':{type:'출판 · 음악',title:'《문고리》 출간과 북OST',period:'2026.07 · 개띠랑 출판',intro:'신태림 작가의 첫 단편소설집을 여섯 곡의 음악과 함께 경험하는 ‘읽고 듣는 소설’로 선보인 출판 프로젝트입니다.',process:'단편 원고 편집·제작\n도서 디자인과 출간\n이야기별 북OST 연결\n출간 북토크 진행',role:'출판 기획·편집·제작\n도서 유통과 소개\n북OST 경험 설계',result:'단편소설 6편 수록\n북OST 6곡 제작\n2026.07.28 출간\n출간 북토크 진행'},
+schools:{type:'학교 · 출판교육',title:'흥업초·호저초 책 만들기',period:'2026.04–07 · 문막교육도서관',intro:'〈한 학기 한 권 읽기: 출판 과정〉으로 두 학교 학생들의 감정 기록을 학교별 공동문집으로 완성한 프로젝트입니다.',process:'다섯 감정 탐색\n글쓰기와 2컷 만화\n원고 편집·디자인·인쇄\n학교별 출간기념회',role:'학교별 기록 수업 진행\n학생 원고 편집\n공동문집 디자인·제작\n출간기념회까지 과정 운영',result:'흥업초·호저초 각 수업 6회\n학교별 출간기념회 1회\n학교별 공동문집 1종\n총 두 권 출간'},
+nurile:{type:'평생학습 · 글쓰기',title:'내 글이 하나의 이야기가 될 때',period:'2026.09.07–11.23 · 누릴인권센터',intro:'찾아가는 평생학습 배달강좌로, 자신의 경험을 글로 풀어 하나의 이야기로 이어가는 연속 글쓰기 과정입니다. 신규 모집 안내가 아닌 운영 사례 소개입니다.',process:'내 경험에서 글감 찾기\n자신의 말로 글쓰기\n쓴 글을 하나의 이야기로 이어가기',role:'두루(장진호) 글쓰기 과정 진행',result:'감정에서 글감을 찾고 기록을 엮는 과정으로 진행했으며 11월 23일 마지막 수업을 마쳤습니다.'}
+};
+let lastProjectTrigger = null;
+let currentProjectId = '';
+function openProjectDetail(id, trigger, fromUrl = false){
+const p=PROJECT_DETAILS[id]; if(!p)return;
+if(!fromUrl)lastProjectTrigger=trigger||document.activeElement;
+currentProjectId=id;
+document.getElementById('projectDetailType').textContent=p.type;
+document.getElementById('projectDetailTitle').textContent=p.title;
+document.getElementById('projectDetailPeriod').textContent=p.period;
+document.getElementById('projectDetailIntro').textContent=p.intro;
+document.getElementById('projectDetailProcess').textContent=p.process;
+document.getElementById('projectDetailRole').textContent=p.role;
+document.getElementById('projectDetailResult').textContent=p.result;
+if(!fromUrl)history.pushState({projectModal:true},'',`${location.pathname}?project=${encodeURIComponent(id)}#projects`);
+document.getElementById('projectModal').classList.add('active');
+document.body.style.overflow='hidden';
+document.querySelector('#projectModal .project-detail-back')?.focus();
+}
+function closeProjectDetail(fromHistory=false){
+const modal=document.getElementById('projectModal'); if(!modal?.classList.contains('active'))return;
+modal.classList.remove('active'); document.body.style.overflow='';
+lastProjectTrigger?.focus?.();
+if(!fromHistory){
+if(history.state?.projectModal)history.back();
+else {history.replaceState({},'',`${location.pathname}#projects`);switchView('main','projects',false);}
+}
+}
+async function shareProject(){
+const url=`https://gaeddirang.com/store.html?project=${encodeURIComponent(currentProjectId)}#projects`;
+try{await navigator.clipboard.writeText(url);alert('프로젝트 링크를 복사했어요.');}
+catch(e){prompt('이 링크를 복사해 공유하세요:',url);}
+}
+function closeProjectForInquiry(){closeProjectDetail(true);history.replaceState({},'',`${location.pathname}#institutions`);switchView('main','institutions',false);}
+
+function filterProjects(filter, trigger){
+const cards=[...document.querySelectorAll('.project-card')];
+cards.forEach(card=>{card.hidden=filter!=='all'&&!card.dataset.team?.split(' ').includes(filter)});
+document.querySelectorAll('.project-filter').forEach(button=>{
+const active=button.dataset.filter===filter;
+button.classList.toggle('active',active);
+button.setAttribute('aria-pressed',String(active));
+});
+const visibleCount=cards.filter(card=>!card.hidden).length;
+const count=document.getElementById('projectFilterCount');
+if(count)count.textContent=`프로젝트 ${visibleCount}개`;
+trigger?.scrollIntoView?.({block:'nearest',inline:'nearest'});
+}
+
+function closeOverlay(id) {
+document.getElementById(id).classList.remove('active');
+if (id === 'detailModal' && location.search) {
+history.replaceState({}, '', `${location.pathname}#library`);switchView('main','library',false);
+document.title = '책·카드 | 개띠랑';
+}
+if (id === 'detailModal') {clearBookJsonLd();const card=[...document.querySelectorAll('.book-card')].find(el=>el.dataset.bookTitle===currentOrderBook?.title);(card||lastBookTrigger)?.focus?.();}
+}
+
+function openOverlaySafe(id) {
+document.getElementById(id).classList.add('active');
+}
+
+function toggleMobileNav() {
+const panel=document.getElementById('mobileNavPanel');
+const opened=panel.classList.toggle('active');
+panel.inert=!opened;panel.setAttribute('aria-hidden',String(!opened));
+document.getElementById('mobileNavOverlay').classList.toggle('active',opened);
+const button=document.querySelector('.hamburger-btn');
+button.setAttribute('aria-expanded',String(opened));button.setAttribute('aria-label',opened?'메뉴 닫기':'메뉴 열기');
+if(opened)panel.querySelector('.mobile-menu-close')?.focus();else button.focus();
+document.body.style.overflow=opened?'hidden':'';
+}
+
+/* [★ 오늘의 감정 기록] */
+const SUPABASE_URL = 'https://zrmljsyxeozcnfqmyumw.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpybWxqc3l4ZW96Y25mcW15dW13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM0NzkwNTAsImV4cCI6MjA5OTA1NTA1MH0.G31yEksYsiR43t2pWPwTdCrpBHcxLkZ4mYSvk5urZxQ';
+const isLocalPreview = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const previewFetch = (input, init = {}) => {
+  const method = String(init.method || input?.method || 'GET').toUpperCase();
+  if (isLocalPreview && !['GET','HEAD'].includes(method)) return Promise.resolve(new Response(JSON.stringify({message:'로컬 미리보기에서는 접수·로그인·주문을 전송하지 않습니다.'}),{status:403,headers:{'Content-Type':'application/json'}}));
+  return fetch(input,init);
+};
+const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {global:{fetch:previewFetch},auth:{persistSession:!isLocalPreview,autoRefreshToken:!isLocalPreview}});
+
+function hasShopConnection() {
+  if (supabaseClient) return true;
+  alert('연결이 끊어졌어요. 인터넷 연결을 확인하고 새로고침해 주세요.');
+  return false;
+}
+
+const MOONGORI_BOOK = {
+  slug: 'moongori',
+  title: '문고리',
+  author: '신태림',
+  cat: 'book',
+  img: 'assets/moongori/cover.png',
+  spec: '출판사 : 개띠랑<br>발행일 : 2026.07.28<br>가격 : 17,000원<br>ISBN : 979-11-992715-2-4<br>사양 : 117×180mm · 188쪽',
+  desc: '<b>“불안은 엉뚱한 곳으로 튄다.”</b><br>평범한 일상 속 사물과 관계에 숨어 있던 불안을 따라가는 신태림 작가의 첫 단편소설집입니다. 여섯 편의 단편과 작가가 직접 만든 여섯 곡의 북OST를 함께 만날 수 있습니다.',
+  price: 17000
+};
+
+// Start with all public /b/ entries and the same credit lines as the bookshop.
+const credits = new Map(catalog.books.map(b => [b.slug, b.by[0]]));
+const shopBooks = [MOONGORI_BOOK, ...GaeddirangContent.catalog].map(b => ({
+  ...b, author: credits.get(b.slug) || b.author
+}));
+
+function renderPodcastsUI(data) {
+  const scroll = document.getElementById('vidScroll');
+  if (!scroll) return;
+  scroll.innerHTML = (data || []).map(v => `<div class="media-card" onclick="window.open('${v.link_url || '#'}')">
+<div class="mc-ost-cover"><div class="mc-lp-disk"><img src="${v.cover_img}" class="mc-album-art" alt="앨범아트"></div></div>
+<div class="mc-info"><div><span class="mc-tag ${v.tag_type}">${v.tag_label}</span><h3 class="mc-title">${v.title}</h3></div><div class="mc-meta"><i class="fas fa-${v.meta_icon}"></i> ${v.meta_text}</div></div>
+</div>`).join('');
+}
+
+async function loadAllContent() {
+  const status = document.getElementById('libraryLoadState');
+  if (!supabaseClient) { status.hidden = false; return; }
+  try {
+    const { data, error } = await supabaseClient.from('books').select('*').order('sort_order');
+    if (error || !data?.length) { status.hidden = false; return; }
+    const live = new Map(data.map(b => [b.title,b]));
+    books = shopBooks.map(book => {
+      const row = live.get(book.title);
+      // Match only the public catalogue and preserve approved covers and credits.
+      if (!row || book.slug === 'moongori') return book;
+      return {...book, spec:row.spec || book.spec, desc:row.description || book.desc, price:row.price ?? book.price};
+    });
+    status.hidden = true;
+    SEARCH_INDEX = null;
+    renderBooks();
+    if (document.getElementById('detailModal').classList.contains('active') && currentOrderBook) {
+      openBookDetail(currentOrderBook.title, true);
+    }
+  } catch {
+    status.hidden = false;
+  }
+}
+
+function applyDeepLink() {
+  const params = new URLSearchParams(location.search);
+  const bookTitle = params.get('book');
+  const projectId = params.get('project');
+  if (!projectId) closeProjectDetail(true);
+  if (bookTitle) {
+    openBookDetail(bookTitle, true);
+  } else {
+    document.getElementById('detailModal').classList.remove('active');
+    clearBookJsonLd();
+    if (projectId && Object.hasOwn(PROJECT_DETAILS, projectId)) openProjectDetail(projectId,null,true);
+  }
+}
+
+function restoreStorePage() {
+  __routeFromHash();
+  applyDeepLink();
+}
+window.addEventListener('popstate', restoreStorePage);
+
+function openEmotionModal() {
+document.getElementById('emForm').classList.remove('hidden');
+document.getElementById('emResult').classList.remove('active');
+document.getElementById('emContent').value = '';
+document.getElementById('emNickname').value = '';
+document.getElementById('emHoneypot').value = '';
+document.getElementById('emotionModal').classList.add('active');
+}
+
+async function submitEmotionRecord() {
+if (!hasShopConnection()) return;
+if(document.getElementById('emHoneypot').value) { return; } // 봇 함정 필드에 값이 있으면 조용히 무시
+const content = document.getElementById('emContent').value.trim();
+if(!content) { alert('오늘의 감정을 남겨주세요!'); return; }
+const nickname = document.getElementById('emNickname').value.trim() || '익명';
+
+const btn = document.getElementById('emSubmitBtn');
+btn.disabled = true; btn.textContent = '저장 중...';
+
+const { error } = await supabaseClient.from('records').insert({ content, nickname });
+
+btn.disabled = false; btn.textContent = '기록하기';
+
+if(error) { alert('저장에 실패했어요. 잠시 후 다시 시도해주세요.'); console.error(error); return; }
+
+document.getElementById('emForm').classList.add('hidden');
+document.getElementById('emResult').classList.add('active');
+loadRecentEmotions();
+}
+
+async function loadRecentEmotions() {
+const feed = document.getElementById('emFeed');
+const { data, error } = await supabaseClient
+.from('records')
+.select('content, nickname, created_at')
+.order('created_at', { ascending: false })
+.limit(10);
+
+if(error || !data || data.length === 0) {
+feed.innerHTML = '<div class="em-feed-empty">아직 남겨진 기록이 없어요. 첫 기록의 주인공이 되어보세요!</div>';
+return;
+}
+
+const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+feed.innerHTML = data.map(r =>
+`<div class="em-feed-item"><span class="em-feed-nick">${escapeHtml(r.nickname || '익명')}</span>${escapeHtml(r.content)}</div>`
+).join('');
+}
+
+/* [★ 나의 책 씨앗 질문지 - PDF 리드마그넷] */
+function openLeadModal() {
+document.getElementById('leadForm').classList.remove('hidden');
+document.getElementById('leadResult').classList.remove('active');
+document.getElementById('leadEmail').value = '';
+document.getElementById('leadConsent').checked = false;
+document.getElementById('leadHoneypot').value = '';
+document.getElementById('leadModal').classList.add('active');
+}
+
+async function submitLead() {
+if (!hasShopConnection()) return;
+if(document.getElementById('leadHoneypot').value) { return; }
+const email = document.getElementById('leadEmail').value.trim();
+if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('이메일 형식을 확인해주세요!'); return; }
+if(!document.getElementById('leadConsent').checked) { alert('개인정보 수집·이용에 동의해주세요!'); return; }
+
+const btn = document.getElementById('leadSubmitBtn');
+btn.disabled = true; btn.textContent = '접수 중...';
+
+const { error } = await supabaseClient.from('applications').insert({
+program_name: '[PDF] 나의 책 씨앗 질문지', applicant_name: '(PDF 신청)', contact: '-', email,
+participant_count: '1인', message: '질문지 PDF 다운로드 신청', photo_consent: false, refund_confirmed: false
+});
+
+btn.disabled = false; btn.textContent = '무료로 받기';
+
+if(error) { alert('접수에 실패했어요. 잠시 후 다시 시도해주세요.'); console.error(error); return; }
+
+document.getElementById('leadForm').classList.add('hidden');
+document.getElementById('leadResult').classList.add('active');
+}
+
+/* [★ 문고리 출간알림 이메일] */
+async function submitBookAlert() {
+if (!hasShopConnection()) return;
+if(document.getElementById('mgAlertHoneypot').value) { return; } // 봇 함정
+const email = document.getElementById('mgAlertEmail').value.trim();
+if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('이메일 형식을 확인해주세요!'); return; }
+
+const btn = document.getElementById('mgAlertBtn');
+btn.disabled = true; btn.textContent = '신청 중...';
+
+const { error } = await supabaseClient.from('book_alerts').insert({ email, book_title: '문고리' });
+
+if(error) { btn.disabled = false; btn.textContent = '소식 받기'; alert('신청에 실패했어요. 잠시 후 다시 시도해주세요.'); console.error(error); return; }
+
+document.getElementById('bookAlert').innerHTML = '<p class="mg-alert-done">소식 신청을 접수했어요. 고맙습니다.</p>';
+}
+
+/* [★ 장바구니 & 주문하기] */
+const CART_KEY = 'gd_cart_v1';
+
+function getCart() {
+try {
+  const value=JSON.parse(localStorage.getItem(CART_KEY));
+  if(!Array.isArray(value)) return [];
+  return value.filter(item=>item && typeof item.title==='string' && item.title.length>0 && item.title.length<=240 && Number.isSafeInteger(item.price) && item.price>0 && item.price<=10000000 && Number.isSafeInteger(item.qty) && item.qty>0 && item.qty<=500).map(item=>({title:item.title,price:item.price,img:typeof item.img==='string'?item.img:'',qty:item.qty}));
+} catch(e) { return []; }
+}
+function saveCart(cart) {
+localStorage.setItem(CART_KEY, JSON.stringify(cart));
+updateCartBadge();
+pushCartToServer(cart);
+}
+async function pushCartToServer(cart) {
+if (!supabaseClient) return;
+const { data: sessionData } = await supabaseClient.auth.getSession();
+const session = sessionData?.session;
+if (!session) return;
+await supabaseClient.from('carts').upsert({ user_id: session.user.id, items: cart, updated_at: new Date().toISOString() });
+}
+async function loadCartFromServer() {
+const { data: sessionData } = await supabaseClient.auth.getSession();
+const session = sessionData?.session;
+if (!session) return;
+const { data } = await supabaseClient.from('carts').select('items').eq('user_id', session.user.id).maybeSingle();
+if (data?.items) {
+localStorage.setItem(CART_KEY, JSON.stringify(data.items));
+updateCartBadge();
+if (document.getElementById('cartModal').classList.contains('active')) renderCart();
+}
+}
+async function mergeCartOnLogin() {
+const { data: sessionData } = await supabaseClient.auth.getSession();
+const session = sessionData?.session;
+if (!session) return;
+const { data } = await supabaseClient.from('carts').select('items').eq('user_id', session.user.id).maybeSingle();
+const serverCart = data?.items || [];
+const localCart = getCart();
+const merged = [...serverCart];
+localCart.forEach(item => {
+const existing = merged.find(i => i.title === item.title);
+if (existing) existing.qty += item.qty;
+else merged.push(item);
+});
+localStorage.setItem(CART_KEY, JSON.stringify(merged));
+updateCartBadge();
+await supabaseClient.from('carts').upsert({ user_id: session.user.id, items: merged, updated_at: new Date().toISOString() });
+}
+function updateCartBadge() {
+const badge = document.getElementById('cartBadge');
+if (!badge) return;
+const count = getCart().reduce((sum, i) => sum + i.qty, 0);
+badge.textContent = count;
+badge.style.display = count > 0 ? 'flex' : 'none';
+}
+function addToCart(bookData) {
+if (!bookData) return;
+const cart = getCart();
+const existing = cart.find(i => i.title === bookData.title);
+if (existing) existing.qty += 1;
+else cart.push({ title: bookData.title, price: bookData.price || 0, img: bookData.img || '', qty: 1 });
+saveCart(cart);
+if(window.announceUX)announceUX(`장바구니에 담았어요: ${bookData.title}`);else alert(`장바구니에 담았어요: ${bookData.title}`);
+}
+function changeCartQty(title, delta) {
+const cart = getCart();
+const item = cart.find(i => i.title === title);
+if (!item) return;
+item.qty += delta;
+if (item.qty <= 0) { removeFromCart(title); return; }
+saveCart(cart);
+renderCart();
+}
+function removeFromCart(title) {
+saveCart(getCart().filter(i => i.title !== title));
+renderCart();
+}
+function renderCart() {
+const cart = getCart();
+const listEl = document.getElementById('cartList');
+const emptyEl = document.getElementById('cartEmpty');
+const footerEl = document.getElementById('cartFooter');
+if (cart.length === 0) {
+listEl.innerHTML = '';
+emptyEl.style.display = 'block';
+footerEl.style.display = 'none';
+return;
+}
+emptyEl.style.display = 'none';
+footerEl.style.display = 'block';
+let total = 0;
+listEl.innerHTML = cart.map(item => {
+total += (item.price || 0) * item.qty;
+return `<div class="cart-item">
+<img src="${srEscape(item.img)}" class="cart-item-img" alt="${srEscape(item.title)} 표지">
+<div class="cart-item-info">
+<p class="cart-item-title">${srEscape(item.title)}</p>
+<p class="cart-item-price">${(item.price||0).toLocaleString()}원</p>
+<div class="cart-item-qty">
+<button type="button" data-cart-qty="-1" data-cart-title="${srEscape(item.title)}" aria-label="${srEscape(item.title)} 수량 줄이기">−</button>
+<span aria-label="수량 ${item.qty}">${item.qty}</span>
+<button type="button" data-cart-qty="1" data-cart-title="${srEscape(item.title)}" aria-label="${srEscape(item.title)} 수량 늘리기">+</button>
+</div>
+</div>
+<button type="button" class="cart-item-remove" data-cart-remove="true" data-cart-title="${srEscape(item.title)}" aria-label="${srEscape(item.title)} 장바구니에서 삭제">✕</button>
+</div>`;
+}).join('');
+document.getElementById('cartTotal').textContent = `상품 합계: ${total.toLocaleString()}원 (배송비 별도)`;
+}
+document.getElementById('cartList').addEventListener('click',event=>{
+  const target=event.target.closest('button[data-cart-title]');
+  if(!target) return;
+  if(target.dataset.cartRemove) removeFromCart(target.dataset.cartTitle);
+  else changeCartQty(target.dataset.cartTitle,Number(target.dataset.cartQty));
+});
+function openCartModal() {
+renderCart();
+document.getElementById('cartModal').classList.add('active');
+}
+function renderCheckoutSummary() {
+const cart = getCart();
+let total = 0;
+document.getElementById('coSummaryList').innerHTML = cart.map(item => {
+const lineTotal = (item.price||0) * item.qty;
+total += lineTotal;
+return `<div class="co-summary-row"><span>${srEscape(item.title)} × ${item.qty}</span><span>${lineTotal.toLocaleString()}원</span></div>`;
+}).join('');
+const estimate = GaeddirangPublic.shippingEstimate(total);
+document.getElementById('coSummaryTotal').textContent = `상품 합계: ${total.toLocaleString()}원`;
+let note = document.getElementById('coShippingEstimate');
+if(!note){note=document.createElement('p');note.id='coShippingEstimate';note.className='co-shipping-note';document.getElementById('coSummaryTotal').after(note);}
+note.textContent = `안내 기준 예상 배송비: ${estimate.shipping.toLocaleString()}원\n예상 결제액: ${estimate.estimatedTotal.toLocaleString()}원\n상품 3만원 이상 무료 배송 · 최종 입금액은 주문 안내에서 확인해 주세요.`;
+}
+function openCheckoutForm() {
+const cart = getCart();
+if (cart.length === 0) { alert('장바구니가 비어있어요!'); return; }
+document.getElementById('coForm').classList.remove('hidden');
+document.getElementById('coResult').classList.remove('active');
+document.getElementById('coName').value = '';
+document.getElementById('coContact').value = '';
+document.getElementById('coEmail').value = '';
+document.getElementById('coAddress').value = '';
+document.getElementById('coMessage').value = '';
+document.getElementById('coConsent').checked = false;
+document.getElementById('coHoneypot').value = '';
+renderCheckoutSummary();
+closeOverlay('cartModal');
+document.getElementById('checkoutModal').classList.add('active');
+}
+
+async function submitCheckout() {
+if (!hasShopConnection()) return;
+if(document.getElementById('coHoneypot').value) { return; }
+const cart = getCart();
+if (cart.length === 0) { alert('장바구니가 비어있어요!'); return; }
+const buyer_name = document.getElementById('coName').value.trim();
+const contact = document.getElementById('coContact').value.trim();
+const email = document.getElementById('coEmail').value.trim();
+const shipping_address = document.getElementById('coAddress').value.trim();
+const message = document.getElementById('coMessage').value.trim();
+if(!buyer_name || !contact || !email || !shipping_address) { alert('이름, 연락처, 이메일, 배송 주소를 입력해주세요!'); return; }
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('이메일 형식을 확인해주세요!'); return; }
+if(!document.getElementById('coConsent').checked) { alert('개인정보 수집·이용에 동의해주세요!'); return; }
+
+const btn = document.getElementById('coSubmitBtn');
+btn.disabled = true; btn.textContent = '접수 중...';
+
+const itemRows = cart.map(i => ({ book_title: i.title, unit_price: Number(i.price)||0, quantity: i.qty }));
+const retryPayload = { buyer_name, contact, email, shipping_address, message:message||null, items:itemRows };
+let requestId;
+try {
+const bytes = new TextEncoder().encode(JSON.stringify(retryPayload));
+const digest = await crypto.subtle.digest('SHA-256', bytes);
+const fingerprint = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
+const storageKey = 'gaeddirang.checkout.request.v1';
+let saved = null;
+try { saved = JSON.parse(sessionStorage.getItem(storageKey)||'null'); } catch {}
+requestId = saved?.fingerprint===fingerprint && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(saved?.id||'') ? saved.id : crypto.randomUUID();
+try { sessionStorage.setItem(storageKey, JSON.stringify({fingerprint,id:requestId})); } catch {}
+const { error: orderError } = await supabaseClient.rpc('create_public_order_v1', {
+p_request_id:requestId, p_buyer_name:buyer_name, p_contact:contact, p_email:email,
+p_shipping_address:shipping_address, p_message:message||null, p_items:itemRows
+});
+if (orderError) throw orderError;
+try { sessionStorage.removeItem(storageKey); } catch {}
+} catch (orderError) {
+btn.disabled = false; btn.textContent = '주문하기';
+alert(String(orderError?.message||'').includes('ORDER_CATALOG_MISMATCH')?'책 가격 정보가 바뀌었어요. 페이지를 새로고침한 뒤 장바구니를 다시 확인해주세요.':'접수에 실패했어요. 같은 내용으로 다시 시도해도 주문이 중복되지 않아요.'); console.error(orderError); return;
+}
+
+btn.disabled = false; btn.textContent = '주문하기';
+
+saveCart([]);
+document.getElementById('coForm').classList.add('hidden');
+document.getElementById('coResult').classList.add('active');
+}
+
+/* [★ 로그인 / 회원가입 / 주문내역] */
+function showAuthView(view) {
+document.getElementById('authLoginView').classList.toggle('hidden', view !== 'login');
+document.getElementById('authSignupView').classList.toggle('hidden', view !== 'signup');
+document.getElementById('authResultView').classList.remove('active');
+}
+function openAuthModal() {
+showAuthView('login');
+document.getElementById('authLoginEmail').value = '';
+document.getElementById('authLoginPassword').value = '';
+document.getElementById('authSignupEmail').value = '';
+document.getElementById('authSignupPassword').value = '';
+document.getElementById('authModal').classList.add('active');
+}
+
+async function submitSignup() {
+if (!hasShopConnection()) return;
+const email = document.getElementById('authSignupEmail').value.trim();
+const password = document.getElementById('authSignupPassword').value;
+const marketing_consent = document.getElementById('authMarketingConsent').checked;
+if(!email || !password) { alert('이메일과 비밀번호를 입력해주세요!'); return; }
+if(password.length < 6) { alert('비밀번호는 6자 이상으로 입력해주세요!'); return; }
+
+const btn = document.getElementById('authSignupBtn');
+btn.disabled = true; btn.textContent = '가입 중...';
+const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + '/store.html', data: { marketing_consent } } });
+btn.disabled = false; btn.textContent = '회원가입';
+
+if (error) { alert('회원가입에 실패했어요: ' + error.message); return; }
+
+document.getElementById('authSignupView').classList.add('hidden');
+document.getElementById('authLoginView').classList.add('hidden');
+const resultMsg = data?.session
+? '가입이 완료됐어요! 바로 이용하실 수 있어요.'
+: '확인 메일을 보냈어요!<br>메일함에서 링크를 누르면 이 홈페이지로 돌아오면서<br>자동으로 로그인이 완료돼요. (별도로 다시 로그인하실 필요 없어요!)';
+document.getElementById('authResultMsg').innerHTML = resultMsg;
+document.getElementById('authResultView').classList.add('active');
+}
+
+async function submitLogin() {
+if (!hasShopConnection()) return;
+const email = document.getElementById('authLoginEmail').value.trim();
+const password = document.getElementById('authLoginPassword').value;
+if(!email || !password) { alert('이메일과 비밀번호를 입력해주세요!'); return; }
+
+const btn = document.getElementById('authLoginBtn');
+btn.disabled = true; btn.textContent = '로그인 중...';
+const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+btn.disabled = false; btn.textContent = '로그인';
+
+if (error) { alert('로그인에 실패했어요: ' + error.message); return; }
+await mergeCartOnLogin();
+closeOverlay('authModal');
+}
+
+async function logout() {
+await supabaseClient.auth.signOut();
+}
+
+function updateAuthNav(session) {
+const btn = document.getElementById('authNavBtn');
+if (!btn) return;
+if (session) {
+btn.innerHTML = '<i class="fas fa-user"></i> 내 주문';
+btn.onclick = openMyOrders;
+} else {
+btn.innerHTML = '<i class="fas fa-user"></i> 로그인';
+btn.onclick = openAuthModal;
+}
+}
+
+async function openMyOrders() {
+const { data: sessionData } = await supabaseClient.auth.getSession();
+const session = sessionData?.session;
+if (!session) { openAuthModal(); return; }
+
+const { data: orders, error } = await supabaseClient
+.from('orders')
+.select('id, total_amount, status, created_at, order_items(book_title, unit_price, quantity)')
+.eq('user_id', session.user.id)
+.order('created_at', { ascending: false });
+
+const listEl = document.getElementById('myOrdersList');
+const emptyEl = document.getElementById('myOrdersEmpty');
+
+if (error || !orders || orders.length === 0) {
+listEl.innerHTML = '';
+emptyEl.style.display = 'block';
+} else {
+emptyEl.style.display = 'none';
+listEl.innerHTML = orders.map(o => {
+const dateStr = new Date(o.created_at).toLocaleDateString('ko-KR');
+const itemsHtml = (o.order_items || []).map(i =>
+`<div class="my-order-item-row"><span>${srEscape(i.book_title)} × ${i.quantity}</span><span>${((i.unit_price||0)*i.quantity).toLocaleString()}원</span></div>`
+).join('');
+return `<div class="my-order-card">
+<div class="my-order-head"><span>${dateStr}</span><span class="my-order-status">${srEscape(o.status || '접수')}</span></div>
+${itemsHtml}
+<p class="my-order-total">합계: ${(o.total_amount||0).toLocaleString()}원</p>
+</div>`;
+}).join('');
+}
+
+document.getElementById('myOrdersModal').classList.add('active');
+}
+
+const isEmailConfirmRedirect = window.location.hash.includes('access_token') || window.location.hash.includes('type=signup');
+supabaseClient?.auth.onAuthStateChange((event, session) => {
+updateAuthNav(session);
+if (isEmailConfirmRedirect && event === 'SIGNED_IN') {
+mergeCartOnLogin();
+alert('이메일 인증이 완료됐어요! 자동으로 로그인됐습니다 🎉');
+history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+});
+supabaseClient?.auth.getSession().then(({ data }) => {
+updateAuthNav(data?.session);
+if (data?.session && !isEmailConfirmRedirect) loadCartFromServer();
+});
+
+/* 도서, 카드, 작가, 모임, 프로젝트 통합 검색 */
+const srEscape = (str) => String(str).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let SEARCH_INDEX = null;
+function getSearchIndex() {
+if (SEARCH_INDEX) return SEARCH_INDEX;
+const idx = [];
+books.forEach(b => {
+const plainDesc = (b.desc || '').replace(/<[^>]+>/g, '');
+idx.push({
+type: b.cat === 'card' ? '카드' : '도서', title: b.title, sub: b.author,
+text: (b.title + ' ' + b.author + ' ' + plainDesc).toLowerCase(),
+action: () => { switchView('main','library');openBookDetail(b.title); }
+});
+});
+for (const person of catalog.people) {
+  idx.push({type:'작가', title:person.name[0], sub:'개띠랑 소개',
+    text:person.name.join(' ').toLowerCase(), action:()=>switchView('authors')});
+}
+for (const program of GaeddirangContent.programs) {
+  const title = program.title.replace(/<[^>]+>/g, ' ');
+  idx.push({type:'프로그램', title, sub:'모임 일정과 신청 안내',
+    text:title.toLowerCase(), action:()=>location.assign('/?program='+encodeURIComponent(program.slug)+'#program')});
+}
+document.querySelectorAll('.project-card').forEach(card => {
+const title = card.querySelector('h3')?.textContent?.trim() || '프로젝트';
+const sub = card.querySelector('p')?.textContent?.trim() || '';
+const text = `${title} ${sub} ${card.dataset.project || ''}`.toLowerCase();
+idx.push({
+type: '프로젝트', title, sub,
+text,
+action: () => { switchView('main', 'projects');filterProjects('all',document.querySelector('.project-filters button'));card.click(); }
+});
+});
+SEARCH_INDEX = idx;
+return SEARCH_INDEX;
+}
+
+function searchQuery(q) {
+q = q.trim().toLowerCase();
+if (!q) return [];
+return getSearchIndex().filter(item => item.text.includes(q)).slice(0, 8);
+}
+
+function closeSearchResults() {
+const box = document.getElementById('searchResults');
+box.classList.remove('active');
+box.innerHTML = '';
+document.getElementById('searchInput').setAttribute('aria-expanded', 'false');
+document.getElementById('searchInput').removeAttribute('aria-activedescendant');
+activeSearchOption=-1;
+}
+let activeSearchOption=-1;
+function openSiteSearch(){openOverlaySafe('siteSearchModal');document.getElementById('searchInput').focus();}
+function selectSearchResult(index){const result=searchQuery(document.getElementById('searchInput').value)[index];if(!result)return;closeOverlay('siteSearchModal');closeSearchResults();document.getElementById('searchInput').value='';result.action();}
+function handleSearchKeys(event){
+const options=[...document.querySelectorAll('#searchResults .sr-item')];
+if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();if(!options.length)return;activeSearchOption=activeSearchOption<0?(event.key==='ArrowDown'?0:options.length-1):(activeSearchOption+(event.key==='ArrowDown'?1:-1)+options.length)%options.length;options.forEach((el,i)=>el.setAttribute('aria-selected',String(i===activeSearchOption)));document.getElementById('searchInput').setAttribute('aria-activedescendant',options[activeSearchOption].id);options[activeSearchOption].scrollIntoView({block:'nearest'});}
+if(event.key==='Enter'){event.preventDefault();if(activeSearchOption>=0)selectSearchResult(activeSearchOption);else performSearch();}
+}
+
+function liveSearch() {
+const q = document.getElementById('searchInput').value;
+const box = document.getElementById('searchResults');
+if (!q.trim()) { closeSearchResults(); return; }
+const results = searchQuery(q);
+activeSearchOption=-1;document.getElementById('searchInput').removeAttribute('aria-activedescendant');
+document.getElementById('searchCount').textContent=results.length?`${results.length}개의 결과${results.length===8?' · 최대 8개 표시':''}`:'검색 결과가 없어요. 다른 검색어를 입력해 주세요.';
+document.getElementById('searchInput').setAttribute('aria-expanded', 'true');
+if (results.length === 0) {
+box.innerHTML = '<div class="sr-empty">검색 결과가 없어요. 다른 키워드로 찾아보세요!</div>';
+} else {
+box.innerHTML = results.map((r, i) => `<div class="sr-item" role="option" id="sr-opt-${i}" data-idx="${i}"><span class="sr-badge">${srEscape(r.type)}</span><div class="sr-text"><div class="sr-title">${srEscape(r.title)}</div><div class="sr-sub">${srEscape(r.sub || '')}</div></div></div>`).join('');
+box.querySelectorAll('.sr-item').forEach(el => {
+el.addEventListener('click', () => selectSearchResult(Number(el.dataset.idx)));
+});
+}
+box.classList.add('active');
+}
+
+function performSearch() {
+const query = document.getElementById('searchInput').value.trim();
+if (!query) { document.getElementById('searchCount').textContent='검색어를 입력해 주세요.';document.getElementById('searchInput').focus();return; }
+const results = searchQuery(query);
+if (results.length === 0) {
+liveSearch();
+return;
+}
+if (results.length === 1) {
+selectSearchResult(0);
+return;
+}
+liveSearch();
+}
+
+document.addEventListener('click', (e) => {
+const wrapper = document.getElementById('searchWrapper');
+if (wrapper && !wrapper.contains(e.target)) closeSearchResults();
+});
+
+let quizScore={bread:0, emotion:0, mind:0};
+function nextQuiz(step){ document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active')); document.getElementById(`qStep${step}`).classList.add('active'); }
+function answerQuiz(type){ if(['together','talk','fun'].includes(type)) quizScore.bread++; if(['sad','emotion','write'].includes(type)) quizScore.emotion++; if(['alone','deep'].includes(type)) quizScore.mind++; const current = document.querySelector('.quiz-step.active'); const currentIdNum = parseInt(current.id.replace('qStep', '')); if(currentIdNum < 4) nextQuiz(currentIdNum + 1); }
+function showResult(lastType){
+if(lastType==='fun') quizScore.bread += 2; if(lastType==='deep') quizScore.mind += 2;
+let res = {img:'assets/books/gaeddirang_bread_q_card.jpg', name:'빵 질문 카드', desc:'함께 대화하며 즐거움을 기록하고 싶은 당신에게!'};
+if(quizScore.emotion >= quizScore.bread && quizScore.emotion >= quizScore.mind) {
+res = {img:'assets/books/dasom_32_emotion_cards.jpg', name:'32가지 감정 카드', desc:'내 마음의 색깔을 섬세하게 표현해보세요.'};
+if(quizScore.emotion >= 3) res = {img:'assets/books/dasom_35_uncomfortable_emotion_cards.jpg', name:'35가지 불편 감정 카드', desc:'복잡한 마음을 마주하고 해소해보세요.'};
+}
+if(quizScore.mind >= quizScore.bread && quizScore.mind >= quizScore.emotion) {
+res = {img:'assets/books/duru_check_card1.jpg', name:'두루 마음 체크', desc:'깊은 내면을 성찰하고 위로하는 시간.'};
+}
+document.getElementById('resCardImg').src = res.img;
+document.getElementById('resName').innerText = res.name;
+document.getElementById('resDesc').innerText = res.desc;
+document.getElementById('resCardImg').alt=res.name;
+document.getElementById('resDetailLink').href=new URL(bookShareUrl({img:res.img,title:res.name})).pathname;
+document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+document.getElementById('qResult').classList.add('active');
+window.confetti?.({particleCount:150,spread:70,origin:{y:0.6}});
+}
+function resetQuiz(){ quizScore={bread:0, emotion:0, mind:0}; document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active')); document.getElementById('qResult').classList.remove('active'); document.getElementById('qStep0').classList.add('active'); }
+function shareResult(){ navigator.clipboard.writeText(window.location.href).then(()=>alert('홈페이지 주소가 복사되었습니다! 친구에게 공유해보세요.')); }
+
+let selectedPath='',paths={'bread':{q:'가장 좋아하는 빵은?',icon:'📝',title:'빵 기록가', img:'assets/images/authors/gaeddirang.jpg'},'emotion':{q:'지금 기분을 한 단어로 표현한다면?',icon:'🎨',title:'감정 기록가', img:'assets/images/authors/dasom.jpg'},'mind':{q:'내려놓고 싶은 걱정 하나는?',icon:'🧘',title:'마음 기록가', img:'assets/images/authors/duru.jpg'}};
+function startGame(t){selectedPath=t;document.getElementById('gStep1').classList.remove('active');document.getElementById('gStep2').classList.add('active');document.getElementById('qBox').innerText=paths[t].q;}
+function finishGame(){
+if(!document.getElementById('ansInput').value){alert('기록을 입력해주세요!');return;}
+document.getElementById('gStep2').classList.remove('active');document.getElementById('gStep3').classList.add('active');
+document.getElementById('resIcon').innerHTML = `<img src="${paths[selectedPath].img}" class="res-img-result">`;
+document.getElementById('resTitle').innerText=paths[selectedPath].title;
+window.confetti?.({particleCount:150,spread:70,origin:{y:0.6}});
+}
+function resetGame(){document.getElementById('gStep3').classList.remove('active');document.getElementById('gStep1').classList.add('active');document.getElementById('ansInput').value='';}
+
+const chatResponses = {
+'classes': `수업·모임에서 이번 달 모임과 다음 일정을 확인할 수 있어요.<br><button class="chat-btn" onclick="switchView('main','program')">일정과 공식 안내 보기</button>`,
+'apply': `프로그램 카드에는 확인된 회차 정보가 있어요. 최신 접수 상태와 추가 참여 가능 여부는 카드에 연결된 네이버 예약·공식 안내에서 확인해 주세요. 책·카드는 스토어에서 구매할 수 있어요.<br><button class="chat-btn" onclick="switchView('main','program')">프로그램과 공식 안내 보기</button>`,
+'price': `프로그램마다 참가비가 달라서, 각 프로그램 카드를 열면 참가비와 일정이 함께 안내돼요. 책·카드 가격은 스토어에서 확인하실 수 있어요.<br><button class="chat-btn" onclick="switchView('main','program')">프로그램에서 확인</button> <button class="chat-btn" onclick="window.open('https://smartstore.naver.com/gaeddirang')">스토어에서 상품 보기</button>`,
+'location': `개띠랑 책공방은 <b>경기 화성 동탄 라크몽</b>에 있어요! 📍<br>경기도 화성시 동탄구 동탄대로5길 21, B동 W241호<br>방문 전 인스타 DM으로 한 번 확인해 주시면 더 좋아요.<br><button class="chat-btn" onclick="window.open('https://map.naver.com/p/entry/place/2052456243')">네이버 지도·길찾기</button> <button class="chat-btn" onclick="window.open('https://www.instagram.com/gaeddirangverse')">인스타로 문의</button>`,
+'blindbook': `표지 대신 키워드 카드로 만나는, 열어보기 전엔 모르는 책이에요. 지금 내 마음에 맞는 한 권을 개띠랑이 골라드리는 재미가 있죠. 어떤 게 나올지는 직접 열어보는 게 제맛이에요 🐾<br><button class="chat-btn" onclick="switchView('main','library')">서재 구경하기</button> <button class="chat-btn" onclick="switchView('main','finder')">나에게 맞는 도구 찾기</button>`,
+'delivery': `한진택배로 보내드리고 배송비는 3,400원, 3만원 이상이면 무료예요. 입금 확인 후 2~3영업일 안에 발송되고, 보낸 뒤 1~3일이면 도착해요.<br><button class="chat-btn" onclick="openOverlaySafe('shippingModal')">배송·환불 자세히</button>`,
+'refund': `단순 변심은 받으신 후 7일 이내 신청 가능하고(반품비는 구매자 부담), 파본·오배송은 저희가 배송비 부담으로 바꿔드려요. 먼저 연락 주시면 빠르게 도와드릴게요.<br><button class="chat-btn" onclick="openOverlaySafe('shippingModal')">교환·환불 규정 보기</button> <button class="chat-btn" onclick="location.href='mailto:gaeddirang085@naver.com'">문의 메일 보내기</button>`,
+'lecture': `도서관·학교·기업 대상 맞춤 기록 프로그램을 제안해 드려요. 대상과 인원을 메일로 알려주시면 딱 맞게 구성해서 회신드릴게요.<br><button class="chat-btn" onclick="location.href='mailto:gaeddirang085@naver.com'">강연·협업 문의 메일</button>`,
+'default': `더 궁금한 게 있다면 인스타 DM으로 편하게 물어봐 주세요 🐾`
+};
+function toggleChat() { const win = document.getElementById('chatWindow'); const tooltip = document.querySelector('.chat-tooltip'); const launcher = document.querySelector('.chat-launcher'); win.classList.toggle('active'); const isOpen = win.classList.contains('active'); launcher.setAttribute('aria-expanded', String(isOpen)); launcher.setAttribute('aria-label', isOpen ? '개띠랑 안내 챗봇 닫기' : '개띠랑 안내 챗봇 열기'); if(isOpen) tooltip.style.display = 'none'; else tooltip.style.display = 'block'; }
+function sendChat(type, label) { const body = document.getElementById('chatBody'); const userDiv = document.createElement('div'); userDiv.className = 'chat-msg user'; userDiv.innerText = label || (typeof event !== 'undefined' && event.target ? event.target.innerText : ''); body.appendChild(userDiv); body.scrollTop = body.scrollHeight; setTimeout(() => { const botDiv = document.createElement('div'); botDiv.className = 'chat-msg bot'; const response = chatResponses[type] || chatResponses['default']; botDiv.innerHTML = typeof response === 'function' ? response() : response; body.appendChild(botDiv); body.scrollTop = body.scrollHeight; }, 500); }
+
+// Local book pages must be browsable even when the account service is unavailable.
+books = shopBooks;
+renderBooks();
+updateCartBadge();
+restoreStorePage();
+loadAllContent();
+if (supabaseClient) {
+  supabaseClient.from('podcasts').select('*').order('sort_order')
+    .then(({data}) => renderPodcastsUI(data)).catch(() => {});
+}
+</script>
+
+</body>
+</html>
