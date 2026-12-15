@@ -22,6 +22,11 @@ gtag('config', 'G-PXC9NRPNSL');
 
 <meta name="description" content="개띠랑 책공방 — 감정을 기록하고 나누는 책과 카드, 워크숍 프로그램을 만나보세요. 개띠랑, 이다솜, 장두루가 함께하는 기록 메이트 프로젝트.">
 <link rel="canonical" href="https://gaeddirang.com/">
+<link rel="alternate" hreflang="ko" href="https://gaeddirang.com/">
+<link rel="alternate" hreflang="en" href="https://gaeddirang.com/en/">
+<link rel="alternate" hreflang="ja" href="https://gaeddirang.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://gaeddirang.com/">
+<link rel="stylesheet" href="assets/visitor-guide.css">
 <link rel="icon" type="image/png" href="assets/images/brand/gd-universe-logomark.png">
 
 <meta name="naver-site-verification" content="54f9b325bd7295d048e84bd567bc5a1650a2e82d" />
@@ -1552,12 +1557,14 @@ background: rgba(0, 0, 0, 0.5);
 <a class="mtab mt-g" href="#projects" onclick="return navigatePublic(event,'projects')">프로젝트</a>
 <a class="mtab mt-b" href="#institutions" onclick="return navigatePublic(event,'institutions')">학교·기관 의뢰</a>
 </nav>
+<div class="site-language-desktop" role="group" aria-label="언어 선택"><a href="/en/" lang="en" hreflang="en">English</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
 <details class="nav-more"><summary>소개와 더보기</summary><nav class="gnb-sub" aria-label="소개와 더보기">
 <a href="#authors" onclick="return navigatePublic(event,'authors')">작가들</a>
 <a href="#publisher" onclick="return navigatePublic(event,'publisher')">출판사 소개</a>
 <a href="#finder" onclick="return navigatePublic(event,'finder')">나에게 맞는 기록 도구</a>
 <a href="#game" onclick="return navigatePublic(event,'game')">게임</a>
 <a href="#gaedditv" onclick="return navigatePublic(event,'gaedditv')">개띠랑TV</a>
+<a href="https://duru-writing-room.duruburi.chatgpt.site">두루쓰기 기록실</a>
 </nav></details>
 <button type="button" class="header-search" onclick="openSiteSearch()" aria-label="사이트 전체 검색"><i class="fas fa-search" aria-hidden="true"></i></button>
 <button class="auth-nav-btn" id="authNavBtn" onclick="openAuthModal()"><i class="fas fa-user"></i> 로그인</button>
@@ -1578,6 +1585,8 @@ background: rgba(0, 0, 0, 0.5);
 <a href="#publisher" onclick="toggleMobileNav();return navigatePublic(event,'publisher')">출판사 소개</a>
 <a href="#game" onclick="toggleMobileNav();return navigatePublic(event,'game')">게임</a>
 <a href="#gaedditv" onclick="toggleMobileNav();return navigatePublic(event,'gaedditv')">개띠랑TV</a>
+<div class="site-language-mobile" role="group" aria-label="언어 선택"><a href="/en/" lang="en" hreflang="en">English</a><a href="/ja/" lang="ja" hreflang="ja">日本語</a></div>
+<a href="https://duru-writing-room.duruburi.chatgpt.site">두루쓰기 기록실</a>
 <button type="button" class="mnav-cta" onclick="toggleMobileNav(); openEmotionModal()">기록 시작하기 ›</button>
 </div>
 <nav id="pageTrail" class="page-trail" aria-label="현재 위치" hidden><a href="#" onclick="return navigatePublic(event,'home')">홈</a><span aria-hidden="true"> / </span><span id="pageTrailCurrent" aria-current="page"></span></nav>
@@ -1873,7 +1882,8 @@ background: rgba(0, 0, 0, 0.5);
 </div>
 <div class="img-slot filled" style="aspect-ratio:16/7"><img src="assets/images/program-group-writing.webp" alt="글을 쓰는 두루·개띠랑·다솜" loading="lazy"></div>
 </div>
-<div class="program-toolbar"><div class="program-filters" aria-label="프로그램 일정 분류"><button type="button" class="active" aria-pressed="true" onclick="filterPrograms('all',this)">전체</button><button type="button" aria-pressed="false" onclick="filterPrograms('current',this)">진행·예정 일정</button><button type="button" aria-pressed="false" onclick="filterPrograms('past',this)">지난 회차</button></div><p>일정이 진행 중이어도 모집 중이라는 뜻은 아닙니다. 추가 참여는 공식 안내에서 확인해 주세요.</p></div>
+<div class="program-toolbar"><div class="program-filters" aria-label="프로그램 일정 분류"><button type="button" class="active" aria-pressed="true" onclick="filterPrograms('all',this)">전체</button><button type="button" aria-pressed="false" onclick="filterPrograms('current',this)">진행·예정 일정</button><button type="button" aria-pressed="false" onclick="filterPrograms('past',this)">지난 회차</button></div><p>지금 신청할 수 있는 모임에는 ‘모집 중’ 표시가 붙어요. <a href="https://www.instagram.com/gaeddirang0bbang/" target="_blank" rel="noopener">중간 합류는 책공방 인스타그램 DM으로 문의해 주세요.</a></p></div>
+<p class="duru-guide-entry"><a href="https://duru-writing-room.duruburi.chatgpt.site">두루쓰기 기록실</a> · 질문 카드를 한 장 골라 바로 써 보세요. 기록은 이 브라우저에만 저장됩니다.</p>
 <div class="prog-grid-wrap"><div class="prog-grid" id="progGrid"></div>
 </div>
 <p id="programEmpty" class="ux-empty" hidden>이 분류에 등록된 일정이 없어요. 전체 목록이나 공식 안내를 확인해 주세요.</p>
@@ -2172,7 +2182,7 @@ background: rgba(0, 0, 0, 0.5);
 <div class="footer-info">
 대표 : 개띠랑(이진이) | 사업자등록번호 : 663-05-02444<br>
 통신판매업 신고번호 : 제2026-화성동탄-3131호<br>
-주소 : 경기도 화성시 동탄구 동탄대로5길 21, B동 W241호(송동, 라크몽) · <a href="https://map.naver.com/p/entry/place/2052456243" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">네이버 지도</a><br>
+주소 : 경기 화성시 동탄구 송동 726-1, 라크몽 B동 2층 복도 안쪽 W241호 · <a href="https://map.naver.com/p/entry/place/2052456243" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">네이버 지도</a><br>
 고객센터 : 010-3343-0936 | 이메일 : gaeddirang085@naver.com<br>
 Copyright © 2022 Gaeddirang. All rights reserved. &nbsp;|&nbsp; <button type="button" class="footer-text-btn" onclick="openOverlaySafe('shippingModal')">배송·교환·반품 안내</button> &nbsp;|&nbsp; <button type="button" class="footer-text-btn" onclick="openOverlaySafe('privacyModal')">개인정보처리방침</button>
 </div>
@@ -3161,7 +3171,7 @@ const CURRENT_NOTICES = [{
   title: '[이용 안내] 개띠랑 책공방 방문 전 확인해 주세요',
   date_label: '09.08',
   published_on: '2026-09-08',
-  body: '개띠랑 책공방은 경기도 화성시 동탄구 동탄대로5길 21, 라크몽 B동 W241호에 있습니다. 방문 전 운영 여부를 개띠랑 인스타그램 DM으로 확인해 주세요. 홈페이지 하단의 네이버 지도 링크에서 위치와 길찾기를 확인할 수 있습니다.'
+  body: '개띠랑 책공방은 경기도 화성시 동탄구 동탄대로5길 21, 라크몽 B동 W241호에 있습니다. 책만 둘러보는 방문에는 예약이 필요하지 않습니다. 운영 소식은 책공방 인스타그램(@gaeddirang0bbang)을 확인해 주세요. 홈페이지 하단의 네이버 지도 링크에서 위치와 길찾기를 확인할 수 있습니다.'
 }, {
   category: 'notice',
   title: '[신청 안내] 운영 일정과 현재 모집 여부를 구분해 확인해 주세요',
@@ -3198,7 +3208,7 @@ const CURRENT_NEWS = [...GaeddirangContent.news, {
   category: 'news',
   title: '[프로젝트 기록] 숲숲학교 봄학기, 아홉 권의 개인 책',
   published_on: '2026-09-30', date_label: '09.30',
-  body: '숲숲학교 봄학기는 숲 관찰과 글쓰기, 편집과 책 만들기를 연결한 10회 과정으로 진행됐고 아홉 권의 개인 책이 완성됐습니다. 개띠랑 팀과 아홉프레스 박지현이 함께한 과정입니다. 가을학기 운영 일정과 추가 참여 여부는 별도 공식 안내를 확인해 주세요.'
+  body: '숲숲학교 봄학기는 숲 관찰과 글쓰기, 편집과 책 만들기를 연결한 10회 과정으로 진행됐고 아홉 권의 개인 책이 완성됐습니다. 개띠랑 팀과 아홉프레스 박지현이 함께한 과정입니다. 가을학기도 2026년 11월 22일에 마쳤으며, 봄·가을의 활동과 완성작은 프로젝트에서 만나보실 수 있습니다.'
 }, {
   category: 'news',
   title: '[운영 일정] 대림도서관 기록공작소 6기 · 8.20–10.15',
@@ -3270,14 +3280,8 @@ function renderProgramHighlights() {
   const title = document.getElementById('homeProgramTitle');
   const summary = document.getElementById('homeProgramSummary');
   if (!title || !summary) return;
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-  if (today >= '2026-11-28' && today <= '2026-12-31') {
-    title.innerHTML = '12월 책공방 모임과<br>1월 책 만들기';
-    summary.textContent = '연말 책 모임 · 함께 읽기 · 글쓰기 · 겨울 산책 · 책 짓는 사이 2기. 일정과 참가비, 네이버 예약은 수업·모임에서 확인해 주세요.';
-    return;
-  }
   title.innerHTML = open.length ? `지금 신청 가능한<br>프로그램 ${open.length}개` : '나에게 맞는 수업,<br>다음 참여 일정 확인하기';
-  summary.textContent = open.length ? open.map(programPlainTitle).join(' · ') : '감정 기록 · AI 글쓰기 · 일상 글쓰기 · 숲 기록. 지난 회차와 진행 중인 과정을 살펴보고, 최신 접수 상태는 공식 페이지에서 확인해 주세요.';
+  summary.textContent = open.length ? open.map(programPlainTitle).join(' · ') : '함께 읽기, 일상 글쓰기, 겨울 산책, 책 만들기 등 모임별 일정과 최신 접수 상태를 확인해 주세요.';
 }
 
 /* [★ 콘텐츠 CMS 연동] notices/programs/podcasts/books/authors/reviews를 Supabase에서 불러와 렌더링 */
