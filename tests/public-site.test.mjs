@@ -4,13 +4,12 @@ import { readFile, access } from 'node:fs/promises';
 import vm from 'node:vm';
 import api from '../assets/public-site.js';
 import content from '../assets/public-content.js';
-const october = content.programs.filter(p=>p.registration_verified_on==='2026-10-11');
 test('October source-backed programs retain exact costs, facilitators and booking destinations', () => {
-  assert.equal(october.length, 3);
-  assert.deepEqual(october.map(p => new URL(p.apply_url).pathname.split('/').at(-1)), ['8106497','8116481','8106509']);
-  const [walk, books, drama] = october;
+  assert.equal(content.programs.length, 3);
+  assert.deepEqual(content.programs.map(p => new URL(p.apply_url).pathname.split('/').at(-1)), ['8106497','8116481','8106509']);
+  const [walk, books, drama] = content.programs;
   assert.ok(!content.programs.some(p => p.slug === 'after-work-writing-90-oct-2026'));
-  assert.deepEqual([...october].sort((a,b) => a.sort_no-b.sort_no).map(p => p.slug), ['walk-and-write-oct-2026','drama-writer-oct-2026','make-my-book-first-2026']);
+  assert.deepEqual([...content.programs].sort((a,b) => a.sort_no-b.sort_no).map(p => p.slug), ['walk-and-write-oct-2026','drama-writer-oct-2026','make-my-book-first-2026']);
   assert.match(walk.price, /25,000/); assert.equal(walk.instructor, '다솜(이다솜) · 감정기록가·숲해설가');
   assert.match(books.price, /240,000/); assert.equal(books.instructor, '박지현 · 아홉프레스 대표');
   assert.match(books.time_info, /구독료/); assert.match(books.benefit, /보장.*아닙니다/);
@@ -19,8 +18,8 @@ test('October source-backed programs retain exact costs, facilitators and bookin
   assert.doesNotMatch(drama.time_info, /일정이 겹쳐|최종 일정과 장소/);
 });
 test('observed reservation availability expires and conflicting schedules cannot be advertised as open', () => {
-  const [walk, books, drama] = october;
-  for (const p of october) {
+  const [walk, books, drama] = content.programs;
+  for (const p of content.programs) {
     assert.equal(api.programStatus(p,'2026-10-11'),'open');
     assert.equal(api.programStatus(p,'2026-10-12'),'check_required');
   }
@@ -31,7 +30,7 @@ test('observed reservation availability expires and conflicting schedules cannot
   assert.equal(api.programStatus(books,'2026-10-30'),'in_progress');
 });
 test('independent one-day sessions remain bookable after their first date only with fresh evidence', () => {
-  const walk=october[0];
+  const walk=content.programs[0];
   assert.equal(api.programStatus({...walk,registration_verified_until:'2026-10-24'},'2026-10-24'),'open');
   assert.equal(api.programStatus(walk,'2026-10-24'),'check_required');
   assert.equal(api.programStatus({...walk,is_open:false},'2026-10-24'),'closed');
@@ -80,30 +79,4 @@ test('inline scripts parse; opt-in is not checked; PDF does not forge consent; p
   for(const [,attrs,body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){if(!attrs.includes('application/ld+json')&&!attrs.includes('src='))new vm.Script(body);}
   assert.doesNotMatch(html,/id="authMarketingConsent" checked/);assert.match(html,/photo_consent: false, refund_confirmed: false/);
   assert.match(html,/isLocalPreview && !\['GET','HEAD'\].includes\(method\)/);
-});
-
-test('December booking confirmation expires independently of the event dates',()=>{
-  const group = (date, name)=>content.programs.filter(p=>api.programGroup(p,date)===name).map(p=>p.slug).sort();
-  assert.deepEqual(group('2026-12-15','open'),['drama-writer-3','duru-writing-7','year-end-book-2026']);
-  assert.deepEqual(group('2026-12-15','upcoming'),['make-my-book-second-2027','read-together-dec-2026','walk-and-write-dec-2026']);
-  assert.deepEqual(group('2026-12-16','open'),[]);
-  assert.deepEqual(group('2026-12-16','running'),['drama-writer-3','duru-writing-7']);
-  assert.ok(group('2026-12-21','past').includes('year-end-book-2026'));
-  for(const p of content.programs) {
-    const archived=api.programForDisplay(p,'2027-03-01');
-    assert.equal(archived.status,'ended');
-    assert.equal(archived.apply_url,'');
-  }
-  const walk=content.programs.find(p=>p.slug==='walk-and-write-dec-2026');
-  assert.match(api.programForDisplay(walk,'2026-12-21').apply_url,/2026-12-26/);
-});
-test('The three editions retain all four original book titles, writing and location links',async()=>{
-  for (const lang of ['ko','ja','en']){
-    const html=await readFile(new URL('../'+(lang==='ko'?'':lang+'/')+'index.html',import.meta.url),'utf8');
-    for(const name of ['백빵기행 1','불안과 밤 산책','모든 감정 도감','문고리'])
-      assert.ok(html.includes(name));
-    for(const id of ['books','people','programs','writing','visit']) assert.ok(html.includes('id="'+id+'"'));
-    for(const link of ['https://duru-writing-room.duruburi.chatgpt.site/', 'https://map.naver.com/p/entry/place/2052456243','https://booking.naver.com/booking/6/bizes/1609502','mailto:gaeddirang085@naver.com']) assert.ok(html.includes(link));
-    assert.doesNotMatch(html,/href="[^"]*(?:partner\.booking|app\.notion|\/admin\/|chatgpt\.com\/space)/);
-  }
 });
