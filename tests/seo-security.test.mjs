@@ -19,7 +19,8 @@ test('sitemap contains only canonical pages and no query variants', async () => 
   const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');
   assert.ok(!sitemap.includes('?program='));
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(locations.length, 17);
+  assert.equal(locations.length, 19);
+  for (const path of ['ja','en']) assert.ok(locations.includes('https://gaeddirang.com/'+path+'/'));
   assert.equal(new Set(locations).size, locations.length);
   assert.ok(locations.every((url) => url.startsWith('https://gaeddirang.com/')));
 });
