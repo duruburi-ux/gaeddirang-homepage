@@ -149,3 +149,130 @@ window.WorkspaceDesign = (() => {
   init();
   return {init, sync, deactivate};
 })();
+
+// Layout for the sign-in screen. Keep the existing controls and their event handlers.
+;(() => {
+  const style = document.createElement('link')
+  style.rel = 'stylesheet'
+  style.href = new URL('studio-refresh.css?v=20261215a', document.currentScript.src).href
+  document.head.append(style)
+  const node = (tag, className, label = '') => {
+    const el = document.createElement(tag)
+    el.className = className
+    el.textContent = label
+    return el
+  }
+  const image = (src,alt='') => {
+    const el = document.createElement('img')
+    el.alt = alt
+    el.src = src
+    return el
+  }
+  const entry = document.querySelector('#loginView .login-card')
+  if (entry && !entry.closest('.studio-entry')) {
+    const wrap = node('div','studio-entry')
+    const art = node('div','studio-illustration')
+    art.append(image('../assets/images/portal-programs.webp'))
+    entry.before(wrap)
+    wrap.append(art,entry)
+    const logo = node('a','studio-logo')
+    logo.href = '/'
+    logo.append(image('../assets/images/brand/gd-universe-logo.png','개띠랑 홈페이지'))
+    entry.querySelector('.login-eyebrow')?.replaceWith(logo)
+    entry.querySelector('h1').textContent = '책공방 관리실'
+    entry.querySelector('p').textContent = '개띠랑 운영자 계정으로 로그인해 주세요.'
+    entry.querySelectorAll('label').forEach(label=>label.classList.remove('sr-only'))
+    entry.querySelector('#resetLink').textContent = '비밀번호 재설정'
+    const message=entry.querySelector('[role="status"]')
+    // Preserve a denial notice if sign-out immediately clears the live status.
+    if(message)new MutationObserver(changes=>{
+      if (message.textContent || !entry.getClientRects().length) return
+      const removed=changes.flatMap(c=>Array.from(c.removedNodes))
+      if(removed.some(n=>n.textContent==='이 계정은 관리 권한이 없어요.')) message.textContent='이 계정은 관리 권한이 없어요.'
+    }).observe(message,{childList:true})
+  }
+  const main = document.getElementById('appView')
+  const home = document.getElementById('tab-home')
+  if (!main || !home) return
+  const panel = node('aside','studio-sessions')
+  panel.setAttribute('aria-label','모임 준비')
+  panel.hidden = true
+  home.querySelector('.dash-priority')?.after(panel)
+  const link = (title,href,style) => {
+    const a = node('a',style,title)
+    a.href=href
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    return a
+  }
+  const visit = s => '/bookshop/#board/ko/'+encodeURIComponent(s.slug)+'/'+encodeURIComponent(s.date)
+  const active = () => !main.classList.contains('hidden') && !home.classList.contains('hidden') && !document.hidden
+  let generation=0, pending=false, last='', current=null
+  function clear() {
+    generation++
+    pending=false
+    current=null
+    last=''
+    panel.hidden=true
+    panel.replaceChildren()
+  }
+  function show(){
+    if(!active() || !current)return
+    const now=new Date(Date.now()+32400000).toISOString().slice(0,16)
+    const next=current.calendar.filter(s=>s.date+'T'+s.end>now).slice(0,3)
+    const first=next[0]
+    const live=first && first.date+'T'+first.start<=now
+    const key=now.slice(0,10)+live+next.map(visit).join()+current.presenter
+    if(key===last)return
+    last=key
+    const header=node('div','studio-header')
+    header.append(node('h2','',live?'지금 진행 중':'다가오는 모임'),link('전체 달력 ↗','/calendar/',''))
+    const card=node('div','studio-card')
+    if(first){
+      const day=first.date===now.slice(0,10)?'오늘':first.date.slice(5).replace('-','.')
+      const step=first.session?' · '+first.session+'회차':''
+      card.append(node('small','studio-time',day+'  '+first.start+'–'+first.end+' · '+first.place),
+        node('h3','',first.title+step), node('p','',first.presenter+' 진행'))
+    }else card.append(node('p','','다음 모임 일정이 아직 없습니다.'))
+    const actions=node('div','studio-actions')
+    actions.append(link('진행판 열기 ↗',current.presenter,'studio-open'))
+    if(first)actions.append(link('참여자 화면 ↗',visit(first),'studio-guest'))
+    card.append(actions)
+    const list=node('div','studio-list')
+    next.slice(1).forEach(item=>{
+      const row=link('',visit(item),'studio-session')
+      row.append(node('time','',item.date.slice(5).replace('-','.')),node('b','',item.title),node('span','',item.start))
+      list.append(row)
+    })
+    panel.replaceChildren(header,card,list)
+    panel.hidden=false
+  }
+  async function update(){
+    if(!active())return clear()
+    if(pending)return
+    const token=++generation
+    pending=true
+    try {
+      // Only the verified response supplies the destination. No URL is persisted.
+      const {data,error}=await sb.functions.invoke('meeting-board?view=workspace',{method:'GET'})
+      if(token!==generation)return
+      if(error||!active()||!Array.isArray(data?.calendar)||typeof data.presenter!=='string')return clear()
+      const destination=new URL(data.presenter,location.origin)
+      if(destination.origin!==location.origin||!/^\/[a-z0-9-]+\/$/.test(data.presenter))return clear()
+      current=data
+      show()
+    }catch{
+      if(token===generation)clear()
+    }finally{
+      if(token===generation)pending=false
+    }
+  }
+  const observer = new MutationObserver(update)
+  for(const el of [main,home])observer.observe(el,{attributes:true,attributeFilter:['class']})
+  document.addEventListener('visibilitychange',update)
+  window.addEventListener('pagehide',clear)
+  window.addEventListener('pageshow',update)
+  setInterval(()=>{if(active())update()},60000)
+  setInterval(show,15000)
+  update()
+})()

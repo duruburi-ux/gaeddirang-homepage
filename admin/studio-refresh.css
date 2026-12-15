@@ -1,0 +1,136 @@
+/* Shared paper, ink and accent colours. Keep every module's access and visibility states. */
+@font-face{font-family:StudioGalmuri;src:url("../assets/front/Galmuri11-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+ --canvas:#faf8f1;--surface:#fffef9;--ink:#2c3128;--muted:#68695e;--line:#deddd0;
+ --accent:#226148;--accent-soft:#e4efdf;--orange-d:#21563f;--studio-honey:#f4d8a1;
+ --studio-pixel:StudioGalmuri,"Apple SD Gothic Neo",sans-serif;
+}
+body.workspace-design{word-break:keep-all;overflow-wrap:anywhere}
+body.workspace-design :is(input,textarea){word-break:normal}
+#loginView{background:#f4efdf;min-height:100dvh;padding:30px}
+.studio-entry{display:grid;grid-template-columns:1.12fr 1fr;max-width:930px;width:100%;border:1px solid #c4b995;background:#fffef9;box-shadow:0 4px 0 #d9ceb4,0 20px 50px #66563814;overflow:hidden;border-radius:22px}
+.studio-illustration{position:relative;display:flex;align-items:flex-end;justify-content:center;isolation:isolate;background:#f3d7a7 url("../assets/front/shop.webp") 48% 65%/cover no-repeat}
+.studio-illustration img{width:99%;max-width:500px;filter:drop-shadow(0 5px 0 #44261c22);margin-bottom:8%}
+.studio-logo{display:inline-flex;align-items:center;margin-bottom:26px}
+.studio-logo img{display:block;width:130px}
+.studio-entry .login-card{max-width:none;padding:clamp(28px,4vw,62px);box-shadow:none;border:0;border-radius:0;background:var(--surface);min-width:0}
+.login-card h1{font:700 25px/1.5 var(--studio-pixel);color:#363525}
+.login-card p{margin:6px 0 26px;font-size:14px}
+.login-card label{display:block;margin:9px 0;font-weight:650;font-size:13px}
+.login-card input{font-size:16px;background:#fff;min-height:49px}
+.login-card .btn-primary{margin-top:12px;background:var(--accent);box-shadow:0 3px #18392c;color:white}
+.login-card .btn-primary:hover{background:#174b38}
+.login-card .login-msg{color:var(--danger)}
+.login-card .login-msg:empty{margin:0;min-height:6px}
+.login-card .login-link{color:var(--accent)}
+body.management-view .personal-plan-sidebar,body .personal-plan-sidebar{background:#f2eddb;border-right:1px solid #d9d2ba}
+body .personal-plan-brand{margin:0 0 24px;padding:0 6px;gap:0 10px}
+.personal-plan-brand>span,.personal-plan-mobile-head a span{background:transparent url("../assets/images/brand/gd-universe-logomark.png") center/contain no-repeat;font-size:0;color:transparent;border-radius:0}
+.personal-plan-brand b{font:700 18px var(--studio-pixel);color:#50351f}
+.workspace-main-nav button{color:#554f3e;font-size:14px;gap:12px}
+.workspace-main-nav button::before{content:"";width:8px;height:14px;border:1px solid #9d8160;border-radius:1px;background:linear-gradient(#fff7dd 0 16%,#b49161 16% 26%,#fff7dd 26% 75%,#b49161 75% 86%,#fff7dd 86%)}
+.workspace-main-nav button[aria-current=page]::before{border-color:#fae4af;background:var(--studio-honey)}
+.workspace-main-nav button[aria-current=page]{background:var(--accent);color:#fffdf6}
+.workspace-area-subnav [aria-current=page]{background:#fffdf4;color:#24593f}
+.workspace-main-nav button:hover,.workspace-area-subnav button:hover,.personal-plan-sidebar-foot>button:hover{background:#fffbee;color:#244e36}
+.ux-command-trigger{color:#65583f;border-color:#d6c9a5;background:#fffdf6}
+.ux-command-trigger kbd{background:#f8f4e5;border-color:#d6c9a5}
+.personal-plan-sidebar-foot .personal-plan-account{font-size:12px}
+body.management-view main{padding-top:36px}
+#tab-home:not(.hidden){gap:30px;max-width:1140px}
+#tab-home>.dash-top{display:flex;align-items:center;margin:0;min-height:110px;background:var(--surface);border-bottom:1px solid #b4bda8;padding:16px 24px 16px 33px;border-radius:12px 12px 2px 2px;position:relative;isolation:isolate}
+#tab-home>.dash-top::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent);border-radius:7px 0 0 0}
+#tab-home>.dash-top::after{content:"";position:absolute;bottom:0;left:clamp(218px,24%,300px);height:100%;width:172px;background:url("../assets/images/portal-programs.webp") bottom/contain no-repeat,url("../assets/images/portal-programs.webp") bottom/contain no-repeat;z-index:-1}
+#tab-home .dash-date{color:#696045;font-size:13px;font-weight:650}
+#tab-home .dash-top h1{font:700 31px/1.3 var(--studio-pixel)!important;margin:6px 0 0;color:#2b4837}
+#tab-home .workspace-home-actions button{padding-inline:15px;font-size:13px;background:#fffcf2;border-color:#ded5bc}
+#tab-home .workspace-home-actions button:first-child{color:#28513e;background:#e6efd9;border-color:#c8d6bd}
+#tab-home .workspace-home-actions button:hover{background:#f7e4b6;color:#56381c}
+#tab-home .dash-total{font-size:13px;color:#904624;font-weight:700}
+#tab-home .dash-section-head,.studio-header{min-height:36px;display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;gap:10px}
+#tab-home .dash-section-head h2,.studio-header h2{margin:0;font-size:20px;color:#343b30}
+#tab-home .todo-grid{display:grid;grid-template-columns:minmax(0,1fr);background:#fffef9;border-radius:12px}
+#tab-home .todo{grid-template-columns:minmax(43px,max-content) minmax(0,1fr) auto;gap:2px 16px;align-items:center;min-height:78px;padding:13px 18px;border-right:0;background:transparent}
+#tab-home .todo:hover{background:#f7f4e7}
+#tab-home .todo .n{grid-column:1;grid-row:1/3;display:grid;justify-content:center;align-content:center;min-width:43px;height:43px;border-radius:10px;padding:0 7px;background:var(--accent-soft);color:var(--accent);font-size:21px}
+#tab-home .todo.hot .n{background:#ffead0;color:#9e4824}
+#tab-home .todo.unknown .n{background:#eeeae4;color:#6a665c}
+#tab-home .todo .l{grid-column:2;grid-row:1;align-self:end;font-weight:700;font-size:15px}
+#tab-home .todo .context{display:block;grid-column:2;grid-row:2;align-self:start;font-size:12px}
+#tab-home .todo .go{grid-column:3;grid-row:1/3;color:var(--accent);font-size:12px}
+#tab-home .workspace-section-note{font-size:13px;color:var(--muted)}
+#tab-home .team-workboard-tools>summary{font-size:13px;color:var(--accent)}
+#tab-home .workspace-capture{border-color:#c1b28e}
+#tab-home .studio-sessions{order:1;min-width:0}
+.studio-sessions a{text-decoration:none;color:var(--accent);min-height:44px;display:flex;align-items:center;font-weight:650;font-size:13px}
+.studio-sessions a:hover{text-decoration:underline;text-underline-offset:3px}
+.studio-header a{margin-block:-4px}
+.studio-card{position:relative;isolation:isolate;background:#ffefc9;border:1px solid #dfc895;box-shadow:0 3px #eddbb7;padding:24px 20px 18px;border-radius:12px}
+.studio-card::before{content:"";position:absolute;top:-6px;right:22px;width:68px;height:16px;background:repeating-linear-gradient(90deg,#dfb76eb3 0 3px,#ead1a0d9 3px 6px);transform:rotate(6deg)}
+.studio-card h3{font:700 clamp(19px,1.5vw,24px)/1.45 var(--studio-pixel);color:#503722;margin:12px 0 5px}
+.studio-card .studio-time{color:#75471c;font-size:13px;font-weight:680}
+.studio-card p{font-size:14px;margin:0;color:#685031}
+.studio-actions{display:flex;gap:8px;margin-top:21px}
+.studio-actions a{flex:1;min-height:45px;justify-content:center;border:1px solid #ba9a5b;background:#fff9ea;border-radius:8px;color:#644625;padding:6px}
+.studio-actions .studio-open{background:var(--accent);color:white;border-color:#224d39}
+.studio-actions a:hover{filter:brightness(.96);text-decoration:none}
+.studio-list{margin-top:16px}
+.studio-session{gap:16px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.studio-session time,.studio-session span{color:#78684f;font-size:13px;font-variant-numeric:tabular-nums}
+.studio-session span{margin-left:auto}
+.studio-session b{font-size:14px;line-height:1.5;color:var(--ink);font-weight:600}
+@media(min-width:1101px){
+ #tab-home:not(.hidden){display:grid;grid-template-columns:minmax(0,1.4fr) minmax(315px,1fr);align-items:start;gap:28px 38px}
+ #tab-home>*{grid-column:1/-1;min-width:0}
+ #tab-home>.dash-priority{grid-column:1}
+ #tab-home:has(.studio-sessions[hidden])>.dash-priority{grid-column:1/-1}
+ #tab-home>.studio-sessions{grid-column:2}
+}
+@media(max-width:1100px){
+ #tab-home>.dash-top{flex-direction:row;padding:16px 17px 16px 24px;min-height:98px}
+ #tab-home>.dash-top::after{display:none}
+ #tab-home .dash-top h1{font-size:26px!important}
+}
+@media(max-width:800px){
+ body.management-view main{padding:76px 16px calc(96px + env(safe-area-inset-bottom))}
+ .personal-plan-mobile-head{background:#faf6e8;border-color:#ded5bc}
+ .personal-plan-mobile-head a b{font:700 14px var(--studio-pixel)}
+ .ux-mobile-nav{background:#fffcf2;border-color:#ded5bc}
+ .ux-mobile-nav button[aria-current=page]{color:var(--accent);background:var(--accent-soft)}
+ #tab-home:not(.hidden){gap:23px}
+ #tab-home>.dash-top{display:block;padding:4px 0 0;background:none;border:0}
+ #tab-home>.dash-top::before{display:none}
+ #tab-home>.dash-top::after{display:block;width:40%;left:auto;right:0;top:0;height:84px;background-position:center}
+ #tab-home .workspace-home-actions{margin-top:13px}
+ #tab-home .workspace-home-actions button{min-height:44px;flex:1;padding:6px}
+ #tab-home .studio-sessions{order:0}
+ #tab-home .dash-section-head h2,.studio-header h2{font-size:18px}
+ #tab-home .dash-section-head,.studio-header{margin-bottom:8px;min-height:34px}
+ .studio-card{padding:16px}
+ .studio-card h3{margin:7px 0 4px}
+ .studio-actions{margin-top:12px}
+ .studio-list{margin-top:9px}
+ .studio-session{padding:9px 2px;gap:10px}
+ #tab-home .todo{min-height:70px;padding:11px;gap:2px 11px}
+ #tab-home .todo .n{min-width:38px;height:38px;font-size:19px}
+ #tab-home .todo .l{font-size:14px}
+ #tab-home .todo .context{font-size:12px}
+ #loginView{padding:18px}
+ .studio-entry{max-width:410px;display:block}
+ .studio-illustration{height:clamp(110px,22dvh,190px);background-position:center 74%}
+ .studio-illustration img{height:97%;object-fit:contain;margin:0}
+ .studio-entry .login-card{padding:24px}
+ .studio-logo{margin-bottom:12px}.studio-logo img{width:106px}
+ .login-card h1{font-size:21px}
+ .login-card p{font-size:13px;margin:5px 0 18px}
+ .login-card input{margin:0 0 6px}
+}
+@media(max-width:370px){
+ #tab-home .todo{grid-template-columns:33px minmax(0,1fr) auto;gap:4px 8px;padding:11px 7px}
+ #tab-home .todo .n{min-width:32px;height:32px;font-size:17px}
+ .studio-actions a{font-size:12px}
+ .studio-entry .login-card{padding:20px}
+}
+#tab-home .dash-lead{display:none}
+.studio-illustration::before{content:"";position:absolute;bottom:8%;height:0;width:99%;max-width:500px;padding-top:66%;background:url("../assets/images/portal-programs.webp") bottom center / contain no-repeat;z-index:-1}
+@media(max-width:800px){.studio-illustration::before{bottom:0;width:100%;height:97%;padding:0}}
