@@ -63,6 +63,7 @@ dialog::backdrop{background:#2e1a12a6;backdrop-filter:blur(3px)}
 .single h3{font-size:26px}
 .single p{margin:.4em 0}
 .byline{font-weight:700}
+#page .single .workCredit{font-weight:600;color:#215a42;margin-top:0}
 .look{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:2px dashed #dfb378;margin:22px 0 0;padding-top:15px;font-weight:bold}
 .slides{display:flex;align-items:center;gap:12px}
 .slides .key{min-width:44px}

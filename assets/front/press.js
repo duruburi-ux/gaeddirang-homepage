@@ -70,9 +70,9 @@ function render(){
     <a class="benchLink" href="${workPath}">${l('작업 전시 보기','制作実績','View our work')}　→</a></div>
     <a href="${workPath}" class="benchStory">
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
-      <div class="benchText"><b>${l('한 권의 책을 함께 만듭니다.','一緒に、一冊の本を作ります。','From manuscripts to finished books')}</b>
-      <p>${l('아이들이 그린 두 컷 만화부터 소설과 음악이 함께 담긴 책까지. 개띠랑이 편집하고 디자인한 책들을 만나 보세요.','子どもたちの二コマ漫画から、音楽と一緒に読む小説まで。編集や装丁を手がけた本をご紹介します。','A classroom’s two-panel comics. A short story collection with a soundtrack. See the books we’ve edited, illustrated and designed.')}</p></div>
-      <div class="benchBooks"><img loading="lazy" src="/assets/moongori/cover.png" alt="문고리"><img loading="lazy" src="/assets/books/gaeddirang_korea_bread_odyssey.jpg" alt="대한민국 빵집 대장정"><img loading="lazy" src="/assets/books/duru_toward_outside_of_depression.jpg" alt="우울의 바깥을 향하며"></div>
+      <div class="benchText"><b>${l('우리 책은 대부분 직접 디자인해요.','自分たちの手で本をデザイン。','We design most of our own books.')}</b>
+      <p>${l('화성·오산 열 학교의 시집부터 흥업초와 호저초의 문집, 대림도서관의 에세이집까지. 교실과 도서관에서도 함께 책을 만듭니다.','華城・烏山地域の十校の詩集や、小学生の文集、大林図書館のエッセイ集。学校や図書館と一緒に本を作ります。','We also make poetry collections with schools in Hwaseong and Osan, classroom anthologies in Wonju and books of essays with Daerim Library.')}</p></div>
+      <div class="benchBooks"><img loading="lazy" src="/assets/moongori/cover.png" alt="문고리"><img loading="lazy" src="/assets/books/duru_anxiety_night_walk.jpg" alt="불안과 밤 산책"><img loading="lazy" src="/assets/books/duru_toward_outside_of_depression.jpg" alt="우울의 바깥을 향하며"></div>
     </a>
   </section>
   <div class="bottomrow">

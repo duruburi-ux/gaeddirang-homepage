@@ -56,7 +56,8 @@ function bookDetail(num){
  const seq=listOf(shelf)
  const joins=b.makers.length===1?go('author'+b.makers[0],l('이 작가의 책과 카드','この人の作品','More by this creator')):b.makers.length>1?go('people',label('people')):''
  return `<div class="single"><img src="${covers[num]}" alt="${b.title}"><div>
-    <div class="category">${genreOf(num)}</div><h3 lang="ko">${b.title}</h3><p class="byline">${txt(b.by)}</p><p>${txt(b.desc)}</p>${extras(num)}
+    <div class="category">${genreOf(num)}</div><h3 lang="ko">${b.title}</h3><p class="byline">${txt(b.by)}</p>
+    ${workGallery.credit(b.slug)?`<p class="byline workCredit">${workGallery.credit(b.slug)}</p>`:''}<p>${txt(b.desc)}</p>${extras(num)}
     <div class="purchase"><strong>${priceLabel(b)}</strong>${buyLink(b)}</div>
     <div class="savebar">${markButton(num,false)}${basketLink()}</div>
     <div class="subgroup">${joins}${navToContact()}</div>
