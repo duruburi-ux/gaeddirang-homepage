@@ -4,14 +4,22 @@ function render(){
  document.body.classList.toggle('fair',isFair)
  html.lang=['ko','ja','en'][lang]
  document.title=isFair?l('개띠랑의 책장 | 도서전','Gaeddirang の本棚','Gaeddirang Books | Book fair'):l('개띠랑 | 동탄 책공방','Gaeddirang 本の工房','Gaeddirang Books | Dongtan')
- const navNames=[l('책과 카드','本とカード','Books'),l('개띠랑 소개','私たち','About'),l('모임','集まり','Events'),l('두루쓰기','執筆室','Writing'),l('방문·문의','アクセス','Visit & contact')]
+ const locale=languages[lang]
+ const tourPath='/bookshop/#shelf/'+locale
+ const workPath='/bookshop/#gallery/'+locale
  const nav=isFair?[
     buttons('books',l('책과 카드','本とカード','Books & cards')),
     buttons('people',l('만든 사람들','作り手','Creators')),
     buttons('contact',l('출판·판권 문의','お問い合わせ','Contact')),
     buttons('local',icontext('pin',l('동탄 책공방','東灘の工房','Bookshop')),'to-local')
-  ].join(''):['books','people','events','write','visit'].map((id,i)=>buttons(id,navNames[i])).join('')
- const direct=l('오시는 길','アクセス','Directions'), join=l('모임 신청','集まりと予約','Events')
+  ].join(''):[
+   buttons('books',l('책과 카드','本とカード','Books')),
+   buttons('events',l('모임 일정','集まり','Events')),
+   `<a href="${tourPath}">${l('책방 탐험','書店探検','Explore')}</a>`,
+   `<a href="${workPath}">${l('작업 전시','制作実績','Our work')}</a>`,
+   buttons('write',l('두루쓰기','執筆室','Writing'))
+ ].join('')
+ const direct=l('오시는 길','アクセス','Directions'), join=l('모임 보기','集まりと予約','Events')
  const artistsTitle=l('세 작가의 캐릭터를 누르면 작가별 책장이 열려요.','三人をタップすると、それぞれの本棚が開きます。','Choose a creator to open their bookshelf.')
  const shopName=isFair?fairName():l('개띠랑 <em>책공방</em>','Gaeddirang <em>本の工房</em>','Gaeddirang <em>Books</em>')
  const headline=isFair?fairPitch():l('빵집을 따라 떠난 여행과<br>말로 다 못 한 마음을 책으로 만들어요.','パンの旅や言葉にしにくい気持ちを、<br>絵と文章で本にしています。','We make books about bakery trips and feelings that are hard to put into words.')
@@ -22,7 +30,7 @@ function render(){
  const names=[l('개띠랑','Gaeddirang','Gaeddirang'),l('이다솜','ダソム','Dasom'),l('장두루','ドゥル','Duru')]
  front.innerHTML=`
  <header>
-   <button class="brand" data-act="${isFair?'local':'fair'}" aria-label="${isFair?l('동탄 책공방','東灘の工房','Bookshop'):l('도서전 책장','ブックフェアの本棚','Book fair shelf')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"><span>${isFair?'Gaeddirang':l('도서전','フェア','Fair')} ${isFair?'':'›'}</span></button>
+   <a class="brand" href="/#home/${locale}" aria-label="${l('개띠랑 홈','ホーム','Gaeddirang home')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"></a>
    <nav aria-label="${l('주 메뉴','メインメニュー','Main navigation')}">${nav}</nav>
    ${languageMenu()}
  </header>
@@ -35,7 +43,7 @@ function render(){
        ${isFair?fairKicker():''}<div class="rubric">${icon('logo')} ${l('동탄호수공원 옆 독립출판사','湖のそばの小さな出版社','An independent press in Korea')}</div>
        <h1>${shopName}</h1>
        <p>${headline}</p>
-       <div class="tools">${isFair?fairTools():''}${isFair?'':buttons('events',icontext('cal',join),'solid')}${isFair?'':buttons('visit',icontext('pin',direct),'clear')}</div>
+       <div class="tools">${isFair?fairTools():''}${isFair?'':buttons('events',icontext('cal',orderedEvents('events').length?l('모임 신청','集まりと予約','Book a group'):join),'solid')}${isFair?'':buttons('visit',icontext('pin',direct),'clear')}</div>
       </div>
     </section>
     <div class="artists" role="group" aria-label="${artistsTitle}">
@@ -49,23 +57,28 @@ function render(){
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
-  <div class="tourEntries"><a class="intoTour" href="/bookshop/#board/${languages[lang]}">
-   ${icon('paw')}<b>${l('온라인 책방','オンライン書店','Bookshop tour')}</b>
-   <span>${l('열두 띠 친구와 모임 게시판, 연습 노트를 찾아보세요.','十二支の仲間と掲示板や練習帳を探そう。','Explore the meeting board and scratchpad with a zodiac friend.')}</span>
-   <strong>${l('들어가기','入る','Enter')}　›</strong></a>
-  ${workGallery.entrance()}</div>
   <div class="tables">
    <section class="ourbooks">
-    <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('책장 열기','本棚へ','Browse all')+'　→')}</div>
+    <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('전체 '+catalog.books.length+'종 보기','全'+catalog.books.length+'点','All '+catalog.books.length+' titles')+'　→')}</div>
     <div class="realbooks">${catalog.books.slice(0,4).map((book,n)=>buttons('book'+n,'<img src="'+covers[n]+'" alt="'+book.title+'"><span aria-hidden="true">'+book.title+'</span>','volume')).join('')}</div>
    </section>
    ${frontMeetings()}
   </div>
+  <section class="atBench">
+    <div class="sectionhead"><h2>${icontext('books',l('책이 되기까지','本ができるまで','Making books'))}</h2>
+    <a class="benchLink" href="${workPath}">${l('작업 전시 보기','制作実績','View our work')}　→</a></div>
+    <a href="${workPath}" class="benchStory">
+      <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
+      <div class="benchText"><b>${l('한 권의 책을 함께 만듭니다.','一緒に、一冊の本を作ります。','From manuscripts to finished books')}</b>
+      <p>${l('아이들이 그린 두 컷 만화부터 소설과 음악이 함께 담긴 책까지. 개띠랑이 편집하고 디자인한 책들을 만나 보세요.','子どもたちの二コマ漫画から、音楽と一緒に読む小説まで。編集や装丁を手がけた本をご紹介します。','A classroom’s two-panel comics. A short story collection with a soundtrack. See the books we’ve edited, illustrated and designed.')}</p></div>
+      <div class="benchBooks"><img loading="lazy" src="/assets/moongori/cover.png" alt="문고리"><img loading="lazy" src="/assets/books/gaeddirang_korea_bread_odyssey.jpg" alt="대한민국 빵집 대장정"><img loading="lazy" src="/assets/books/duru_toward_outside_of_depression.jpg" alt="우울의 바깥을 향하며"></div>
+    </a>
+  </section>
   <div class="bottomrow">
-   ${buttons('people','<div><h2>'+icontext('paw',l('개띠랑 세 사람','三人の作り手','Meet the team'))+'</h2><p>'+catalog.people.map(p=>'<span style="white-space:nowrap">'+txt(p.name)+'</span>').join(' · ')+'</p></div><aside>'+faces.map(f=>'<img src="'+f+'" alt="">').join('')+'</aside>','bottomlink people')}
+   ${buttons('people','<div><h2>'+icontext('paw',l('책을 만든 세 사람','三人の作り手','Meet the team'))+'</h2><p>'+catalog.people.map(p=>'<span style="white-space:nowrap">'+txt(p.name)+'</span>').join(' · ')+'</p></div><aside>'+faces.map(f=>'<img src="'+f+'" alt="">').join('')+'</aside>','bottomlink people')}
    ${buttons('write','<div><h2>'+icontext('pencil',label('write'))+'</h2><p>'+l('아무도 읽지 않아도 남겨 두고 싶은 이야기가 있나요?','誰にも読まれなくても、書き残したい話はありますか？','What story would you keep, even if nobody read it?')+'</p></div><img alt="" src="'+writing+'">','bottomlink writing')}
   </div>
-  ${buttons('fair',icontext('books',l('도서전 책장','ブックフェアの本棚','Book fair shelf'))+'<i>›</i>','openFair')}
+  ${buttons('fair',icontext('books',l('해외 독자를 위한 도서전 책장','ブックフェア向けカタログ','Book fair catalogue'))+'<i>›</i>','openFair')}
   `}
   ${siteFooter()}
  </main>`

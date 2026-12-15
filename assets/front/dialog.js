@@ -43,7 +43,7 @@ function library(act){
  tabs(viewTabs().map(([id,v])=>[id,v+' '+listOf(id).length]),act)
  const tile=i=>{
    const book=catalog.books[i]
-   return '<div class="pickable">'+go('book'+i,`<div class="showcase"><img src="${covers[i]}" alt=""></div><b lang="ko">${book.title}</b><small>${isAuthor?txt(book.by):genreOf(i)}</small>`,'item')+markButton(i,true)+'</div>'
+   return '<div class="pickable">'+go('book'+i,`<div class="showcase"><img src="${covers[i]}" alt=""></div><b lang="ko">${book.title}</b><small>${isAuthor?txt(book.by):genreOf(i)}</small><span class="shelfPrice">${priceLabel(book)}</span>`,'item')+markButton(i,true)+'</div>'
  }
  const items=isAuthor?authorSections(n).map(g=>`<h3 class="creditLabel">${g.label}<span>${g.ids.length}</span></h3>`+g.ids.map(tile).join('')).join(''):ids.map(tile).join('')
  const archive=isAuthor?workGallery.byAuthor(n):''
@@ -57,9 +57,10 @@ function bookDetail(num){
  const joins=b.makers.length===1?go('author'+b.makers[0],l('이 작가의 책과 카드','この人の作品','More by this creator')):b.makers.length>1?go('people',label('people')):''
  return `<div class="single"><img src="${covers[num]}" alt="${b.title}"><div>
     <div class="category">${genreOf(num)}</div><h3 lang="ko">${b.title}</h3><p class="byline">${txt(b.by)}</p><p>${txt(b.desc)}</p>${extras(num)}
+    <div class="purchase"><strong>${priceLabel(b)}</strong>${buyLink(b)}</div>
     <div class="savebar">${markButton(num,false)}${basketLink()}</div>
     <div class="subgroup">${joins}${navToContact()}</div>
-    <div class="purchase">${buyLink(b)}</div></div></div>
+   </div></div>
     <div class="look">${go('returnShelf',icontext('books',l('책장으로','本棚へ','To shelf')),'touch')}<div class="slides">
     ${buttons('prev','‹','key',l('이전','前へ','Previous'))}${seq.indexOf(num)+1} / ${seq.length}${buttons('next','›','key',l('다음','次へ','Next'))}</div></div>
     <p class="demo">${langNotice()}</p>`
@@ -78,8 +79,25 @@ const prompts=[
  ['요즘 이유 없이 자꾸 생각나는 장면이 있나요?','最近、ふと思い浮かぶ場面はありますか？','What scene keeps coming back to you lately?'],
  ['나는 언제 가장 나답다고 느끼나요?','いちばん自分らしいと感じるのは、どんなときですか？','When do you feel most like yourself?']
 ]
-let promptId=0
-const samples=prompts.map(()=>'')
+// The opening session shares its question and draft with the first general card.
+const duruPrompts=[
+ prompts[0],
+ ['지난번 문장 끝에 한 줄을 더한다면, 어떤 장면이 이어질까요?','前回の文章に一行足すなら、次はどんな場面ですか？','If you added one line to your last piece, what scene would come next?'],
+ ['천천히 다시 읽었을 때, 오래 머물고 싶은 문장은 어디인가요?','ゆっくり読み返して、しばらく立ち止まりたい一文はどこですか？','When you read slowly, which sentence makes you want to linger?'],
+ ['지금까지 쓴 글을 한데 모은다면 어떤 제목을 붙이고 싶나요?','これまでの文章をまとめたら、どんな題名を付けたいですか？','What title would you give the pieces you have gathered?']
+]
+const draftPrompts=[...prompts,...duruPrompts.slice(1)]
+let promptId=0,sessionIndex=-1
+const samples=draftPrompts.map(()=>'')
+function chooseWritingSession(n){
+ if(!Number.isInteger(n)||!duruPrompts[n])return
+ sessionIndex=n
+ promptId=n===0?0:prompts.length+n-1
+}
+function nextGeneralPrompt(){
+ promptId=sessionIndex<0?(promptId+1)%prompts.length:0
+ sessionIndex=-1
+}
 page.addEventListener('input',e=>{
  if(e.target.id!=='sample')return
  samples[promptId]=e.target.value
@@ -89,7 +107,7 @@ page.addEventListener('input',e=>{
 function exportWriting(){
  const value=samples[promptId]
  if(!value.trim())return
- const file=new Blob(['# '+txt(prompts[promptId])+'\n\n'+value+'\n'],{type:'text/markdown;charset=utf-8'})
+ const file=new Blob(['# '+txt(draftPrompts[promptId])+'\n\n'+value+'\n'],{type:'text/markdown;charset=utf-8'})
  const link=document.createElement('a')
  link.href=URL.createObjectURL(file)
  link.download='duru-0'+(promptId+1)+'.md'
@@ -99,12 +117,14 @@ function exportWriting(){
 function desk(act){
  const panel=act==='write'
  const image=panel?'<img alt="" class="writingPic" src="'+writing+'">':''
- const note=`<div class="note"><small>${l('모임용 질문','集まりの問い','Writing circle prompt')}　0${promptId+1} / 03</small><h3>${txt(prompts[promptId])}</h3></div>`
+ const heading=sessionIndex<0?l('모임용 질문','集まりの問い','Writing circle prompt')+'　0'+(promptId+1)+' / 03':
+  l('두루쓰기 7기','第7期','Duru Writing · Group 7')+' · '+writingStepNames()[sessionIndex]+'　0'+(sessionIndex+1)+' / 04'
+ const note=`<div class="note"><small>${heading}</small><h3>${txt(draftPrompts[promptId])}</h3></div>`
  const below=panel?`<p>${l('각자 하고 싶은 이야기를 꺼내, 함께 원고를 쌓는 모임이에요.<br>숙제와 첨삭, 공개는 모두 선택이에요.','それぞれが書きたい話を持ち寄り、一緒に原稿を重ねる会です。宿題・添削・共有は自由です。','Write the story you want to tell, alongside others. Homework, feedback and sharing are all optional.')}</p>
-   ${writingSteps()}
-   <div class="subgroup">${go('event0',eventState(0)==='past'?l('지난 모임','過去の会','Past group'):l('두루쓰기 7기','第7期の案内','Group 7'))}${go('another',l('다른 질문','次の問い','Next prompt'))}${go('try',icontext('pencil',samples[promptId]?l('이어서 쓰기','書き続ける','Continue'):l('한 줄 써보기','一行書く','Try a line')),'key green')}</div>`:
+   ${tabs(writingStepNames().map((step,n)=>['writingSession:'+n,(n+1)+' '+step]),'writingSession:'+sessionIndex)}
+   <div class="subgroup">${go('event0',eventState(0)==='past'?l('지난 모임','過去の会','Past group'):l('두루쓰기 7기','第7期の案内','Group 7'))}${go('another',sessionIndex<0?l('다른 질문','次の問い','Next prompt'):l('일반 질문으로','通常の問いへ','General prompts'))}${go('try',icontext('pencil',samples[promptId]?l('이어서 쓰기','書き続ける','Continue'):l('한 줄 써보기','一行書く','Try a line')),'key green')}</div>`:
    `<label for="sample">${l('나의 초고','自分の下書き','My draft')}</label><textarea id="sample" autocomplete="off" spellcheck="false" aria-describedby="draftnotice"></textarea><div class="subgroup">${go('write',l('질문으로','問いに戻る','Prompts'))}${go('export',l('원고 받기 (.md)','原稿を保存 (.md)','Download (.md)'),'key green')}</div>`
- return image+note+below+(panel?`<p class="demo" id="draftnotice">${l('인쇄 카드와 다른 모임용 질문 세 개예요. 같은 질문의 저장본은 ‘한 줄 써보기’에서 불러올 수 있어요.','この三つの問いは集まり用で、商品カードとは別です。保存した文章は同じ問いの執筆画面で読み込めます。','These three group prompts are separate from the printed cards. To load a saved draft, open the same prompt and go to the writing screen.')}</p>${originalRoom()}`:draftActions())
+ return image+note+below+(panel?`<p class="demo" id="draftnotice">${l('인쇄 카드와 다른 모임용 질문입니다. 저장한 글은 같은 질문을 열고 ‘불러오기’를 눌러 주세요.','これらの問いは集まり用で、商品カードとは別です。保存した文章は同じ問いの執筆画面で読み込めます。','These group prompts are separate from the printed cards. To load a saved draft, open the same prompt and go to the writing screen.')}</p>${originalRoom()}`:draftActions())
 }
 function visit(){
  const address='경기 화성시 동탄구 동탄대로5길 21 라크몽 B동 2층 W241호'

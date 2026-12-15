@@ -1,5 +1,5 @@
 // Deliberate, per-prompt save. No automatic file reads, writes, sharing or sync.
-const draftKey=()=>'gaeddirang.private.writing.v1.'+['keep','scene','self'][promptId]
+const draftKey=()=>'gaeddirang.private.writing.v1.'+['keep','scene','self','duru7-2','duru7-3','duru7-4'][promptId]
 const draftPrivacy=()=>l('자동 저장되지 않아요. 개인 기기에서만 저장하세요. 같은 브라우저를 쓰는 사람은 저장한 글을 열 수 있어요.','自動保存はされません。保存した文章は、このブラウザを使う人も開けます。ご自分の端末でのみ保存してください。','Nothing is saved automatically. Save only on a private device. Anyone using this browser can open saved drafts.')
 const draftActions=()=>`<div class="deviceSave">
   <div class="deviceControls">

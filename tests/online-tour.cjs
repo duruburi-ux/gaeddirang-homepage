@@ -40,7 +40,8 @@ async function run(browser,width){
    assert.equal(await p.locator('.creatorMeetings button').count(),[0,3,2][id])
    await click('#page [data-act=quit]')
  }
- await click('.intoTour')
+ await click('nav a[href*="#shelf/"]')
+ await click('.spot-board')
  await p.waitForSelector('.tourBoard')
  assert.match(p.url(),/drama-writer-3\/2026-12-15/)
  await click('[data-event="0"]')

@@ -1,6 +1,6 @@
 // The bibliography includes work outside the shop. Only stocked titles open a purchase page.
 const workGallery=(()=>{
- let category='all'
+ let category='design'
  const previous=()=>[
   {person:0,cover:'gaeddirang_korea_bread_odyssey',title:'대한민국 빵집 대장정',year:'2026',
    role:l('개띠랑 글·앞뒤 표지 일러스트 · 청림Life','Gaeddirang 文・表裏の表紙イラスト · 청림Life','Writing and front & back cover illustration by Gaeddirang · 청림Life')},

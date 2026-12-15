@@ -1,0 +1,68 @@
+/* A simple route to each public space. The fair has its own catalogue and QR entry. */
+.press header a.brand,.press nav a,.benchLink,.benchStory{color:inherit;text-decoration:none}
+.press header nav a{display:inline-flex;align-items:center;font:700 clamp(15px,1.18vw,20px) var(--pix);min-height:44px;color:#48341f;white-space:nowrap}
+.press header nav a:hover,.benchLink:hover{color:#197250;text-decoration:underline;text-underline-offset:6px}
+.press header nav a[href*="#shelf/"]{color:#27694a}
+.press .atBench{margin:clamp(8px,1vw,22px) var(--marg) clamp(28px,3vw,52px)}
+.benchLink{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:#266147}
+.benchStory{display:grid;grid-template-columns:1fr 1.24fr 1.1fr;align-items:center;gap:3%;background:#f6ecd2;border:1px solid #d9bb86;border-radius:12px;overflow:hidden}
+.benchPhoto{width:100%;height:100%;max-height:278px;object-fit:cover;object-position:center 56%;min-height:190px}
+.benchText{padding:20px 0}
+.benchText b{font:700 clamp(20px,1.66vw,31px)/1.5 var(--pix);color:#244f37}
+.benchText p{margin-top:10px;line-height:1.7;font-size:clamp(15px,1.07vw,20px);word-break:keep-all}
+.benchBooks{display:flex;align-items:flex-end;justify-content:center;padding:24px 8% 24px 0}
+.benchBooks img{width:34%;max-height:209px;object-fit:contain;filter:drop-shadow(4px 5px 2px #53270c38);position:relative}
+.benchBooks img:first-child{transform:rotate(-9deg) translateY(7px);z-index:2}
+.benchBooks img:nth-child(2){transform:translateY(-5%);margin:0 -7%;z-index:1}
+.benchBooks img:last-child{transform:rotate(9deg) translateY(7px)}
+.benchStory:hover .benchText b{text-decoration:underline;text-underline-offset:5px}
+.shelfPrice{display:block;font-size:15px;font-weight:700;margin-top:4px;color:#275539}
+#page .purchase{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 20px;flex-wrap:wrap}
+#page .purchase strong{letter-spacing:-.02em;font-size:23px;color:#45311e;white-space:nowrap}
+#page .purchase .key.buy{flex:0 1 auto;min-width:42%;min-height:46px;background:#236747;box-shadow:0 3px #482d1f,inset 0 -3px #124c35;color:#fffef2;font:700 16px/1.4 var(--pix)}
+#page .purchase .key.buy:hover{background:#184c35}
+#page .single .subgroup .key.green{background:#ffefc1;color:#5f402b;box-shadow:inset 0 -3px #edbe80,0 2px #70452b}
+#page .purchase .key.buy:lang(ja){font-size:14px}
+#page .single .savebar{margin-bottom:14px}
+@media(min-width:1100px){
+ .press:not(.fair) .room{height:clamp(385px,29.5vw,620px)}
+ .press:not(.fair) .room .artists{width:36%;bottom:4%;left:49%}
+ .press:not(.fair) .room .hanging{font-size:clamp(15px,1.13vw,25px)}
+}
+@media(max-width:1050px){
+ .press header nav a{font-size:14px}
+ .benchStory{grid-template-columns:1.2fr 1.5fr .98fr}
+}
+@media(max-width:790px){
+ .press header nav a{font-size:clamp(12px,3.32vw,15px);min-height:42px}
+ .press:not(.fair) .room{--depth:clamp(192px,54vw,316px)}
+ .press:not(.fair) .room .artists{width:min(57%,338px);top:calc(var(--depth)*.55)}
+ .press:not(.fair) .room .meet span i{display:inline;font-size:12px;margin-left:1px}
+ .press:not(.fair) .room .meet span{gap:1px}
+ .press:not(.fair) .sign{padding-top:13px;padding-bottom:17px}
+ .press:not(.fair) .tables{gap:26px;margin-top:16px}
+ .press:not(.fair) .ourdates{order:-1}
+ .press:not(.fair) .ourdates .eventline:nth-of-type(n+3){display:none}
+ .press:not(.fair) .ourdates .eventline{padding-block:9px}
+ .press:not(.fair) .ourdates .eventline small{font-size:12px;line-height:1.4}
+ .press .atBench{margin-top:11px}
+ .benchStory{grid-template-columns:1fr 1.07fr;gap:0}
+ .benchPhoto{height:100%;min-height:118px;max-height:174px}
+ .benchBooks{grid-area:1/2;padding:15px}
+ .benchText{grid-column:1/-1;padding:15px}
+ .benchText b{font-size:18px}
+ .benchText p{font-size:14px;margin-top:5px}
+ .benchLink{font-size:13px}
+ #page .purchase .key.buy{min-height:44px;font-size:14px;padding-inline:15px}
+ #page .purchase strong{font-size:20px}
+ #page .purchase{margin:12px 0 15px}
+ .shelfPrice{font-size:14px}
+}
+@media(max-width:376px){
+ .press header nav a,.press header nav button{font-size:12px}
+ .press:not(.fair) .room .meet span{font-size:11px;padding:5px}
+ .press:not(.fair) .room .meet span i{display:none}
+ .press:not(.fair) .room .artists{width:60%}
+ .press:not(.fair) .ourdates .eventline small{font-size:11px}
+ #page .purchase .key.buy{padding-inline:10px;font-size:13px}
+}

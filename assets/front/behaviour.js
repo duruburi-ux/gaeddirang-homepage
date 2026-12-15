@@ -16,6 +16,9 @@ function openView(id,{replace=false,focus=null,scroll=0,date}={}){
  const pick=date??(page.open&&activeView==='calendar'?gdCalendar.selectedDay():replace&&id===activeView?visitDate:'')
  // Keep the calendar's selected day for presentation. Booking only varies by date for single visits.
  visitDate=detail?.sessions.length>1&&detail.sessions.some(s=>s.date===pick)?pick:''
+ if(!visitDate&&detail?.feeBasis==='per_visit'&&detail.sessions.length>1){
+   visitDate=chosenSession(Number(id.slice(5)),'')?.date||''
+ }
  show(id)
  saveRoute()
  $ui('.inside').scrollTop=scroll
@@ -86,8 +89,16 @@ document.addEventListener('click',ev=>{
  if(a==='prev'||a==='next')return moveBook(a==='prev'?-1:1)
  if(['saveHere','readHere','forgetHere'].includes(a))return manageDraft(a)
  if(a==='export')return exportWriting()
+ if(a.startsWith('writingSession:')){
+   chooseWritingSession(Number(a.split(':')[1]))
+   return openView('write',{replace:true,focus:a})
+ }
+ if(a==='write'&&activeView==='event0'){
+   const date=visitDate||nextSession(0)?.date
+   chooseWritingSession(catalog.events[0].sessions.findIndex(s=>s.date===date))
+ }
  if(a==='another'){
-   promptId=(promptId+1)%prompts.length
+   nextGeneralPrompt()
    return openView('write',{replace:true,focus:a})
  }
  if(a==='eventList')return openView(preferredTab())

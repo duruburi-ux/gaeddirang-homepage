@@ -177,6 +177,7 @@ window.shopTour=(()=>{
    const b=e.target.closest('button')
    if(!b)return
    const d=b.dataset
+   if(d.act==='write'&&b.closest('.joinOptions')&&selected().isDuru)chooseWritingSession(selected().n)
    if(d.works!=null)return workGallery.filter(b)
    if(d.zone){
      if(zone===d.zone)return

@@ -1,0 +1,44 @@
+@font-face{font-family:OrderPixel;src:url("Galmuri11-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+.orderPage{--paper:#fffaeb;--warm:#69452b;--wood:#5c3824;--forest:#23674b}
+.orderPage body{background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+.orderPage #header,.orderPage #page-main,.orderPage footer,.orderPage .chat-launcher,.orderPage .chat-tooltip,.orderPage .floating-btn,.orderPage #pageTrail{display:none!important}
+.orderPage #orderLoading[hidden]{display:flex!important;position:fixed;inset:0;align-items:center;justify-content:center;gap:18px;flex-direction:column;padding:25px;text-align:center}
+.orderPage #orderLoading img{width:148px}
+.orderPage #orderLoading a{color:var(--forest);text-decoration:underline}
+.orderPage:has(#detailModal.active) #orderLoading[hidden]{display:none!important}
+.orderPage #detailModal{background:linear-gradient(#55281030,#522f1b4f),url("shop.webp") center / cover;backdrop-filter:none}
+.orderPage #detailModal .new-modal-wrapper{width:min(870px,98%);background:var(--paper);border:3px solid var(--wood);box-shadow:0 6px var(--wood),0 18px 42px #48241654;border-radius:18px}
+.orderPage #detailModal .nm-header-banner{background:#ffefc7;border-bottom:1px solid #d7b178;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.orderPage #detailModal .nm-header-banner::after{content:"개띠랑 책방";font:700 17px OrderPixel,sans-serif;color:var(--wood)}
+.orderPage #detailModal .book-back{color:var(--forest);font-size:15px}
+.orderPage #detailModal .nm-close{background:#ffaf89;border:2px solid var(--wood);border-radius:10px;color:var(--wood);font-size:17px;top:12px}
+.orderPage #detailModal .nm-body{background:transparent;padding:30px;gap:28px}
+.orderPage #detailModal .nm-book-shadow{border-radius:1px;box-shadow:none;filter:drop-shadow(4px 6px 2px #4d351835)}
+.orderPage #detailModal .nm-title-text{color:var(--forest);font:700 26px/1.46 OrderPixel,sans-serif}
+.orderPage #detailModal .nm-price{font-size:26px;font-weight:750;color:var(--wood);margin-top:12px}
+.orderPage .orderMethod{font-size:14px;line-height:1.68;color:#705231;margin:5px 0 0}
+.orderPage #detailModal .nm-specs-table{background:#faf0d8;border:0;border-radius:10px;color:var(--warm);font-size:14px}
+.orderPage #detailModal .nm-desc-text{font-size:15px;line-height:1.75;color:#492e1c}
+.orderPage #detailModal .nm-footer{background:#ffefc7;border-color:#dfbb85;gap:10px}
+.orderPage #detailModal .nm-shop-btn,.orderPage .em-submit-btn{border:2px solid var(--wood);border-radius:9px;box-shadow:0 3px var(--wood);display:flex;align-items:center;justify-content:center;flex:1;line-height:1.4;font:700 15px/1.45 OrderPixel,sans-serif;background:var(--paper);color:#492e1c}
+.orderPage #detailModal .nm-order-btn,.orderPage .em-submit-btn{background:var(--forest);color:white;flex:1.5}
+.orderPage #detailModal .nm-shop-btn:hover,.orderPage .em-submit-btn:hover{filter:brightness(.96)}
+.orderPage .em-wrapper{border:2px solid var(--wood);background:#fffbed;color:var(--wood);border-radius:15px}
+.orderPage .em-title{font:700 23px/1.55 OrderPixel,sans-serif;color:var(--forest)}
+@media(max-width:720px){
+ .orderPage #detailModal{padding:8px}
+ .orderPage #detailModal .new-modal-wrapper{width:100%;max-height:calc(100dvh - 25px);border:2px solid var(--wood)}
+ .orderPage #detailModal .nm-header-banner{padding:8px 62px 8px 14px;min-height:60px}
+ .orderPage #detailModal .nm-header-banner::after{font-size:13px}
+ .orderPage #detailModal .nm-close{top:8px}
+ .orderPage #detailModal .book-back{font-size:14px}
+ .orderPage #detailModal .nm-body{padding:18px;gap:12px}
+ .orderPage #detailModal .nm-left{margin:0 auto;width:100%}
+ .orderPage #detailModal .nm-book-shadow{height:min(21dvh,186px);width:90%;object-fit:contain}
+ .orderPage #detailModal .nm-title-text{font-size:21px}
+ .orderPage #detailModal .nm-price{font-size:21px;margin-top:7px}
+ .orderPage #detailModal .nm-footer{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px 13px max(14px,env(safe-area-inset-bottom))}
+ .orderPage #detailModal .nm-order-btn{grid-column:1/-1}
+ .orderPage #detailModal .nm-shop-btn{padding:8px;font-size:14px;min-height:43px;white-space:normal}
+}
+@media(max-width:360px){.orderPage #detailModal .nm-header-banner::after{display:none}}

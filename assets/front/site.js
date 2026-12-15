@@ -3,9 +3,15 @@ const writingRoom='https://duru-writing-room.duruburi.chatgpt.site/'
 const dmLabel=()=>l('책공방 DM 문의','書店にDM','Message the shop')
 const bookingLabel=()=>l('네이버 예약 · 한국어','NAVER予約・韓国語','Book on Naver · Korean')
 const external=(url,text,style='')=>`<a class="${style}" href="${url}" target="_blank" rel="noopener noreferrer">${text}</a>`
+function priceLabel(b){
+ const amount=b.slug==='moongori'?17000:GaeddirangContent.catalog.find(item=>item.slug===b.slug)?.price
+ if(!amount)return ''
+ return lang===0?amount.toLocaleString('ko-KR')+'원':'₩'+amount.toLocaleString('en-US')
+}
 function buyLink(b){
- const price=l('가격·주문 보기 · 한국어','価格・ご注文（韓国語）','Price & order · Korean')
- return external('/store.html?book='+encodeURIComponent(b.title)+'#library',price+' ↗','key buy')
+ const order=l('주문하기','注文する（韓国語）','Order in Korean')
+ const from=window.shopTour?'tour':isFair?'fair':'home'
+ return `<a class="key buy" href="/store.html?book=${encodeURIComponent(b.slug)}&amp;mode=order&amp;lang=${languages[lang]}&amp;from=${from}#library">${order}　›</a>`
 }
 function contactLinks(id,fair){
  const subject=id==null?'':'?subject='+encodeURIComponent(l('출판 문의','出版のお問い合わせ','Publishing enquiry')+' · '+catalog.books[id].title)
