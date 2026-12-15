@@ -66,3 +66,12 @@
  .press:not(.fair) .ourdates .eventline small{font-size:11px}
  #page .purchase .key.buy{padding-inline:10px;font-size:13px}
 }
+
+.press .one-card-link{display:flex;align-items:center;gap:14px;padding:8px var(--marg);background:#192f40;color:#fff3d8;text-decoration:none;min-height:54px;line-height:1.35}
+.one-card-link img{transform:rotate(-10deg);box-shadow:0 0 0 1px #dcc395;flex-shrink:0}
+.one-card-link b{font:700 clamp(15px,1.16vw,19px)/1.45 var(--pix);white-space:nowrap}
+.one-card-link span{font-size:clamp(13px,1vw,16px);color:#f3d7a5}
+.one-card-link i{font:700 21px/1 sans-serif;margin-left:auto}
+.one-card-link:hover b{text-decoration:underline;text-underline-offset:5px}
+.one-card-link:focus-visible{outline:3px solid #ffce78;outline-offset:-4px}
+@media(max-width:540px){.press .one-card-link{gap:10px}.one-card-link span{font-size:12px}.one-card-link img{width:19px;height:31px}}

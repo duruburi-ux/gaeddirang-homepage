@@ -57,6 +57,7 @@ function render(){
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
+  <a class="one-card-link" href="/cards/${lang?'#'+locale:''}"><img alt="" src="/cards/back.svg" width="23" height="38"><b>${l('카드 한 장','カードを一枚','Pick a card')}</b><span>${l('두루쓰기 질문을 뽑아 보세요.','一枚選んで、問いを読みましょう。','Choose a Duru Writing prompt.')}</span><i aria-hidden="true">→</i></a>
   <div class="tables">
    <section class="ourbooks">
     <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('전체 '+catalog.books.length+'종 보기','全'+catalog.books.length+'点','All '+catalog.books.length+' titles')+'　→')}</div>
