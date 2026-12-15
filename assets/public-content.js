@@ -328,7 +328,7 @@
   {
     "slug": "gaeddirang_baekbbang1",
     "title": "백빵기행 1",
-    "author": "개띠랑",
+    "author": "글·그림 개띠랑",
     "cat": "book",
     "img": "assets/books/gaeddirang_baekbbang1.jpg",
     "desc": "<b>“100군데 빵이 있는 곳이라면 어디든 간다!”</b><br>전국을 누비며 빵을 먹고, 보고, 기록한 개띠랑의 본격 빵 여행기입니다.<br>제주, 대전, 수원, 부산, 군산, 여수, 포항, 강릉까지! 이 책은 단순한 맛집 가이드가 아닙니다. 빵을 좋아하는 사람이 여행을 하면 어떤 기록이 남는지를 보여주는 여정의 기록입니다.",
@@ -337,7 +337,7 @@
   {
     "slug": "gaeddirang_baekbbang2",
     "title": "백빵기행 2",
-    "author": "개띠랑",
+    "author": "글·그림 개띠랑",
     "cat": "book",
     "img": "assets/books/gaeddirang_baekbbang2.jpg",
     "desc": "<b>“빵과 함께라면 어디든 갈 수 있어!”</b><br>백빵기행 2년 차, 이번엔 서울, 경기, 인천을 넘어 경상, 전라, 강원, 제주까지 지도를 가로지릅니다.<br>2권에서는 빵만큼 중요한 존재, ‘빵연(빵이 맺어준 인연)’들이 등장합니다. 빵을 매개로 만난 사람들과의 대화, 그 깊은 온도의 기록을 담았습니다.",
@@ -346,7 +346,7 @@
   {
     "slug": "dasom_all_emotions_atlas",
     "title": "모든 감정 도감",
-    "author": "다솜",
+    "author": "글·그림 이다솜",
     "cat": "book",
     "img": "assets/books/dasom_all_emotions_atlas.jpg",
     "desc": "<b>“오늘 어떤 감정이야?”</b><br>이 질문 앞에서 말이 막히는 당신을 위한 책입니다. 말로 설명되지 않던 마음의 상태를 32가지 감정의 여정으로 풀어냈습니다.<br>감정을 정의하는 것에 멈추지 않고, 독자가 자신의 감정을 발견하고 언어로 연결하도록 돕는 ‘감정 기록 에세이’입니다.",
@@ -355,7 +355,7 @@
   {
     "slug": "dasom_caught_my_emotion",
     "title": "우당탕탕 잡았다, 내 감정!",
-    "author": "글 이다솜 · 그림 개띠랑",
+    "author": "글 이다솜 / 그림 개띠랑",
     "cat": "book",
     "img": "assets/books/dasom_caught_my_emotion.jpg",
     "desc": "<b>어느 날 감정이 몽땅 사라져버렸다?!</b><br>기쁨, 슬픔, 화, 두려움 같은 감정들을 찾아 떠나는 우당탕탕 대모험 동화입니다.<br>아이에게는 감정을 처음 만나는 장면이, 어른에게는 잊고 있던 마음을 떠올리는 시간이 됩니다. 아이와 어른이 함께 읽으며 서로의 마음을 묻고 답해보세요.",
@@ -364,7 +364,7 @@
   {
     "slug": "dasom_uncomfortable_is_uncomfortable",
     "title": "이러나저러나 불편한 거야 불편한 건",
-    "author": "다솜",
+    "author": "글·그림 이다솜",
     "cat": "book",
     "img": "assets/books/dasom_uncomfortable_is_uncomfortable.jpg",
     "desc": "<b>“우리, 어떻게 같이 살아갈래?”</b><br>불안, 후회, 무기력, 질투… 외면하고 싶었던 35가지 불편한 감정들에게 건네는 질문입니다.<br>불편한 감정을 억지로 좋아하려 애쓰지 마세요. 다만 그 감정들과 어떻게 함께 살아갈지 고민하며, 나와의 관계를 다시 써 내려가는 기록 에세이입니다.",
@@ -373,7 +373,7 @@
   {
     "slug": "duru_someday_want_live_well",
     "title": "어느 날 문득 잘 살고 싶어졌다",
-    "author": "장두루",
+    "author": "글 장두루 / 그림 변수빈",
     "cat": "book",
     "img": "assets/books/duru_someday_want_live_well.jpg",
     "desc": "<b>“살아내기 위해 쓰기 시작한 기록이, 나를 다시 살아가게 했다.”</b><br>우울과 무기력의 한가운데서 문득 고개를 든 ‘잘 살고 싶다’는 마음을 붙잡은 기록입니다.<br>무너진 마음이 다시 삶을 향해 기울어가는 과정을 담담히 풀어내며, 기록이 어떻게 삶을 지탱하는 힘이 되는지 보여줍니다.",
@@ -382,7 +382,7 @@
   {
     "slug": "duru_toward_outside_of_depression",
     "title": "우울의 바깥을 향하며",
-    "author": "장두루",
+    "author": "글 장두루 / 그림 개띠랑",
     "cat": "book",
     "img": "assets/books/duru_toward_outside_of_depression.jpg",
     "desc": "<b>우울을 밀어내기보다, 그 바깥을 향해 한 발 내딛는 기록.</b><br>우울 속에 머물렀던 시간과, 그 바깥으로 시선을 돌리기 시작한 순간들을 포착했습니다.<br>우울을 없애야 할 문제가 아닌 함께 살아가는 과정으로 바라보며, 마음이 닿을 수 있는 세계가 여전히 존재함을 증명하는 산문집입니다.",
@@ -391,7 +391,7 @@
   {
     "slug": "duru_anxiety_night_walk",
     "title": "불안과 밤 산책",
-    "author": "장두루",
+    "author": "글 장두루",
     "cat": "book",
     "img": "assets/books/duru_anxiety_night_walk.jpg",
     "desc": "<b>잠들기 전, 불안과 나란히 걷는 밤 산책.</b><br>불안, 불면, 우울 같은 밤의 마음들을 하루의 흐름에 따라 기록했습니다.<br>이 책은 해결책을 주는 처방전이 아닙니다. 오늘 하루를 버텨낸 당신에게 “같이 걷자”고 조용히 말을 거는, 밤을 건너는 기록의 동반자입니다.",
@@ -400,6 +400,7 @@
   {
     "slug": "collective_breadful_day_needed",
     "title": "나에게도 빵빵한 하루가 필요해!",
+    "author": "글 개띠랑·이다솜·두루 / 그림 개띠랑",
     "cat": "book",
     "img": "assets/books/collective_breadful_day_needed.jpg",
     "desc": "<b>잘 살고 싶은 마음으로 뭉친 세 사람의 하루 기록.</b><br>취향을 기록하는 개띠랑, 감정을 이해하는 다솜, 마음속 이야기를 꺼내 위로를 건네는 두루. 서로 다른 결의 세 사람이 각자의 자리에서 하루를 기록해 나갑니다.<br>서로 다른 결을 가진 세 사람이 ‘기록’으로 느슨하게 연결되며, 평범한 하루를 견디는 이들에게 다정한 응원을 건넵니다.",
@@ -408,6 +409,7 @@
   {
     "slug": "collective_gray_hair_so_what",
     "title": "흰머리가 어때서!",
+    "author": "글 개띠랑·이다솜·두루 / 그림 개띠랑",
     "cat": "book",
     "img": "assets/books/collective_gray_hair_so_what.jpg",
     "desc": "<b>그래, 뭐 어때! 흰머리가 어때서!</b><br>어느 날 갑자기 찾아온 흰머리, 그리고 우리 곁의 ‘흰머리 요정’ 이야기.<br>흰머리가 나기 시작한 사람, 이미 빼곡한 사람, 혹은 흰머리가 있는 누군가를 생각하는 모두에게 전하는 유쾌하고 따뜻한 공생 에세이입니다.",
@@ -416,7 +418,7 @@
   {
     "slug": "dasom_32_emotion_cards",
     "title": "32가지 모든 감정 카드",
-    "author": "다솜",
+    "author": "이다솜",
     "cat": "card",
     "img": "assets/books/dasom_32_emotion_cards.jpg",
     "desc": "<b>내 안의 감정에 정확한 이름을 붙여주세요.</b><br>우리가 느끼는 대표적인 32가지 감정을 희로애락(喜怒哀樂)으로 분류해 담았습니다.<br>정확한 정의와 '마음 회복력' 지표를 통해 내 마음을 깊이 있게 이해하고 표현해보세요.",
@@ -425,7 +427,7 @@
   {
     "slug": "dasom_35_uncomfortable_emotion_cards",
     "title": "35가지 불편감정카드",
-    "author": "다솜",
+    "author": "이다솜",
     "cat": "card",
     "img": "assets/books/dasom_35_uncomfortable_emotion_cards.jpg",
     "desc": "<b>불편한 마음의 이름을 찾아주는 도구.</b><br>35가지 불편한 감정을 기쁨, 노여움, 슬픔, 즐거움으로 분류하고 '불편도' 지수로 표현했습니다.<br>외면하고 싶었던 마음을 용기 있게 마주하고 건강하게 다루는 법을 연습해보세요.",
@@ -434,7 +436,7 @@
   {
     "slug": "duru_check_card1",
     "title": "두루 마음 체크",
-    "author": "장두루",
+    "author": "두루",
     "cat": "card",
     "img": "assets/books/duru_check_card1.jpg",
     "desc": "<b>나를 알아가는 기록의 시작.</b><br>에세이 속 문장들이 나에게 직접 질문을 건넵니다. 감정, 일상, 과거, 현재, 미래를 탐색하며 내면을 기록해보세요.<br>질문을 따라가다 보면, 어느새 나만의 문장이 완성됩니다.",
@@ -443,7 +445,7 @@
   {
     "slug": "duru_check_card2",
     "title": "두루 마음체크카드 2",
-    "author": "장두루",
+    "author": "두루",
     "cat": "card",
     "img": "assets/books/duru_check_card2.jpg",
     "desc": "<b>더 깊어진 마음 탐구 생활.</b><br>첫 번째 마음체크카드보다 더 섬세해진 질문들로 구성되었습니다.<br>나조차 몰랐던 내 마음의 깊은 곳을 두루두루 살피며, 진짜 나를 만나는 시간을 가져보세요.",

@@ -10,23 +10,45 @@ const formatHead=(title,ico)=>`<div class="diahead">
   ${languageMenu()}${buttons('quit','×','close',l('닫기','閉じる','Close'))}</div>`
 const copyline=(title,value)=>`<div class="copyblock"><div><small>${title}</small><b class="copyvalue">${value}</b></div><button class="copy" type="button" data-act="copy" data-text="${value}">${l('복사','コピー','Copy')}</button><output aria-live="polite"></output></div>`
 const isList=id=>/^(books|printed|cards|author[0-2])$/.test(id)
-const listOf=id=>catalog.books.map((b,i)=>i).filter(i=>{
- const b=catalog.books[i]
- if(id==='printed'||id==='cards')return b.kind===(id==='cards'?'card':'book')
- if(id.startsWith('author'))return b.makers.includes(Number(id.slice(-1)))
- return true
-})
+// A contributor is not necessarily the author. Keep the display and the next/previous sequence together.
+function authorSections(n){
+ const groups=[
+   {label:l('쓴 책','著書','Authored books'),ids:[]},
+   {label:l('만든 카드','カード','Card decks'),ids:[]},
+   {label:l('함께 쓴 책','共著','Co-written books'),ids:[]},
+   {label:l('그림으로 참여한 책','挿絵を担当した本','Illustrated for other writers'),ids:[]}
+ ]
+ catalog.books.forEach((book,i)=>{
+   if(!book.makers.includes(n))return
+   const writers=book.writers||book.makers
+   const section=book.kind==='card'?1:!writers.includes(n)?3:writers.length>1?2:0
+   groups[section].ids.push(i)
+ })
+ return groups.filter(g=>g.ids.length)
+}
+const listOf=id=>id.startsWith('author')?authorSections(Number(id.slice(-1))).flatMap(g=>g.ids):
+ catalog.books.map((_,i)=>i).filter(i=>id==='books'||catalog.books[i].kind===(id==='cards'?'card':'book'))
 const viewTabs=()=>[['books',l('전체','すべて','All')],['printed',l('책','本','Books')],['cards',l('카드','カード','Cards')]]
 const shelfName=id=>id.startsWith('author')?txt(catalog.people[Number(id.slice(-1))].name):label('books')
+function creatorMeetings(n){
+ const host=['개띠랑','이다솜','두루'][n]
+ const meetings=catalog.events.flatMap((e,i)=>e.host[0].split(' · ')[0]===host?[i]:[])
+ if(!meetings.length)return ''
+ return `<details class="creatorMeetings"><summary>${l('진행한 모임과 일정','担当の集まり・日程','Meetings led by this creator')} · ${meetings.length}</summary>${meetings.map(i=>buttons('event'+i,`<span>${txt(catalog.events[i].title)}</span><small>${eventTabName(eventState(i))} ›</small>`)).join('')}</details>`
+}
 function library(act){
  const ids=listOf(act)
  const isAuthor=act.startsWith('author'),n=Number(act.slice(-1))
  const strip=isAuthor?`<div class="bio"><img src="${faces[n]}" alt=""><div><strong>${txt(catalog.people[n].name)}</strong><p>${txt(catalog.people[n].desc)}</p></div></div>`:
  tabs(viewTabs().map(([id,v])=>[id,v+' '+listOf(id).length]),act)
- return `<div class="filterTools${isAuthor?' bioHead':''}">`+basketLink('small')+strip+'</div><div class="shelfpage">'+ids.map(i=>{
-  const book=catalog.books[i]
-  return '<div class="pickable">'+go('book'+i,`<div class="showcase"><img src="${covers[i]}" alt=""></div><b lang="ko">${book.title}</b><small>${genreOf(i)}</small>`,'item')+markButton(i,true)+'</div>'
- }).join('')+'</div><div class="look">'+go(isAuthor?'books':'people',icontext(isAuthor?'books':'paw',label(isAuthor?'books':'people')),'touch')+navToContact()+'</div><p class="demo">'+langNotice()+'</p>'
+ const tile=i=>{
+   const book=catalog.books[i]
+   return '<div class="pickable">'+go('book'+i,`<div class="showcase"><img src="${covers[i]}" alt=""></div><b lang="ko">${book.title}</b><small>${isAuthor?txt(book.by):genreOf(i)}</small>`,'item')+markButton(i,true)+'</div>'
+ }
+ const items=isAuthor?authorSections(n).map(g=>`<h3 class="creditLabel">${g.label}<span>${g.ids.length}</span></h3>`+g.ids.map(tile).join('')).join(''):ids.map(tile).join('')
+ const archive=isAuthor?workGallery.byAuthor(n):''
+ return `<div class="filterTools${isAuthor?' bioHead':''}">${basketLink('small')}${strip}</div>${isAuthor?creatorMeetings(n):''}<div class="shelfpage">${items}${archive}</div>
+   <div class="look">${go(isAuthor?'books':'people',icontext(isAuthor?'books':'paw',label(isAuthor?'books':'people')),'touch')}${navToContact()}</div><p class="demo">${langNotice()}</p>`
 }
 function bookDetail(num){
  const b=catalog.books[num]
@@ -47,9 +69,9 @@ function team(){
  <div class="teamlist">${catalog.people.map((v,n)=>go('author'+n,`<img src="${faces[n]}" alt=""><div><b>${txt(v.name)}</b><p>${txt(v.desc)}</p><em>${l('책과 카드 보기','作品を見る','See their work')}　›</em></div>`,'person')).join('')}</div>
  <div class="subgroup">${go('books',icontext('books',label('books')))}${navToContact()}</div>`
 }
+const writingStepNames=()=>[['이야기 꺼내기','이어 쓰기','다시 읽기','원고 모으기'],['話を見つける','書き継ぐ','読み直す','原稿を集める'],['Find a story','Keep writing','Reread','Gather drafts']][lang]
 function writingSteps(){
- const steps=[['이야기 꺼내기','이어 쓰기','다시 읽기','원고 모으기'],['話を見つける','書き継ぐ','読み直す','原稿を集める'],['Find a story','Keep writing','Reread','Gather drafts']][lang]
- return '<div class="steps">'+steps.map(v=>'<span>'+v+'</span>').join(' <i>→</i> ')+'</div>'
+ return '<div class="steps">'+writingStepNames().map(v=>'<span>'+v+'</span>').join(' <i>→</i> ')+'</div>'
 }
 const prompts=[
  ['아무도 읽지 않아도 남겨 두고 싶은 이야기가 있나요?','誰にも読まれなくても、書き残しておきたい話はありますか？','What story would you want to keep, even if nobody else ever read it?'],
@@ -88,7 +110,7 @@ function visit(){
  const address='경기 화성시 동탄구 동탄대로5길 21 라크몽 B동 2층 W241호'
  return `<img class="atshop" src="${workshop}" alt="${l('책공방 모임에서 책과 카드를 펼친 테이블','集まりのテーブルに並ぶ本とカード','Books and cards on the workshop table')}">
   <div class="notes visit"><img alt="" src="${dog}"><div><h3>${l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong · Building B · 2F, W241')}</h3>
-  <p>${l('B동 2층 복도 안쪽, 정심샤브 근처예요.','韓国 京畿道 華城市 東灘区 東灘大路5キル 21<br>B棟2階の廊下の奥にあります。','21 Dongtan-daero 5-gil, Dongtan-gu, Hwaseong-si, Gyeonggi-do, Korea. Find us at the far end of the second-floor corridor.')}</p>
+  <p>${l('경기도 화성시 동탄구 동탄대로5길 21','韓国 京畿道 華城市 東灘区 東灘大路5キル 21','21 Dongtan-daero 5-gil, Dongtan-gu, Hwaseong-si, Gyeonggi-do, Korea.')}</p>
   <p>${l('화–일 13:00–20:00 · 월요일 휴무','火〜日 13:00–20:00・月曜定休','Tue–Sun 13:00–20:00 · Closed Mondays')}</p></div></div>
   ${copyline(l('지도 검색용 주소','地図検索用の住所（韓国語）','Address for maps (Korean)'),address)}
   <p class="compact">${l('예약 없이 책을 보러 오셔도 돼요.','お買い物や見学にご予約は不要です。','You can browse without a reservation.')} ${closureMessage(true)}</p>

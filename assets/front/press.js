@@ -1,5 +1,6 @@
 const languageMenu=()=>`<div class="lang" role="group" aria-label="${l('언어 선택','言語を選ぶ','Choose language')}">${['한국어','日本語','EN'].map((v,i)=>`<button data-act="lang${i}" lang="${['ko','ja','en'][i]}" aria-label="${i===2?'English':v}" aria-pressed="${i===lang}">${v}</button>`).join('')}</div>`
 function render(){
+ if(window.shopTour)return shopTour.render()
  document.body.classList.toggle('fair',isFair)
  html.lang=['ko','ja','en'][lang]
  document.title=isFair?l('개띠랑의 책장 | 도서전','Gaeddirang の本棚','Gaeddirang Books | Book fair'):l('개띠랑 | 동탄 책공방','Gaeddirang 本の工房','Gaeddirang Books | Dongtan')
@@ -11,7 +12,7 @@ function render(){
     buttons('local',icontext('pin',l('동탄 책공방','東灘の工房','Bookshop')),'to-local')
   ].join(''):['books','people','events','write','visit'].map((id,i)=>buttons(id,navNames[i])).join('')
  const direct=l('오시는 길','アクセス','Directions'), join=l('모임 신청','集まりと予約','Events')
- const artistsTitle=l('세 작가의 캐릭터를 누르면 각자의 책이 열려요.','三人をタップすると、それぞれの本が開きます。','Choose a creator to open their book.')
+ const artistsTitle=l('세 작가의 캐릭터를 누르면 작가별 책장이 열려요.','三人をタップすると、それぞれの本棚が開きます。','Choose a creator to open their bookshelf.')
  const shopName=isFair?fairName():l('개띠랑 <em>책공방</em>','Gaeddirang <em>本の工房</em>','Gaeddirang <em>Books</em>')
  const headline=isFair?fairPitch():l('빵집을 따라 떠난 여행과<br>말로 다 못 한 마음을 책으로 만들어요.','パンの旅や言葉にしにくい気持ちを、<br>絵と文章で本にしています。','We make books about bakery trips and feelings that are hard to put into words.')
  const location=l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong, Dongtan · B, 2F, W241')
@@ -39,7 +40,7 @@ function render(){
     </section>
     <div class="artists" role="group" aria-label="${artistsTitle}">
       <img class="originals" alt="${l('개띠랑, 이다솜, 장두루의 작업대','机を囲む三人','Gaeddirang, Dasom and Duru at work')}" src="${roomPic}" width="1200" height="800">
-      ${catalog.people.map((person,n)=>buttons('book'+n,'<span>'+names[n]+'<i aria-hidden="true">›</i></span>','meet m'+n,txt(person.name)+' · '+catalog.books[n].title)).join('')}
+      ${catalog.people.map((person,n)=>buttons('author'+n,'<span>'+names[n]+'<i aria-hidden="true">›</i></span>','meet m'+n,txt(person.name)+' · '+l('작가 책장','作家の本棚','Creator shelf'))).join('')}
     </div>
   </div>
   ${isFair?fairTables():`
@@ -48,6 +49,11 @@ function render(){
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
+  <div class="tourEntries"><a class="intoTour" href="/bookshop/#board/${languages[lang]}">
+   ${icon('paw')}<b>${l('온라인 책방','オンライン書店','Bookshop tour')}</b>
+   <span>${l('열두 띠 친구와 모임 게시판, 연습 노트를 찾아보세요.','十二支の仲間と掲示板や練習帳を探そう。','Explore the meeting board and scratchpad with a zodiac friend.')}</span>
+   <strong>${l('들어가기','入る','Enter')}　›</strong></a>
+  ${workGallery.entrance()}</div>
   <div class="tables">
    <section class="ourbooks">
     <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('책장 열기','本棚へ','Browse all')+'　→')}</div>

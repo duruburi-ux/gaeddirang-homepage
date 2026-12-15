@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,nosnippet,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js; connect-src https://zrmljsyxeozcnfqmyumw.supabase.co; img-src 'self' data:; font-src 'self' data:; style-src 'unsafe-inline'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>개띠랑 책공방 · 운영자 로그인</title>
+  <style>
+    @font-face{font-family:Pixel;src:url(/assets/front/Galmuri11-Bold.woff2);font-display:swap}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;color:#492f20;background:#18483c;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}
+    #gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:18px;background:linear-gradient(#301b1840,#301b1860),url(/assets/front/shop.webp) center/cover}
+    .panel{width:min(440px,100%);border:3px solid #523018;background:#fff6da;border-radius:14px;text-align:center;padding:24px clamp(18px,5vw,36px);box-shadow:0 6px #915227,inset 0 0 0 6px #edbf83}
+    img{display:block;margin:auto;image-rendering:pixelated}
+    h1,.action{font:clamp(22px,5vw,26px)/1.4 Pixel,sans-serif}
+    h1{margin:6px 0 12px;color:#235e45}
+    p{font-size:15px;margin:0 auto 20px}
+    a{color:#21563f;text-underline-offset:4px}
+    .action{display:flex;align-items:center;justify-content:center;font-size:16px;min-height:48px;width:100%;border:2px solid #5c3922;border-radius:8px;padding:8px 12px;box-shadow:0 3px #54351d;background:#26634c;color:#fff;cursor:pointer;text-decoration:none}
+    .secondary{margin-top:12px;color:#492f20;background:#fffbed}
+    .action:hover{filter:brightness(.94)}
+    .action:disabled{cursor:wait;opacity:.7}
+    :focus-visible{outline:3px solid #1563a5;outline-offset:4px}
+    #status{display:block;margin:18px 0 6px;min-height:1.65em;color:#803919;font-size:14px;font-weight:600}
+    .home{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+    #inside{height:100vh;height:100dvh;display:flex;flex-direction:column}
+    .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px clamp(12px,4vw,36px);color:#fffbe4;font-size:14px}
+    #lock{font-size:14px;min-height:44px;width:auto;flex:none;color:#422818;background:#ffecca;box-shadow:none}
+    iframe{display:block;width:100%;flex:1;min-height:0;border:none;background:#fff9ec}
+  </style>
+</head>
+<body>
+  <main id="gate">
+    <div class="panel">
+      <img src="/assets/front/friends/puppy.webp" width="76" height="95" alt="">
+      <h1>책공방 운영자 로그인</h1>
+      <p>개띠랑 홈페이지에서 로그인한 뒤 이 탭으로 돌아와 주세요. 이미 로그인했다면 바로 권한을 확인할 수 있어요.</p>
+      <a class="action" id="login" href="/store.html#login" target="_blank" rel="noopener noreferrer">홈페이지 로그인 ↗ 새 탭</a>
+      <button class="action secondary" id="check" type="button" disabled>권한 다시 확인</button>
+      <output id="status" role="status" aria-live="polite"></output>
+      <noscript>권한을 확인하려면 자바스크립트를 켜 주세요.</noscript>
+      <a class="home" href="/">개띠랑 홈으로</a>
+    </div>
+  </main>
+  <section id="inside" hidden>
+    <div class="bar">
+      <span>사용을 마치면 이 창을 잠가 주세요.</span>
+      <button id="lock" class="action" type="button">잠그기</button>
+    </div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.min.js"></script>
+  <script>
+  (() => {
+    'use strict'
+    const projectUrl = 'https://zrmljsyxeozcnfqmyumw.supabase.co'
+    const apikey = 'sb_publishable_Aen3yMtngE6n-2fuEiK5hw_NegvR_P0'
+    const endpoint = projectUrl + '/functions/v1/meeting-board'
+    const gate = document.getElementById('gate')
+    const inside = document.getElementById('inside')
+    const status = document.getElementById('status')
+    const check = document.getElementById('check')
+    const lock = document.getElementById('lock')
+    const retry = '권한을 확인할 수 없어요. 잠시 후 다시 시도해 주세요.'
+    const login = '홈페이지에 로그인한 뒤 다시 확인해 주세요.'
+    let client, frame, pending, account, returning = false
+
+    if (window.top !== window) return
+    try {
+      // Use the same origin and default Supabase session key as the storefront.
+      client = window.supabase.createClient(projectUrl, apikey, {
+        auth: { persistSession:true, autoRefreshToken:true, detectSessionInUrl:false }
+      })
+    } catch {
+      status.textContent = '로그인을 준비할 수 없어요. 페이지를 새로 고쳐 주세요.'
+      return
+    }
+
+    function close(message) {
+      const wasOpen = !!frame
+      pending?.abort()
+      pending = account = null
+      returning = false
+      frame?.remove()
+      frame = null
+      inside.hidden = true
+      gate.hidden = false
+      check.disabled = false
+      status.textContent = message
+      if (wasOpen) check.focus()
+    }
+
+    function display(html) {
+      frame = document.createElement('iframe')
+      frame.title = '개띠랑 운영자 화면'
+      frame.sandbox = 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
+      frame.allow = 'fullscreen *; clipboard-write *'
+      frame.referrerPolicy = 'no-referrer'
+      frame.srcdoc = html
+      gate.hidden = true
+      inside.hidden = false
+      inside.append(frame)
+      frame.focus()
+    }
+
+    async function verify() {
+      if (pending || document.hidden) return
+      const request = pending = new AbortController()
+      const timeout = setTimeout(() => {
+        if (request === pending) close(retry)
+      }, 30000)
+      check.disabled = true
+      status.textContent = '권한을 확인하고 있어요.'
+      try {
+        const {data, error} = await client.auth.getSession()
+        if (request !== pending) return
+        const session = data?.session
+        if (error || !session?.access_token || !session.user?.id) return close(login)
+        if (account && account !== session.user.id) return close(login)
+        account = session.user.id
+        const response = await fetch(endpoint + (frame ? '?check=1' : ''), {
+          method:'GET', cache:'no-store', credentials:'omit', redirect:'error',
+          headers:{Authorization:'Bearer ' + session.access_token, apikey},
+          signal:request.signal
+        })
+        if (request !== pending) return
+        if (response.status === 401) return close(login)
+        if (response.status === 403) return close('이 계정으로는 열 수 없어요.')
+        // A successful recheck must never create a new frame or reset an open one.
+        if (!(frame && response.status === 204)) {
+          if (response.status !== 200) return close(retry)
+          const {html} = await response.json()
+          if (request !== pending) return
+          if (typeof html !== 'string' || !html.trim()) return close(retry)
+          if (!frame) display(html)
+        }
+        returning = false
+        frame.hidden = document.hidden
+      } catch {
+        if (request === pending) close(retry)
+      } finally {
+        clearTimeout(timeout)
+        if (request === pending) {
+          pending = null
+          check.disabled = false
+        }
+      }
+    }
+
+    function resume() {
+      if (frame || returning) verify()
+    }
+    document.getElementById('login').onclick = () => { returning = true }
+    check.onclick = verify
+    lock.onclick = () => close('이 창을 잠갔어요. 홈페이지 로그인은 유지돼요.')
+    window.addEventListener('pagehide', () => close('이 창을 잠갔어요.'))
+    window.addEventListener('focus', resume)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && frame) frame.hidden = true
+      else resume()
+    })
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT' || (account && account !== session?.user?.id)) {
+        close(login)
+      } else if (event === 'SIGNED_IN' && returning) {
+        // Do not call getSession while the SDK still holds its auth lock.
+        setTimeout(resume, 0)
+      }
+    })
+    window.addEventListener('storage', event => {
+      if (event.key === null || (event.key === 'sb-zrmljsyxeozcnfqmyumw-auth-token' && !event.newValue)) close(login)
+    })
+    setInterval(() => { if (frame) verify() }, 45000)
+    check.disabled = false
+    verify()
+  })()
+  </script>
+</body>
+</html>

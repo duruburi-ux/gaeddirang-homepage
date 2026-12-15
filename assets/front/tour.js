@@ -1,0 +1,213 @@
+// The handoff's stops share the original homepage catalogue, dialogs and Seoul calendar.
+// Input from the practice desk is kept only in its textarea, never in a route or profile.
+window.shopTour=(()=>{
+ const $=q=>front.querySelector(q)
+ const zones=['shelf','gallery','board','desk']
+ const zoneNames=()=>[l('책장','本棚','Books'),l('작업 전시','制作展示','Gallery'),l('모임 게시판','集まり','Meetings'),l('연습 노트','練習帳','Scratchpad')]
+ const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
+ const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
+ const duru='duru-writing-7'
+ let zone='board',current=-1,chosenDay='',practice=0,revision=''
+ function next(i){
+   const e=catalog.events[i]
+   return nextSession(i)||e.sessions.at(-1)
+ }
+ function order(){
+  const rank=i=>eventState(i)==='past'?1:0
+  return catalog.events.map((_,i)=>i).sort((a,b)=>{
+   const x=next(a),y=next(b)
+   return rank(a)-rank(b)||((x.date+x.start).localeCompare(y.date+y.start))*(rank(a)?-1:1)
+  })
+ }
+ function selected(){
+   const e=catalog.events[current],n=Math.max(e.sessions.findIndex(s=>s.date===chosenDay),0)
+   return {i:current,e,n,s:e.sessions[n],isDuru:e.slug===duru}
+ }
+ function saveRoute(){
+   const {e,s}=selected()
+   const hash='#'+zone+'/'+languages[lang]+(zone==='board'?'/'+e.slug+'/'+s.date:'')
+   if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash)
+ }
+ function enter(){
+   const [spot,locale,slug,date]=location.hash.slice(1).split('/')
+   zone=zones.includes(spot)?spot:'board'
+   lang=languages.indexOf(locale)
+   if(lang<0)lang=0
+   current=catalog.events.findIndex(e=>e.slug===slug)
+   if(current<0)current=order()[0]
+   chosenDay=catalog.events[current].sessions.find(s=>s.date===date)?.date||next(current).date
+   if(page.open)page.close()
+   render()
+   saveRoute()
+ }
+ function render(){
+   const scratch=$('#guest-note')?.value
+   html.lang=languages[lang];document.title=intro()+' | Gaeddirang'
+   const name=zoneNames()
+   front.innerHTML=`<header class="tourBar">
+    <a class="brand" href="/#home/${languages[lang]}" aria-label="${l('개띠랑 홈','ホーム','Home')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"><span>${intro()}</span></a>
+    <nav aria-label="${intro()}">${buttons('books',label('books'))}${buttons('calendar',calendarLabel())}${buttons('visit',label('visit'))}${buttons('write',label('write'))}</nav>
+    ${languageMenu()}</header>
+    <main class="tour" id="main">
+     <section class="stage" aria-label="${intro()}">
+      <img class="art" src="/assets/front/shop.webp" width="1921" height="819" alt="" fetchpriority="high">
+      ${zones.map((key,n)=>`<button type="button" class="spot spot-${key}" data-zone="${key}" aria-controls="display"><span>0${n+1}</span>${name[n]}</button>`).join('')}
+      <div id="walker" class="walker" aria-hidden="true"></div>
+     </section>
+     <div class="tourStrip"><button type="button" data-tour="friend">${icon('paw')}<span id="friend-label"></span><b>${friendLabel()}　›</b></button>
+       <span class="walkHint"></span><div class="walkpad"></div>
+       <a href="/#home/${languages[lang]}">${l('홈으로','ホームへ','Home')}　↗</a></div>
+     <section id="display" tabindex="-1"></section>
+     <div class="tourFoot">${buttons('visit',icontext('pin',label('visit')))}${buttons('contact',label('contact'))}<a href="/fair/#fair/${languages[lang]}">${l('도서전 책장','ブックフェア','Book fair')} ↗</a></div>
+    </main>`
+   paintFriend();showZone();tourWalk.mount()
+   if(scratch&&zone==='desk')$('#guest-note').value=scratch
+ }
+ function paintFriend(){
+   if(!$('#walker'))return
+   const name=shopFriend.name()
+   $('#walker').innerHTML=shopFriend.art()
+   $('.walkHint').textContent=name?l('바닥을 누르거나 방향키로 걸어요. 가까운 곳은 Enter로 열어요.','床をタップ、または矢印キーで歩いて、Enterで近くの場所へ。','Tap the floor or walk with the arrow keys. Press Enter to visit the nearest stop.'):l('친구를 고르면 책방을 걸어 다닐 수 있어요.','仲間を選ぶと書店を歩けます。','Pick a friend to walk around the bookshop.')
+   $('#friend-label').textContent=name?l('내 친구 · '+name+'띠',name+' と一緒',name+' companion'):l('혼자 둘러보는 중','ひとりで見学中','Exploring solo')
+ }
+ function showZone(focus){
+   $('.stage').dataset.zone=zone;$('#walker').dataset.stop=zone
+   front.querySelectorAll('[data-zone].spot').forEach(b=>{
+    if(b.dataset.zone===zone)b.setAttribute('aria-current','location')
+    else b.removeAttribute('aria-current')
+   })
+   $('#display').innerHTML=zone==='gallery'?workGallery.render():zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   if(zone==='board'){
+     const list=$('.tourList'),item=$('[data-event="'+current+'"]')
+     list.scrollLeft=item.offsetLeft-list.firstElementChild.offsetLeft
+   }
+   if(focus)$('#display').focus({preventScroll:true})
+   saveRoute()
+ }
+ function bookshelf(){
+  const titles=['gaeddirang_baekbbang1','dasom_all_emotions_atlas','duru_anxiety_night_walk']
+  return `<div class="stopHeading"><h1>${icontext('books',l('창가의 책장','窓辺の本棚','Window shelf'))}</h1>
+   ${buttons('books',label('books')+' '+catalog.books.length+'　›','textLink')}</div>
+   <div class="creatorLinks">${catalog.people.map((p,i)=>buttons('author'+i,`<img src="${faces[i]}" alt="">${txt(p.name)} ›`)).join('')}</div>
+   <div class="windowBooks">${titles.map(slug=>{
+    const i=catalog.books.findIndex(b=>b.slug===slug)
+    if(i<0)return ''
+    const b=catalog.books[i]
+    return buttons('book'+i,`<img src="${covers[i]}" alt=""><span><strong lang="ko">${b.title}</strong><small>${txt(b.by)}</small>
+      <span>${txt(b.desc)}</span><b>${l('책 펼치기','本を開く','Open book')}　›</b></span>`,'shelfBook')
+   }).join('')}</div>`
+ }
+ const practiceQuestion=()=>practice<0?sessionPrompt(selected()):txt(prompts[practice])
+ function deskNote(){
+  return `<div class="stopHeading"><h1>${icontext('pencil',zoneNames()[3])}</h1><span>${l('로그인 없이 · 저장 안 됨','ログイン不要・保存なし','No sign-in · Not saved')}</span></div>
+   <div class="tourDesk">
+    <section class="pad">
+     <label for="guest-note">${practiceQuestion()}</label>
+     <p id="guest-info">${l('연습 글은 저장하거나 전송하지 않아요. 다른 자리로 옮기거나 새로 고침하면 사라져요.','文章は保存、送信されません。移動や再読み込みで消えます。','These notes are never saved or sent. Moving to another spot or reloading clears them.')}</p>
+     <textarea id="guest-note" rows="5" maxlength="1500" autocomplete="off" spellcheck="false" autocorrect="off" aria-describedby="guest-info"></textarea>
+     <div>${action('prompt',l('다른 질문','次の問い','Next prompt')+'　›')}${action('erase',l('연습 글 지우기','文章を消す','Clear note'))}</div>
+    </section>
+    <aside class="tacked"><h2>${label('write')}</h2><p>${l('남기고 싶은 글은 개인 기록실에서 시작하세요. 직접 저장한 글은 같은 기기와 브라우저에서 불러올 수 있어요.','残したい文章は個人執筆室へ。保存した文章は同じ端末・ブラウザで開けます。','Start in your personal writing room to keep a draft. Reopen saved work in the same browser on this device.')}</p>
+     <p>${l('연습 글은 옮겨지지 않아요.','練習帳の文章は移りません。','Your scratchpad stays separate.')}</p>
+     ${buttons('write',l('개인 기록실 열기','個人執筆室へ','Personal writing room')+'　›','key green')}
+     ${location.hostname==='gaeddirang.com'?'':`<p class="demoNote">${l('미리보기와 운영 사이트는 저장 공간이 달라요.','プレビューは本サイトとは別の保存先です。','This preview has separate storage.')}</p>${external('https://gaeddirang.com/#home/'+languages[lang]+'/write',l('운영 기록실 열기','本サイトの執筆室','Live writing room')+' ↗','textLink')}`}
+    </aside>
+   </div>`
+ }
+ const action=(key,caption,cls='textLink')=>`<button type="button" class="${cls}" data-tour="${key}">${caption}</button>`
+ function revisionKey(){return catalog.events.map((_,i)=>eventState(i)+next(i).date).join()+'|'+seoulDay()}
+ function board(){
+   revision=revisionKey()
+   const ids=order()
+   return `<div class="stopHeading"><h1>${icontext('cal',zoneNames()[2])}</h1>
+    ${buttons('calendar',calendarLabel()+'　›','textLink')}</div>
+    <div class="tourBoard">
+     <div class="tourList" role="group" aria-label="${meetingLabel()}">
+      ${ids.map(i=>{
+        const e=catalog.events[i],s=next(i),state=eventState(i)
+        const stamp=i===current?selected().s:s
+        let status=eventTabName(state)
+        if(stamp.date===seoulDay())status=l('오늘','今日','Today')
+        return `<button type="button" class="sessionRow" data-event="${i}" aria-pressed="${i===current}">
+          <time datetime="${stamp.date}">${stamp.date.slice(5).replace('-','.')}<small>${stamp.start}</small></time>
+          <span><b>${txt(e.title)}</b><small>${txt(stamp.place)} · ${status}</small></span><i>›</i></button>`
+      }).join('')}
+     </div>
+     <div id="sessionPanel" aria-live="polite">${sessionPanel()}</div>
+    </div>`
+ }
+ function sessionPanel(){
+   const {i,e,n,s,isDuru}=selected()
+   return `<article class="tacked">
+    <div class="tourOverline">${l('이번 모임','今回の集まり','Selected meeting')} <span>${eventTabName(eventState(i))}</span></div>
+    <h2>${txt(e.title)}</h2>
+    <div class="slots" role="group" aria-label="${l('회차 선택','日程を選ぶ','Choose a session')}">
+     ${e.sessions.length>1?e.sessions.map((x,k)=>`<button type="button" data-day="${x.date}" aria-pressed="${k===n}" title="${dateShort(x.date)}">${e.feeBasis==='per_visit'?dateShort(x.date):l((k+1)+'회차','第'+(k+1)+'回','Session '+(k+1))}</button>`).join(''):''}
+    </div>
+    <div class="sessionTime"><time datetime="${s.date}">${dateShort(s.date)}</time> · ${dateTime(s)} KST · ${txt(s.place)}</div>
+    ${isDuru?`<strong class="tourStep">${writingStepNames()[n]}</strong>`:''}
+    <p class="tourQuestion">${sessionPrompt(selected())}</p>
+    <div class="joinOptions">
+     ${isDuru?buttons('write',l('개인 기록실 열기','個人執筆室へ','Open writing room')+'　›','key green'):
+       action('practice',l('연습 노트에 쓰기','練習帳に書く','Try the scratchpad')+'　›','key green')}
+     ${action('info',eventState(i)==='events'?l('신청 안내','参加申込','Booking'):l('모임 안내','詳細','Details'))}
+    </div>
+    <small>${isDuru?l('직접 저장한 글은 이 브라우저에만 남아요. 모임에 공유되지 않아요.','保存した原稿はこのブラウザだけに残ります。共有されません。','Save drafts in this browser only. They are never shared with the group.'):
+       l('연습 글은 저장되지 않아요. 자리를 옮기면 사라져요.','練習帳の文章は保存されず、移動すると消えます。','Practice notes are not saved. Leaving the desk clears them.')}</small>
+    ${isDuru&&location.hostname!=='gaeddirang.com'?`<div class="priorRoom">${external('https://gaeddirang.com/#home/'+languages[lang]+'/write',l('기존 글은 운영 기록실에서 열기','以前の原稿は本サイトへ','Earlier drafts on the live site')+' ↗','textLink')}</div>`:''}
+   </article>`
+ }
+ function choose(i,day,selector){
+  current=i;chosenDay=day
+  const left=$('.tourList').scrollLeft
+  $('#display').innerHTML=board()
+  $('.tourList').scrollLeft=left
+  const anchor=$(selector)
+  anchor?.focus({preventScroll:true})
+  anchor?.scrollIntoView({inline:'nearest',block:'nearest'})
+  saveRoute()
+ }
+ function refresh(){
+   if(zone!=='board'||revisionKey()===revision)return
+   const left=$('.tourList').scrollLeft
+   $('#display').innerHTML=board()
+   $('.tourList').scrollLeft=left
+ }
+ front.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b)return
+   const d=b.dataset
+   if(d.works!=null)return workGallery.filter(b)
+   if(d.zone){
+     if(zone===d.zone)return
+     zone=d.zone;showZone(true)
+   }else if(d.event!=null){
+     const i=Number(d.event)
+     choose(i,current===i?chosenDay:next(i).date,'[data-event="'+i+'"]')
+   }else if(d.day)choose(current,d.day,'[data-day="'+d.day+'"]')
+   else if(d.tour==='info')openView('event'+current,{date:chosenDay})
+   else if(d.tour==='friend')shopFriend.open()
+   else if(d.tour==='practice'){
+     practice=-1;zone='desk';showZone(true)
+     $('#guest-note').focus()
+   }
+   else if(d.tour==='erase'){$('#guest-note').value='';$('#guest-note').focus()}
+   else if(d.tour==='prompt'){
+     practice=(practice+1)%prompts.length
+     $('.pad label').textContent=practiceQuestion();$('#guest-note').focus()
+   }
+ })
+ function wipePractice(){if($('#guest-note'))$('#guest-note').value=''}
+ page.addEventListener('click',ev=>{
+   const link=ev.target.closest('a.tour-session')
+   if(link&&link.hash===location.hash&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
+     ev.preventDefault()
+     page.close()
+     $('[data-tour="info"]')?.focus()
+   }
+ })
+ window.addEventListener('pagehide',wipePractice)
+ window.addEventListener('pageshow',e=>{if(e.persisted)wipePractice()})
+ document.addEventListener('friendchange',paintFriend)
+ return {enter,render,saveRoute,refresh}
+})()

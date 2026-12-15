@@ -154,6 +154,7 @@ const catalog = {
         "ある日、感情がぜんぶ消えてしまった！ 喜びや悲しみ、怒りや怖さを探す冒険を読みながら、子どもも大人もお互いの気持ちを話し合える童話です。",
         "One day, every feeling disappears! A quest to find joy, sadness, anger and fear gives children and grown-ups a way to talk about their own feelings."
       ],
+      "writers": [1],
       "slug": "dasom_caught_my_emotion",
       "kind": "book",
       "makers": [
@@ -201,6 +202,7 @@ const catalog = {
         "憂うつの中で過ごした時間と、ふとその外に目を向けた瞬間。ドゥルが憂うつとともに暮らしながら、少しずつ世界に歩み出す日々を綴ります。",
         "Duru writes about living with depression and the small moments when the world beyond it began to come back into view."
       ],
+      "writers": [2],
       "slug": "duru_toward_outside_of_depression",
       "kind": "book",
       "makers": [

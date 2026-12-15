@@ -38,9 +38,10 @@ function siteFooter(){
  경기도 화성시 동탄구 동탄대로5길 21, 라크몽 B동 2층 W241호 · 고객센터 010-3343-0936</p></details>
  <small>© Gaeddirang · Dongtan, Korea</small></footer>`
 }
-const directModes=['books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
+const directModes=['author0','author1','author2','books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
 const aliases={library:'books',program:'events',programs:'events',authors:'people',publisher:'people',writing:'write',duru:'write',map:'visit'}
 function saveRoute(){
+ if(window.shopTour)return shopTour.saveRoute()
  const mode=page.open?activeView:''
  const id=/^book\d+$/.test(mode)?catalog.books[Number(mode.slice(4))].slug:
   /^event\d+$/.test(mode)?catalog.events[Number(mode.slice(5))].slug:
@@ -49,6 +50,7 @@ function saveRoute(){
  if(location.hash!==hash||location.search)history.replaceState(null,'',location.pathname+hash)
 }
 function route(){
+ if(window.shopTour)return shopTour.enter()
  const path=location.pathname.split('/')[1]
  const [first,locale,slug,date]=location.hash.slice(1).split('/')
  const p=new URLSearchParams(location.search)
@@ -80,6 +82,7 @@ function refreshTimes(){
  const now=seoulStamp()
  if(displayedMinute===now||document.hidden)return
  displayedMinute=now
+ window.shopTour?.refresh()
  if(!isFair){
    const list=front.querySelector('.ourdates')
    if(list)list.outerHTML=frontMeetings()

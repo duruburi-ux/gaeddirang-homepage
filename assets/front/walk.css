@@ -1,0 +1,33 @@
+.tour .walker.walk-ready { transition:none; }
+/* Only the floor catches drags. Touch scrolling remains available above it. */
+.tour .stage:has(.walker.walk-ready:not(:empty))::before {
+  content:""; position:absolute; inset:48% 0 0;
+  cursor:grab; pointer-events:auto; touch-action:pinch-zoom; user-select:none;
+}
+.tour .stage:active::before {cursor:grabbing}
+@keyframes tour-footstep {
+  0%,50%,100% {transform:translateY(0) rotate(0)}
+  25% {transform:translateY(-4%) rotate(-2deg)}
+  75% {transform:translateY(-4%) rotate(2deg)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tour .walker.walking .friend-art {animation:tour-footstep .44s ease-in-out infinite;transform-origin:50% 95%}
+}
+.walkpad {display:none}
+@media(max-width:800px) {
+  .tourStrip .walkpad:not([hidden]) {
+    display:grid;grid-template-columns:repeat(4,1fr);gap:3px;
+    width:clamp(144px,44vw,176px);flex:none;touch-action:none;user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .tourStrip .walkpad button {
+    padding:0;justify-content:center;min-height:42px;border:2px solid #774729;
+    color:#653f24;background:#fff7dc;border-radius:7px;
+    box-shadow:inset 0 -3px #eac891,0 2px #b18857;
+  }
+  .tourStrip .walkpad button:active {color:#fff6e0;background:#28684a;box-shadow:inset 0 2px #184730}
+  .walkpad svg {width:17px;height:17px;fill:currentColor;pointer-events:none}
+  .walkpad [data-dir=ArrowLeft] svg {transform:rotate(-90deg)}
+  .walkpad [data-dir=ArrowRight] svg {transform:rotate(90deg)}
+  .walkpad [data-dir=ArrowDown] svg {transform:rotate(180deg)}
+}

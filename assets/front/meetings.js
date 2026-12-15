@@ -84,6 +84,7 @@ function eventDetail(i){
  const e=catalog.events[i],p=programSource(i),state=eventState(i)
  const last=state==='past',ongoing=state==='running'
  const next=chosenSession(i,visitDate)
+ const presentDate=visitDate||nextSession(i)?.date
  const pickOne=e.feeBasis==='per_visit'&&e.sessions.length>1
  const dates=pickOne&&!last?'<div class="dayChoice"><b>'+l('참여할 날짜','参加日','Choose a date')+'</b>'+
    e.sessions.map(s=>'<button class="key '+(s===next?'green':'')+'" type="button" data-act="pickDay:'+s.date+'" aria-pressed="'+(s===next)+'" '+(s.date+'T'+s.start<=seoulStamp()?'disabled':'')+'>'+dateShort(s.date)+'</button>').join('')+'</div>':''
@@ -111,6 +112,7 @@ function eventDetail(i){
    <h3>${txt(e.title)}</h3><p class="intro">${txt(e.intro)}</p>
    <div class="eventFacts"><strong>${feeText(i)}</strong><p>${txt(e.date)}</p></div>
    ${dates}${call}<p class="compact">${status}</p>
+   ${last?'':`<a class="touch tour-session" href="/bookshop/#board/${languages[lang]}/${e.slug}/${presentDate}">${icontext('paw',l('온라인 책방에서 회차 보기','集まりの掲示板へ','See session prompts'))}　›</a>`}
    <h4>${l('이런 분과 함께해요','こんな方に','Who it’s for')}</h4><p>${txt(e.forWhom)}</p>
    <h4>${l('함께 하는 일','当日の流れ','What we’ll do')}</h4>${how}
    <h4>${l('일정과 장소','日程と会場','Dates & places')} · KST</h4><ul class="sessionList">${dayRows}</ul>

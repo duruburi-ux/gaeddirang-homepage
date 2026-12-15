@@ -14,7 +14,8 @@ function openView(id,{replace=false,focus=null,scroll=0,date}={}){
  }
  const detail=/^event\d+$/.test(id)?catalog.events[Number(id.slice(5))]:null
  const pick=date??(page.open&&activeView==='calendar'?gdCalendar.selectedDay():replace&&id===activeView?visitDate:'')
- visitDate=detail?.feeBasis==='per_visit'&&detail.sessions.length>1&&detail.sessions.some(s=>s.date===pick)?pick:''
+ // Keep the calendar's selected day for presentation. Booking only varies by date for single visits.
+ visitDate=detail?.sessions.length>1&&detail.sessions.some(s=>s.date===pick)?pick:''
  show(id)
  saveRoute()
  $ui('.inside').scrollTop=scroll

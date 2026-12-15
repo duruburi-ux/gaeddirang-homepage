@@ -113,7 +113,7 @@ function fairTables(){
      <div class="contactActions">${buttons('vcf',l('연락처 저장','連絡先を保存','Save contact'),'saveContact')}${external(publisherIG,'@gaeddirangverse　›','social')}</div>
     </div>
   </div>
-  <div class="returnRow">${buttons('local',icontext('pin',l('동탄 책공방과 모임 보러 가기','東灘の工房とイベント','Visit our bookshop in Dongtan'))+' →')}</div>`
+  <div class="fairWorks">${workGallery.entrance()}</div><div class="returnRow">${buttons('local',icontext('pin',l('동탄 책공방과 모임 보러 가기','東灘の工房とイベント','Visit our bookshop in Dongtan'))+' →')}</div>`
 }
 function fairContact(){
  const about=l('번역 출판, 판권, 서점 입고에 관심이 있으시면 책 제목과 함께 메일을 보내 주세요.','翻訳出版や版権、書店でのお取り扱いについては、ご希望の書名を添えてメールでお問い合わせください。','For translation rights or bookshop orders, email us with the Korean title or attach your bookmarks PDF.')
