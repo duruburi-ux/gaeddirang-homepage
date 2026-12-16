@@ -38,14 +38,6 @@ const workGallery=(()=>{
   moongori:l('글·음악　신태림 · 기획·편집·북디자인　출판사 개띠랑','文・音楽　シン・テリム、企画・編集・装丁　Gaeddirang','Stories and music by Shin Taerim · Editing and design by Gaeddirang Press'),
   duru_toward_outside_of_depression:l('글·편집　두루 · 그림·표지 디자인　개띠랑','文・編集　ドゥル、絵・表紙デザイン　Gaeddirang','Written and edited by Duru · Art and cover design by Gaeddirang')
  }[slug]||'')
- const intro=()=>`<div class="studioShelf"><div>
-  <p>${l('개띠랑에서 펴내는 책은 대부분 직접 디자인합니다.','私たちが出版する本のほとんどを、自分たちでデザインしています。','We design most of the books we publish.')}</p>
-  <span>${l('교실에서 쓴 시와 두 컷 만화, 도서관에서 모은 시민들의 에세이를 책으로 엮어 왔어요.','教室で書いた詩や二コマ漫画、図書館で集めた市民のエッセイも本にしてきました。','We also make books with schools and libraries, from student poems and two-panel comics to essays by local residents.')}</span></div>
-  <div class="jacketLine">${['gaeddirang_baekbbang1','duru_anxiety_night_walk','dasom_all_emotions_atlas','moongori','duru_toward_outside_of_depression'].map(slug=>{
-   const i=catalog.books.findIndex(b=>b.slug===slug)
-   if(i<0)return ''
-   return buttons('book'+i,`<img src="${covers[i]}" lang="ko" alt="${catalog.books[i].title}">`)
-  }).join('')}</div></div>`
  const pressName=()=>l('출판사 개띠랑','出版社ケッティラン（개띠랑）','Gaeddirang Press')
  const illustrator=()=>l('작가 개띠랑','作家 Gaeddirang','Gaeddirang (artist)')
  const dasom=()=>l('이다솜','イ・ダソム','Dasom Lee')
@@ -138,7 +130,7 @@ const workGallery=(()=>{
    ]},
  ]
 
- const workshopCases=()=>`<aside class="alsoMade"><h3>${l('수업에서 만든 작은 책','講座で作った小さな本','Small books made in class')}</h3>
+ const workshopCases=()=>`<details class="alsoMade"><summary>${l('수업에서 만든 작은 책','講座で作った小さな本','Small books made in class')}</summary>
  <ul>${[
   [l('여의샛강도서관','여의샛강도서관','Yeoui Saetgang Library'),l('초등 3·4학년 어린이들이 이다솜과 함께 색과 카드로 만든 나만의 감정도감','小学3・4年生がイ・ダソムと色やカードを使って作った感情図鑑','Children in grades 3 and 4 used colours and cards to make personal emotion guides with Dasom Lee')],
   [l('책빵소 × 개띠랑','책빵소 × Gaeddirang','책빵소 × Gaeddirang'),l('마음빵 기록 워크숍에서 한 해의 기억을 접어 만든 아코디언북','一年の記憶を折り込む「마음빵」の蛇腹本ワークショップ','An accordion book of memories from the year, made at the 마음빵 workshop')],
@@ -146,7 +138,7 @@ const workGallery=(()=>{
   [l('삼괴도서관 × 장안여자중학교','삼괴도서관 × 장안여자중학교','Samgoe Library × Jangan Girls’ Middle School'),l('식물 관찰 기록으로 만드는 작은 도감','植物の観察記録をまとめた小さな図鑑','A small field guide based on plant observations')],
   [l('대림도서관 여름 독서교실','大林図書館・夏の読書教室','Daerim Library summer reading group'),l('작가 개띠랑과 어린이들이 함께 만든 감정 진(ZINE)과 키링','作家Gaeddirangと子どもたちが作る感情のZINEとキーホルダー','Emotion zines and key rings made by children with Gaeddirang')],
   [l('다원이음터도서관 겨울 독서교실','다원이음터도서관・冬の読書教室','Dawon Ieumteo Library winter reading group'),l('내 마음을 담은 미니북','自分の気持ちを綴るミニブック','Mini books about feelings')]
- ].map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ul></aside>`
+ ].map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ul></details>`
  const edition=slug=>({
    duru_someday_want_live_well:l('2022 초판','2022年 初版','2022 first edition'),
    gaeddirang_baekbbang1:l('3쇄 · 120 × 165 mm · 192쪽','第3刷 · 120 × 165 mm · 192頁','3rd printing · 120 × 165 mm · 192 pp.'),
@@ -155,33 +147,13 @@ const workGallery=(()=>{
    dasom_caught_my_emotion:l('리커버 · 230 × 230 mm · 64쪽','新装版 · 230 × 230 mm · 64頁','New cover edition · 230 × 230 mm · 64 pp.'),
    collective_breadful_day_needed:l('120 × 165 mm · 무광 표지','120 × 165 mm · マットな表紙','120 × 165 mm · Matt cover')
  }[slug]||'')
- const tabs=()=>[
-  ['all',l('전체','すべて','All')],
-  ['schools',l('학교·교육청','学校・教育庁','Schools')],
-  ['joint',l('도서관·기관','図書館・団体','Libraries & partners')],
-  ['design',l('책 디자인','本のデザイン','Book design')],
-  ['press',l('책과 카드','本とカード','Books & cards')],
-  ['collabs',l('협업·문구','コラボ・文具','Collaborations')],
-  ['more',l('다른 책과 글','その他の著作','Other work')]
- ]
  const designNotes=()=>[
   l('장두루가 밤마다 산책하듯 불안을 들여다본 산문집입니다. 원고를 다듬고 책의 모양을 정하는 일을 개띠랑과 두루가 함께했습니다.','ドゥルが不安を見つめたエッセイ集。原稿を整えるところから本のデザインまで、二人で手がけました。','Duru’s essays explore what it feels like to live with anxiety. Gaeddirang and Duru worked together on the manuscript and the design.'),
   l('신태림 작가가 쓴 단편 여섯 편에 직접 만든 노래를 한 곡씩 짝지었습니다. 읽다가 음악을 들을 수 있는 소설집입니다.','シン・テリムが書いた六つの短編に、本人の曲を一曲ずつ組み合わせた短編集です。','Each of Shin Taerim’s six stories is paired with a song by the author. Readers can pause to listen as they go.'),
   l('두루가 우울의 바깥으로 한 걸음씩 나아가며 쓴 글입니다. 작가 개띠랑이 그린 그림이 본문에서 표지까지 이어집니다.','ドゥルが一歩ずつ歩み出す日々を綴りました。作家Gaeddirangが挿絵と表紙デザインを手がけました。','Duru writes about taking small steps through depression. Gaeddirang illustrated the book and designed its cover.')
  ]
- function designs(){
-  const notes=designNotes()
-  return `<div class="folioGrid">${featured.map((slug,n)=>{
-   const i=catalog.books.findIndex(b=>b.slug===slug)
-   const openBook=l('책 펼치기','本を開く','Open book')
-   const openLabel=openBook+' · '+catalog.books[i].title
-   return `<article class="folio"><button type="button" data-act="book${i}" class="plate" aria-label="${openLabel}"><img src="${covers[i]}" alt=""></button><div>
-    <small>${[2025,2026,2023][n]}</small><h3 lang="ko">${catalog.books[i].title}</h3><b>${credit(slug)}</b>
-    <p>${notes[n]}</p>${buttons('book'+i,openBook+'　›','textLink',openLabel)}</div></article>`
-  }).join('')}</div>`
- }
  const creditRows=(pairs,cls)=>`<dl class="${cls}">${pairs.map(([key,text])=>`<div><dt>${key}</dt><dd>${text}</dd></div>`).join('')}</dl>`
- const photoPath=key=>key==='duru-original'?covers[catalog.books.findIndex(b=>b.slug==='duru_someday_want_live_well')]:'/assets/works/'+key+'.webp'
+ const photoPath=key=>key.startsWith('/assets/')?key:key==='duru-original'?covers[catalog.books.findIndex(b=>b.slug===seriesSlug)]:'/assets/works/'+key+'.webp'
  const seasons=()=>`<section class="seasonTitles">
    <h3>${l('봄에 쓴 아홉 권의 책','春に生まれた九冊','Nine books from the spring group')}</h3>
    <p>${l('숲숲학교에 모인 아홉 작가가 같은 봄을 저마다 다른 책으로 남겼습니다. 표지를 눌러 한 권씩 만나보세요.','同じ春を過ごした九人が、それぞれの一冊を作りました。表紙をタップしてご覧ください。','Nine writers spent the spring together and each made a different book. Select a cover for a closer look.')}</p>
@@ -196,21 +168,6 @@ const workGallery=(()=>{
     <span>${label} <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 6v8M6 10h8"/></svg></span>
    </button>`).join('')}</div>`
  const identifiers={hojeo:'979-11-999244-7-5',heungeop:'979-11-999244-0-6',daerim5:'979-11-987091-7-2',daerim6:'979-11-996430-5-5'}
- const cases=items=>`<div class="caseList">${items.map(x=>`<article class="caseEntry${x.id==='hojeo'||x.id==='heungeop'?'':' wide'}" data-project="${x.id}">
-   ${x.photos?casePhotos(x.photos):''}
-   <div class="caseText">
-    <div class="casePartner"><time>${x.year}</time> ${x.partner}</div>
-    <h3${x.ko?' lang="ko"':''}>${x.title}</h3><p>${x.body}</p>
-    ${x.volumes?volumes(x.volumes):''}
-    ${x.status?`<p class="pubStatus">${x.status}</p>`:''}
-    ${identifiers[x.id]?`<small class="reg">ISBN ${identifiers[x.id]}</small>`:''}
-    ${x.links?`<div class="sources">${x.links.map(([url,name])=>koreanLink(url,name)).join('')}</div>`:''}
-   </div>
-   <div class="caseTeam">
-    <h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>
-    ${creditRows(x.people,'makers')}
-   </div>
-  </article>${x.id==='forest'?seasons():''}`).join('')}</div>`
  function enlarge(button){
    const project=button.closest('.caseEntry,.seasonTitles')
    const modal=document.createElement('dialog')
@@ -220,7 +177,7 @@ const workGallery=(()=>{
    const key=button.dataset.caseImage
    const img=button.querySelector('img').cloneNode()
    const isSmall=key.startsWith('spring-')&&key!=='spring-06'&&key!=='spring-05-hd'
-   const caption=project.matches('.seasonTitles')?img.alt:project.querySelector('h3').textContent+' · '+button.querySelector('span').textContent.trim()
+   const caption=project.matches('.seasonTitles')?img.alt:project.querySelector('h2').textContent+' · '+button.querySelector('span').textContent.trim()
    modal.querySelector('h2').textContent=caption
    // A print-quality file may have a small shelf thumbnail. Size the viewer from the actual image.
    img.removeAttribute('width')
@@ -261,11 +218,6 @@ const workGallery=(()=>{
    modal.showModal()
  }
 
- const shelves=(kind,omitFeatured)=>`<div class="pressGrid">${catalog.books.map((b,i)=>{
-  if(b.kind!==kind||omitFeatured&&featured.includes(b.slug))return ''
-  return buttons('book'+i,`<img loading="lazy" src="${covers[i]}" alt=""><b lang="ko">${b.title}</b><small> ${omitFeatured&&credit(b.slug)?credit(b.slug):txt(b.by)}</small>${omitFeatured&&edition(b.slug)?'<small class="edition">'+edition(b.slug)+'</small>':''}`)
- }).join('')}</div>`
- const smallHeading=text=>`<h3 class="subShelf">${text}</h3>`
  const koreanLink=(url,name)=>external(url,name+l('','（韓国語）',' · Korean')+' ↗','workSource')
  const bookPages=n=>n+l('쪽','頁',' pp.')
  const volumes=rows=>`<dl class="poetry">${rows.map(([id,name,title,schools,pages,isbn])=>`<div>
@@ -275,41 +227,35 @@ const workGallery=(()=>{
      ${koreanLink('https://hwaseong-osan-student-poetry.lushhare4.chatgpt.site/#'+id+'/1',l(name+' 전자책 읽기',name+'を読む','Read the '+name.toLowerCase()+' edition'))}
     </dd>
    </div>`).join('')}</dl>`
- const indexLinks=(key,items)=>`<nav class="collectionJump" aria-label="${l('작업 바로가기','作品へ移動','Jump to a project')}">
-    ${items.map(([id,title])=>`<a href="#gallery/${languages[lang]}/${key}/${id}">${title} ↓</a>`).join('')}
-   </nav>`
- const editions=()=>{
-   const book=catalog.books.find(b=>b.slug==='duru_someday_want_live_well')
+ const editions=bookInfo=>{
+   const book=catalog.books.find(b=>b.slug===seriesSlug)
    const first=l('2022 초판','2022年 初版','2022 first edition')
    const next=l('2026 개정판','2026年 改訂版','2026 revised edition')
-   return `<article class="caseEntry wide editionPair" data-project="editions">
+   return `<article class="caseEntry editionPair" data-project="editions">
     ${casePhotos([
      ['duru-original',l('노란 우산을 든 사람과 검은 파도가 그려진 초판 표지','黄色い傘と黒い波が描かれた初版の表紙','First edition with a yellow umbrella and dark waves'),first],
      ['duru-revised',l('푸른 바다와 만화를 담은 개정판 인쇄용 앞표지','青い海とコマ絵をあしらった改訂版の表紙','Blue sea and comic panels on the revised print cover'),next]
     ])}
-    <div class="caseText"><div class="casePartner">${l('한 권의 책, 두 번의 표지','一冊の本、二つの表紙','One book, two covers')}</div>
-     <h3 lang="ko">${book.title}</h3>
-     <p>${l('초판 표지에는 거센 파도 앞에 노란 우산을 든 사람이 서 있습니다. 개정판에서는 푸른 바다 위로 작은 만화가 펼쳐집니다.','初版の黄色い傘から、改訂版では青い海と短い漫画へ。絵と題字の配置を見比べてみてください。','A yellow umbrella on the first edition gives way to blue water and a short comic. Open the covers to compare how the art frames the title.')}</p></div>
+    <div class="caseTitle"><div class="casePartner">${l('초판과 개정판','初版と改訂版','First and revised editions')}</div>
+     <h2 lang="ko">${book.title}</h2></div>
+    <div class="caseText">
+     <p>${l('초판 표지에는 거센 파도 앞에 노란 우산을 든 사람이 서 있습니다. 개정판에서는 푸른 바다 위로 작은 만화가 펼쳐집니다.','初版の黄色い傘から、改訂版では青い海と短い漫画へ。絵と題字の配置を見比べてみてください。','A yellow umbrella on the first edition gives way to blue water and a short comic. Open the covers to compare how the art frames the title.')}</p>
     <div class="caseTeam">${creditRows([
       [first,credit(book.slug)+'<small class="reg">ISBN 979-11-980169-4-2</small>'],
       [next,l('글·편집 장두루 · 표지와 내지 그림 검은콩','文・編集 チャン・ドゥル、表紙と挿絵 검은콩','Writing and editing by Jang Duru · Cover and interior art by 검은콩')+'<small class="reg">ISBN 979-11-992715-5-5</small>']
-    ],'makers')}</div></article>`
+    ],'makers')}</div>
+    <p class="editionNote">${l('주문 페이지에 소개된 책은 변수빈 작가가 그린 초판입니다.','注文ページにはピョン・スビンが絵を描いた初版を掲載しています。','The shop lists the first edition illustrated by Byun Subin.')}</p>
+    ${bookInfo}</div></article>`
  }
  const features=()=>[
   {person:0,year:2023,no:56,page:16,title:'내 곁엔 언제나 도서관!',url:'https://blog.naver.com/gaeddirang085/223305459936',by:l('글·그림 개띠랑','文・絵 Gaeddirang','Words and art by Gaeddirang')},
   {person:1,year:2025,no:64,page:14,title:'선물을 고르듯 마음을 기록하며',url:'https://blog.naver.com/daasom135/224147572484',by:l('글 이다솜','文 イ・ダソム','Writing by Dasom Lee')}
  ]
  const issue=b=>l('화성시 도서관 소식지 《풍경》 '+b.year+' 겨울호','華城市図書館の広報誌『풍경』'+b.year+'年冬号','Hwaseong City Libraries · 풍경 · Winter '+b.year)
- const essays=()=>`<div class="journalPair">${features().map(b=>`<article class="caseEntry" data-project="wind-${b.no}">
-  ${casePhotos([['wind-'+b.no,issue(b),l('제'+b.no+'호 표지','第'+b.no+'号 表紙','Issue '+b.no+' cover')]])}
-  <div><div class="casePartner">${issue(b)} · p. ${b.page}</div>
-   <h3 lang="ko">${b.title}</h3><p>${b.by}</p>
-   ${koreanLink(b.url,l('작가의 기고 이야기','寄稿について','Contributor’s note'))}</div>
- </article>`).join('')}</div>`
  function collaborations(){
   const trio=l('개띠랑·이다솜·두루','Gaeddirang、イ・ダソム、ドゥル','Gaeddirang, Dasom Lee and Duru')
   const story=(post,label)=>external('https://blog.naver.com/gaeddirang085/'+post,label+l(' · 한국어','・韓国語',' · Korean')+' ↗','textLink')
-  const items=[
+  return [
    {id:'pencils',year:2026,title:'연필문학',
     category:l('문장 연필','言葉を刻んだ鉛筆','Engraved pencils'),
     photos:[['pencils',l('개띠랑 책 세 권에서 고른 문장을 새긴 연필 네 세트','Gaeddirangの本3冊から選んだ言葉を刻んだ鉛筆4組','Four pencil sets with lines from three Gaeddirang books'),l('개띠랑 책 속 문장','本から選んだ言葉','Lines from our books')]],
@@ -351,60 +297,135 @@ const workGallery=(()=>{
     by:l('글　신태림 · 그림　개띠랑','文　シン・テリム · 絵　Gaeddirang','Written by Shin Taerim · Illustrated by Gaeddirang'),
     extra:story('224452940960',l('추리툰 이야기','漫画の紹介','About the comic'))}
   ]
-  return `<div class="caseList collabList">${items.map(x=>`<article class="caseEntry" data-project="${x.id}">
-   ${x.photos?casePhotos(x.photos):''}
-   <div class="caseText">
-    <div class="casePartner">${x.year}　${x.category}</div>
-    <h3${x.translated?'':' lang="ko"'}>${x.title}</h3>
-    <p>${x.body}</p>
-    <p class="collabBy">${x.by}</p>
-    ${x.extra||''}
-   </div>
-  </article>`).join('')}</div>`
  }
- function collection(key){
-  if(key==='schools')return indexLinks(key,[
-   ['poems',l('화성·오산 학생 공동시집','華城・烏山の合同詩集','Student poetry')],
-   ['hojeo',l('호저초','호저초','Hojeo')],['heungeop',l('흥업초','흥업초','Heungeop')]
-  ])+cases(schools())
-  if(key==='joint')return indexLinks(key,[
-   ['daerim6',l('대림도서관 6기','大林図書館 第6期','Daerim 6')],
-   ['daerim5',l('대림도서관 5기','大林図書館 第5期','Daerim 5')],
-   ['forest',l('숲숲학교','森の学校','Forest School')]
-  ])+cases(libraries())+workshopCases()
-  if(key==='collabs')return collaborations()
-  if(key==='design')return editions()+designs()+smallHeading(l('개띠랑이 펴낸 다른 책','ほかの自社刊行物','More from our press'))+shelves('book',true)
-  if(key==='press')return (category==='all'?'':shelves('book',false)+smallHeading(l('기록 카드','記録カード','Card decks')))+shelves('card',false)
-  return `<div class="pressGrid">${previous().map(b=>`<article><img loading="lazy" src="/assets/books/${b.cover}.jpg" alt=""><b lang="ko">${b.title}</b><small>${b.role}${b.year?' · '+b.year:''}</small>
-    ${b.authors?`<details><summary>${l('함께 쓴 사람들','共著者','Co-authors')}</summary><p lang="ko">${b.authors}</p></details>`:''}
-    ${b.person===0&&b.year==='2026'?external('https://ch.yes24.com/Article/Details/81852',l('작가 인터뷰 · 한국어','インタビュー・韓国語','Interview · Korean')+' ↗','textLink'):''}
-   </article>`).join('')}</div>${essays()}`
+ // A route identifies one work, while several older route groups share the same shelf.
+ const tabs=()=>[
+  ['schools',l('학교·도서관','学校・図書館','Schools & libraries')],
+  ['design',l('책과 카드','本とカード','Books & cards')],
+  ['collabs',l('협업·전시','コラボ・展示','Collaborations')],
+  ['more',l('저서·기고','著作・寄稿','Other writing')]
+ ]
+ const group=key=>({all:'schools',joint:'schools',press:'design'}[key]||key)
+ const path=(key,id='')=>'#gallery/'+languages[lang]+(key==='all'?'':'/'+key)+(id?'/'+id:'')
+ const tabName=key=>tabs().find(([id])=>id===group(key))[1]
+ const figureLabel=()=>l('표지 보기','表紙を見る','View cover')
+ const seriesSlug='duru_someday_want_live_well'
+ const shortCredit=b=>txt(b.by).replace(/^(글·그림|글|文・絵|文|著|By|Words and art by|Written by|Text by)\s+/i,'').split(/\s+(?:\/|／|·)\s+/)[0]
+ const creators=()=>[illustrator(),dasom(),duru()]
+ function institutions(){
+   const items=[...schools().map(x=>({...x,key:'schools'})),...libraries().map(x=>({...x,key:'joint'}))]
+   const captions={
+    forest:l('경기상상캠퍼스 · 숲숲학교','京畿想像キャンパス・森の学校','Forest School'),
+    hojeo:l('호저초등학교','호저초등학교','Hojeo Elementary School'),
+    heungeop:l('흥업초등학교','흥업초등학교','Heungeop Elementary School'),
+    daerim5:l('대림도서관 · 기록공작소 5기','大林図書館・記録工房 第5期','Daerim Library · Group 5'),
+    daerim6:l('대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Group 6')
+   }
+   // Use the full mockup on the shelf, not the partial ISBN thumbnail.
+   return ['forest','hojeo','daerim5','heungeop','daerim6','poems'].map(id=>{
+     const x=items.find(item=>item.id===id)
+     return {...x,caption:captions[id]||x.partner,art:id==='hojeo'?'hojeo':x.photos?.[0][0],
+       listing:id==='poems'?'내 마음의 날씨 · 아직 자라는 중입니다':x.title}
+   })
  }
- function results(){
-  const headings={
-   schools:l('학교와 함께 만든 책','学校と作った本','Books with schools'),
-   joint:l('도서관과 지역에서 모은 이야기','図書館と地域で集めた物語','Stories from libraries and the community'),
-   collabs:l('책에서 이어진 작업','本から広がった仕事','Beyond the book'),
-   design:l('개띠랑의 편집과 북디자인','私たちの編集と本のデザイン','Our editing and book design'),
-   press:category==='all'?l('기록 카드','記録カード','Card decks'):label('books')
-  }
-  return tabs().slice(1).filter(([key])=>category==='all'||key===category).map(([key,name])=>
-   `<section data-collection="${key}"><h2>${headings[key]||name}</h2>${collection(key)}</section>`).join('')
+ function ourBooks(){
+   const notes=designNotes()
+   return catalog.books.map((b,i)=>{
+     const revised=b.slug===seriesSlug
+     const n=featured.indexOf(b.slug)
+     return {key:b.kind==='card'?'press':'design',id:revised?'editions':b.slug,
+       title:b.title,ko:true,book:i,art:revised?'duru-revised':covers[i],caption:revised?l('두루 · 초판과 개정판','ドゥル・初版と改訂版','Duru · Two editions'):shortCredit(b),
+       partner:txt(b.genre),body:notes[n]||txt(b.desc),status:edition(b.slug),
+       photos:[[covers[i],b.title,figureLabel()]],by:credit(b.slug)||txt(b.by)}
+   })
  }
- function select(key){
-   category=tabs().some(([k])=>k===key)?key:'all'
+ function writing(){
+   const books=previous().map(b=>{
+     const art='/assets/books/'+b.cover+'.jpg'
+     const contributor=l('함께 쓴 사람들','共著者','Co-authors')
+     return {id:b.cover,key:'more',art,ko:true,title:b.title,caption:creators()[b.person],
+      partner:b.year,body:b.role,people:b.authors?[[contributor,b.authors]]:null,
+      photos:[[art,b.title,figureLabel()]],
+      extra:b.cover==='gaeddirang_korea_bread_odyssey'?koreanLink('https://ch.yes24.com/Article/Details/81852',l('작가 인터뷰','インタビュー','Author interview')):''}
+   })
+   return books.concat(features().map(b=>({
+    id:'wind-'+b.no,key:'more',art:'wind-'+b.no,title:b.title,ko:true,
+    caption:'《풍경》 · '+creators()[b.person],partner:issue(b)+' · p. '+b.page,body:b.by,
+    photos:[['wind-'+b.no,issue(b),l('제'+b.no+'호 표지','第'+b.no+'号 表紙','Issue '+b.no+' cover')]],
+    extra:koreanLink(b.url,l('작가의 기고 이야기','寄稿について','Contributor’s note'))
+   })))
+ }
+ function itemsFor(key){
+   switch(group(key)){
+    case 'schools':return institutions()
+    case 'design':return ourBooks()
+    case 'collabs':return collaborations().map(x=>({...x,key:'collabs',art:x.photos?.[0][0],ko:!x.translated,
+     partner:x.category,caption:x.category}))
+    case 'more':return writing()
+   }
+ }
+ const labelFor=x=>x.year!=null?`<span>${x.year}</span> · ${x.partner}`:x.partner
+ const itemLink=x=>{
+   const name=`<strong${x.ko||x.id==='poems'?' lang="ko"':''}>${x.listing||x.title}</strong>`
+   const line=`<small>${x.caption}</small>`
+   const art=x.art?`<span class="workArt"><img src="${photoPath(x.art)}" loading="lazy" decoding="async" alt=""></span>`:''
+   return `<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
+      <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`
+ }
+ const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
+ function collection(items){
+   const tab=group(category)
+   const art=items.filter(x=>x.art)
+   const textOnly=items.filter(x=>!x.art)
+   if(tab==='design'){
+     const shelf=(kind,name)=>`<section class="bookSet"><h2>${name}</h2>${groupBlock(art.filter(x=>catalog.books[x.book].kind===kind),'workGrid')}</section>`
+     return `<p class="shelfLead">${l('개띠랑에서 펴내는 책은 대부분 직접 디자인합니다.','私たちが出版する本のほとんどを、自分たちでデザインしています。','We design most of the books we publish.')}</p>`+
+      shelf('book',l('개띠랑이 펴낸 책','自社刊行物','Our books'))+shelf('card',l('기록 카드','記録カード','Card decks'))
+   }
+   return groupBlock(art,'workGrid')+groupBlock(textOnly,'workLines')+(tab==='schools'?workshopCases():'')
+ }
+ function detail(x){
+   const bookInfo=x.book==null?'':`<div class="workActions">
+     ${buttons('book'+x.book,l('책장에서 보기','本棚で見る','View on shelf'),'textLink')}
+     ${buyLink(catalog.books[x.book])}
+   </div>`
+   if(x.id==='editions')return editions(bookInfo)
+   const makers=x.people?`<div class="caseTeam"><h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>${creditRows(x.people,'makers')}</div>`:''
+   return `<article class="caseEntry${x.photos?'':' typeOnly'}" data-project="${x.id}">
+     <div class="caseTitle"><div class="casePartner">${labelFor(x)}</div>
+       <h2${x.ko?' lang="ko"':''}>${x.title}</h2></div>
+     ${x.photos?casePhotos(x.photos):''}
+     <div class="caseText">
+      <p>${x.body}</p>
+      ${x.by?`<p class="workBy">${x.by}</p>`:''}
+      ${x.status?`<p class="pubStatus">${x.status}</p>`:''}
+      ${identifiers[x.id]?`<small class="reg">ISBN ${identifiers[x.id]}</small>`:''}
+      ${x.links?`<div class="sources">${x.links.map(([url,name])=>koreanLink(url,name)).join('')}</div>`:''}
+      ${x.volumes?volumes(x.volumes):''}
+      ${x.extra||''}${x.photos?makers:''}${bookInfo}
+     </div>
+     ${!x.photos?makers:''}
+   </article>${x.id==='forest'?seasons():''}`
+ }
+ function select(key,id){
+   category=['joint','press',...tabs().map(t=>t[0])].includes(key)?key:'all'
+   if(!id||category==='all')return ''
+   return itemsFor(category).some(x=>x.id===id&&x.key===category)?id:''
  }
  const current=()=>category
- function filter(button){
-  category=button.dataset.works
-  front.querySelectorAll('[data-works]').forEach(b=>b.setAttribute('aria-pressed',b===button?'true':'false'))
-  front.querySelector('.collections').innerHTML=results()
+ function render(project){
+   const items=itemsFor(category)
+   const tab=group(category)
+   const work=items.find(x=>x.id===project)
+   const inquiry=buttons('contact',l('제작 문의','制作のご相談','Work with us')+' ↗','textLink')
+   const heading=work?`<a class="workReturn" href="${path(tab)}">← ${tabName(tab)}</a>`:`<h1>${icontext('books',worksLabel())}</h1>`
+   const nav=`<nav class="folioNav" aria-label="${worksLabel()}">${tabs().map(([key,label])=>
+     `<a href="${path(key)}" data-works="${key}"${key===tab?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`
+   return `<div class="galleryView">
+     <div class="galleryHead">${heading}${inquiry}</div>
+     ${work?'':nav}
+     <div class="collections" data-collection="${tab}">${work?detail(work):collection(items)}</div>
+   </div>`
  }
- function render(){
-  return `<div class="stopHeading"><h1>${icontext('books',worksLabel())}</h1>${buttons('contact',l('제작 문의','制作のご相談','Work with us')+'　›','textLink')}</div>
-   ${intro()}
-   <div class="folioNav" role="group" aria-label="${worksLabel()}">${tabs().map(([key,label])=>`<button type="button" aria-pressed="${key===category}" data-works="${key}">${label}</button>`).join('')}</div>
-   <div class="collections">${results()}</div>`
- }
- return {render,entrance,byAuthor,filter,credit,enlarge,select,current}
+ return {render,entrance,byAuthor,credit,enlarge,select,current}
 })()

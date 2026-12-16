@@ -7,7 +7,7 @@ window.shopTour=(()=>{
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
- let project=''
+ let project='',returnToWork=null
  let zone='board',current=-1,chosenDay='',practice=0,revision=''
  function next(i){
    const e=catalog.events[i]
@@ -39,8 +39,7 @@ window.shopTour=(()=>{
    zone=zones.includes(spot)?spot:'board'
    lang=languages.indexOf(locale)
    if(lang<0)lang=0
-   project=''
-   if(zone==='gallery')workGallery.select(slug)
+   project=zone==='gallery'?workGallery.select(slug,date):''
    current=catalog.events.findIndex(e=>e.slug===slug)
    if(current<0)current=order()[0]
    chosenDay=catalog.events[current].sessions.find(s=>s.date===date)?.date||next(current).date
@@ -48,19 +47,26 @@ window.shopTour=(()=>{
    document.querySelector('.workPhotoDialog[open]')?.close()
    render()
    if(zone==='gallery'){
-     // Only jump to a project rendered in the selected collection.
-     const item=slug&&date&&[...front.querySelectorAll('[data-project]')].find(el=>el.dataset.project===date)
-     if(item)project=date
-     const target=item||(workGallery.current()==='all'?$('#display'):$('.folioNav'))
+     const display=$('#display')
+     const origin=returnToWork
      document.fonts.ready.then(()=>{
-       if(target.isConnected)target.scrollIntoView({block:'start',behavior:'instant'})
+       if(!display.isConnected)return
+       const tile=!project&&origin&&[...display.querySelectorAll('[data-work]')].find(a=>a.dataset.work===origin.id)
+       if(tile){
+         window.scrollBy({top:tile.getBoundingClientRect().top-origin.top,behavior:'instant'})
+         tile.focus({preventScroll:true})
+         returnToWork=null
+       }else{
+         display.scrollIntoView({block:'start',behavior:'instant'})
+         display.focus({preventScroll:true})
+       }
      })
    }
    saveRoute()
  }
  function render(){
    const scratch=$('#guest-note')?.value
-   html.lang=languages[lang];document.title=intro()+' | Gaeddirang'
+   html.lang=languages[lang]
    const name=zoneNames()
    front.innerHTML=`<header class="tourBar">
     <a class="brand" href="/#home/${languages[lang]}" aria-label="${l('개띠랑 홈','ホーム','Home')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"><span>${intro()}</span></a>
@@ -94,12 +100,17 @@ window.shopTour=(()=>{
     if(b.dataset.zone===zone)b.setAttribute('aria-current','location')
     else b.removeAttribute('aria-current')
    })
-   $('#display').innerHTML=zone==='gallery'?workGallery.render():zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   $('#display').innerHTML=zone==='gallery'?workGallery.render(project):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   const galleryTitle=$('.caseTitle h2')||$('.folioNav [aria-current]')
+   document.title=(galleryTitle?galleryTitle.textContent+' · '+zoneNames()[1]:intro())+' | Gaeddirang'
    if(zone==='board'){
      const list=$('.tourList'),item=$('[data-event="'+current+'"]')
      list.scrollLeft=item.offsetLeft-list.firstElementChild.offsetLeft
    }
-   if(focus)$('#display').focus({preventScroll:true})
+   if(focus){
+     $('#display').focus({preventScroll:true})
+     if(zone==='gallery')$('#display').scrollIntoView({block:'start',behavior:'instant'})
+   }
    saveRoute()
  }
  function bookshelf(){
@@ -192,20 +203,20 @@ window.shopTour=(()=>{
    $('.tourList').scrollLeft=left
  }
  front.addEventListener('click',e=>{
+   const link=e.target.closest('a[data-work],a[data-works],.workReturn')
+   if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+     if(link.dataset.work)returnToWork={id:link.dataset.work,top:link.getBoundingClientRect().top}
+     if(link.dataset.works)returnToWork=null
+     return
+   }
    const b=e.target.closest('button')
    if(!b)return
    const d=b.dataset
    if(d.act==='write'&&b.closest('.joinOptions')&&selected().isDuru)chooseWritingSession(selected().n)
    if(d.caseImage!=null)return workGallery.enlarge(b)
-   if(d.works!=null){
-     project=''
-     workGallery.filter(b)
-     saveRoute()
-     return
-   }
    if(d.zone){
-     if(zone===d.zone)return
-     project=''
+     if(zone===d.zone&&zone!=='gallery')return
+     project='';returnToWork=null
      zone=d.zone;showZone(true)
    }else if(d.event!=null){
      const i=Number(d.event)
