@@ -218,9 +218,9 @@ const catalog = {
     {
       "title": "흰머리가 어때서!",
       "by": [
-        "글 개띠랑·이다솜·두루 / 그림 개띠랑",
-        "文　Gaeddirang・イ・ダソム・ドゥル ／ 絵　Gaeddirang",
-        "By Gaeddirang, Dasom Lee and Duru · Art by Gaeddirang"
+        "글 이다솜·두루 / 그림 개띠랑",
+        "文　イ・ダソム・ドゥル ／ 絵　Gaeddirang",
+        "Text by Dasom Lee and Duru · Art by Gaeddirang"
       ],
       "desc": [
         "어느 날 불쑥 나타난 흰머리 한 올과 그 곁의 ‘흰머리 요정’. 세 사람이 흰머리와 함께 나이 드는 이야기를 유쾌하게 풀어냅니다.",

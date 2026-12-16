@@ -3,24 +3,20 @@ const workGallery=(()=>{
  let category='all'
  const previous=()=>[
   {person:0,cover:'gaeddirang_korea_bread_odyssey',title:'대한민국 빵집 대장정',year:'2026',
-   role:l('개띠랑 글·앞뒤 표지 일러스트 · 청림Life','Gaeddirang 文・表裏の表紙イラスト · 청림Life','Writing and front & back cover illustration by Gaeddirang · 청림Life')},
+   role:l('개띠랑 글·앞뒤 표지와 포스터 그림 · 청림Life','Gaeddirang 文・表紙・裏表紙・ポスターの絵 · 청림Life','Writing, cover and poster art by Gaeddirang · 청림Life')},
   {person:0,cover:'gaeddirang_quit_company_bakery_parttimer',title:'회사 버리고 어쩌다 빵집 알바생',year:'2022',
-   role:l('개띠랑 글·그림','Gaeddirang 文・絵','Writing and art by Gaeddirang')},
+   role:l('개띠랑 글·그림','Gaeddirang 文・絵','Writing and art by Gaeddirang')+' · 루리책방'},
   {person:1,cover:'dasom_snapshot_emotion',title:'순간 포착! 이 감정, 대체 뭔데?!',year:'2025',
-   role:l('이다솜 글·그림','イ・ダソム 文・絵','Writing and art by Dasom Lee')},
+   role:l('이다솜 글·그림','イ・ダソム 文・絵','Writing and art by Dasom Lee')+' · 조용한흥분색'},
   {person:2,cover:'duru_night_snow_erased_edges',title:'밤새 내린 눈이 세상의 모서리를 모두 지웠다',year:'2024',
-   role:l('두루 공저','ドゥル 共著','Co-written by Duru')},
-  {person:2,cover:'duru_family_cant_tell',title:'가족이어서 할 수 없는 이야기',
-   role:l('두루 외 11인 공저','ドゥルほか11名の共著','Co-written by Duru and eleven other authors')},
+   authors:'본본 · 서솔 · 유보 · 호담 · 두루',role:l('두루 공저','ドゥル 共著','Co-written by Duru')+' · 그런 의미에서'},
+  {person:2,cover:'duru_family_cant_tell',title:'가족이어서 할 수 없는 이야기',year:'2025',
+   authors:'강백수 · 김시은 · 김연지 · 두루 · 리누 · 박지용 · 손현녕 · 안소현 · 이성혁 · 정현지 · 조가비 · 차영남',role:l('두루 외 11인 공저','ドゥルほか11名の共著','Co-written by Duru and eleven other authors')+' · 77page'},
   {person:2,cover:'duru_you_should_write_too',title:'당신도 썼으면 좋겠다.',year:'2025',
    role:l('두루 글 · 그런의미에서 9월의 작가 기획전 에세이','ドゥル 文・9月の作家展のエッセイ','Exhibition essay by Duru · September featured writer')}
  ]
  const worksLabel=()=>l('작업 전시','制作実績','Our work')
- const credits=()=>[
-  [0,'2023',l('개띠랑 · 화성시도서관 소식지 《풍경》 기고','Gaeddirang・華城市図書館の広報誌『풍경』に寄稿','Gaeddirang · Contributor to 풍경, the Hwaseong City Libraries newsletter')],
-  [1,'2025',l('이다솜 · 화성시도서관 소식지 《풍경》 겨울호 기고','イ・ダソム・華城市図書館の広報誌『풍경』冬号に寄稿','Dasom Lee · Winter issue of 풍경, the Hwaseong City Libraries newsletter')]
- ]
- const notes=n=>credits().filter(([person])=>n==null||person===n).map(([,year,line])=>`<p class="workNote">${year}　${line}</p>`).join('')
+ const notes=n=>features().filter(b=>b.person===n).map(b=>`<p class="workNote">${issue(b)} · <span lang="ko">〈${b.title}〉</span> · ${b.by}</p>`).join('')
  const byAuthor=n=>{
   const list=previous().filter(b=>b.person===n)
   return `<h3 class="creditLabel">${l('다른 책과 글','その他の参加作品','Further credits')}</h3>`+
@@ -30,7 +26,14 @@ const workGallery=(()=>{
    return `<a class="intoWorks" href="/bookshop/#gallery/${languages[lang]}">${icon('books')} <b>${worksLabel()}</b> <span>${l('편집·디자인·제작','編集・装丁・制作','Editing, design & production')}</span><strong>›</strong></a>`
  }
  const featured=['duru_anxiety_night_walk','moongori','duru_toward_outside_of_depression']
+ const cardCredit=()=>l('두루의 산문에서 고른 낱말과 문장 · 개띠랑 유니버스 공동 제작','ドゥルのエッセイから選んだ言葉 · Gaeddirang Universe共同制作','From Duru’s essays · Made by the Gaeddirang Universe team')
  const credit=slug=>({
+  dasom_all_emotions_atlas:l('이다솜 글·그림·내지 디자인 · 개띠랑 표지 캐릭터 · 이다솜과 개띠랑 표지 디자인','文・絵・本文デザイン イ・ダソム · 表紙のキャラクター Gaeddirang · 表紙デザインは二人の共作','Text, art and interior design by Dasom Lee · Cover character by Gaeddirang · Cover designed together'),
+  dasom_uncomfortable_is_uncomfortable:l('글·그림 이다솜 · 디자인 개띠랑','文・絵 イ・ダソム · デザイン Gaeddirang','Words and art by Dasom Lee · Design by Gaeddirang'),
+  collective_breadful_day_needed:l('공동 집필·디자인 개띠랑, 이다솜, 두루 · 그림 개띠랑','文・デザイン Gaeddirang、イ・ダソム、ドゥル · 絵 Gaeddirang','Written and designed by Gaeddirang, Dasom Lee and Duru · Art by Gaeddirang'),
+  duru_someday_want_live_well:l('두루 글 · 변수빈 그림 · 두루와 변수빈 편집·표지 디자인','文 ドゥル · 絵 ピョン・スビン · 編集と表紙デザインは二人の共作','Writing by Duru · Art by Byun Subin · Editing and cover design by both'),
+  duru_check_card1:cardCredit(),
+  duru_check_card2:cardCredit(),
   duru_anxiety_night_walk:l('글　장두루 · 편집·디자인　개띠랑과 두루','文　ドゥル、編集・デザイン　Gaeddirang、ドゥル','Written by Duru · Edited and designed by Gaeddirang and Duru'),
   moongori:l('글·음악　신태림 · 기획·편집·북디자인　출판사 개띠랑','文・音楽　シン・テリム、企画・編集・装丁　Gaeddirang','Stories and music by Shin Taerim · Editing and design by Gaeddirang Press'),
   duru_toward_outside_of_depression:l('글·편집　두루 · 그림·표지 디자인　개띠랑','文・編集　ドゥル、絵・表紙デザイン　Gaeddirang','Written and edited by Duru · Art and cover design by Gaeddirang')
@@ -69,25 +72,36 @@ const workGallery=(()=>{
    people:schoolCredits(l('흥업초등학교 4학년 1반','흥업초등학교 4年1組','Heungeop pupils in grade 4, class 1'))},
   {id:'poems',year:2026,partner:l('경기도화성오산교육지원청','京畿道華城烏山教育支援庁','Hwaseong Osan Office of Education'),
    title:l('열 학교의 시가 두 권의 책으로','十校の詩から生まれた二冊','Ten schools, two poetry collections'),
-   photos:[
-    ['elementary-front',l('어린이 그림 다섯 점이 실린 초등편 내 마음의 날씨 앞표지','小学生編『내 마음의 날씨』の表紙','Elementary anthology 내 마음의 날씨, digital cover'),'내 마음의 날씨'],
-    ['middle-front',l('학생 공동시집 중등편 아직 자라는 중입니다 앞표지','中学生編『아직 자라는 중입니다』の表紙','Middle school anthology 아직 자라는 중입니다, digital cover'),'아직 자라는 중입니다']
+   body:l('좋아하는 노래에서 마음에 남은 한 줄을 골랐습니다. 그 한 줄에서 시작한 이야기가 초등학생 123명과 중학생 145명의 시가 됐습니다.','好きな歌から心に残る一行を選ぶことから始めました。小学生123人と中学生145人が、その一行から自分の詩を書きました。','Each writer chose a line from a favourite song. From that starting point, 123 elementary and 145 middle school students wrote poems of their own.'),
+   volumes:[
+    ['elementary',l('초등편','小学生編','Elementary'),'내 마음의 날씨','마루초 · 서경초 · 양감초 · 청연초 · 치동초',272,'979-11-992715-3-1'],
+    ['middle',l('중등편','中学生編','Middle school'),'아직 자라는 중입니다','동탄목동중 · 신백중 · 예당중 · 치동중 · 화성중',212,'979-11-992715-4-8']
    ],
-   body:l('초등학생 123명과 중학생 145명이 시를 썼습니다. 10월 31일 출판기념회에서 두 권을 함께 펼쳤습니다.','小学生123人と中学生145人が詩を書きました。10月31日の出版記念会で二冊を一緒に開きました。','123 elementary pupils and 145 middle school students wrote poems. Both volumes were presented at the book launch on 31 October.'),
-   lines:[
-    [l('초등편','小学生編','Elementary'), '마루초 · 서경초 · 양감초 · 청연초 · 치동초'],
-    [l('중등편','中学生編','Middle school'),'동탄목동중 · 신백중 · 예당중 · 치동중 · 화성중']
+   links:[
+    ['https://www.goehs.kr/upload/goehs/ba/2026/10/A0FB70AC-BCE2-83BA-BA75-3D09608C3B5D.png',l('두 권의 표지 보기 · 교육지원청','二冊の表紙を見る（教育支援庁）','View both covers at the Office of Education')],
+    ['https://www.goehs.kr/goehs/na/ntt/selectNttInfo.do?mi=17847&amp;bbsId=9827&amp;nttSn=1317527',l('발간 이야기','刊行について','Publication story')]
    ],
    people:[
-    [l('동시','子どもの詩','Poems'),l('초등학교 5곳의 어린이들','小学校5校の児童','Children from five elementary schools')],
-    [l('시·그림','詩・絵','Poems and art'),l('중학교 5곳의 학생들','中学校5校の生徒','Students from five middle schools')],
+    [l('시와 그림','詩と絵','Poems and art'),l('화성·오산 열 학교 학생 작가들','華城・烏山の十校の児童と生徒','Young writers at ten schools in Hwaseong and Osan')],
     [l('초등 동시 수업','小学生の詩の授業','Elementary workshops'),dasom()],
     [l('중등 수업·원고 검수','中学生の授業・原稿確認','Middle school workshops and manuscript review'),duru()],
-    [l('수업 보조·디자인·조판','授業補助・表紙デザイン・組版','Classroom support, design and typesetting'),illustrator()],
-    [l('발행','発行','Publisher'),pressName()]
+    [l('수업 보조·표지 디자인·조판','授業補助・紙版の表紙デザインと組版','Workshop support, print cover design and typesetting'),illustrator()],
+    [l('종이책 발행','紙版の発行','Print publisher'),pressName()],
+    [l('전자책 제작·편집','電子版の制作・編集','Digital production and editing'),l('경기도화성오산교육지원청','京畿道華城烏山教育支援庁','Hwaseong Osan Office of Education')]
    ]}
  ]
  const libraries=()=>[
+  {id:'daerim6',year:2026,partner:l('영등포구립 대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Writing workshop 6'),
+   title:'나의 계절도감',ko:true,
+   body:l('일곱 작가가 저마다의 봄, 여름, 가을, 겨울을 꺼냈습니다. 대림도서관에서 여덟 번 만나 쓰고 다듬은 글과 이미지를 192쪽의 에세이집으로 엮었습니다.','七人の書き手が、それぞれの春夏秋冬を振り返りました。大林図書館で八回にわたって書き、推敲した文章とイメージを、192ページのエッセイ集にまとめました。','Seven writers revisited the four seasons through their own memories. Over eight meetings at Daerim Library they wrote and revised the essays, collected here with images in a 192-page volume.'),
+   status:l('119 × 205 mm · 비매품 · 발행 예정일 2026. 12. 17.','119 × 205 mm　·　非売品　·　2026年12月17日発行予定','119 × 205 mm · Not for sale · Scheduled for 17 December 2026'),
+   links:[['https://www.nl.go.kr/seoji/contents/S80100000000.do?schM=intgr_detail_view_isbn&amp;cipId=230768461%2C&amp;schFld=ea_isbn&amp;isbn=9791199643055&amp;schStr=9791199643055&amp;schType=simple',l('국립중앙도서관 서지 보기','韓国国立中央図書館の書誌情報','National Library of Korea record')]],
+   people:[
+    [l('지은이','著者','Writers'),'김꽃 · 도리 · 무아 · 바다 · 샐리 · 탐정 · 평화'],
+    [l('수업 기획·진행','講座の企画・進行','Workshop design and facilitation'),duru()],
+    [l('질문 기록장 제작','記録ノート制作','Writing journal'),pressName()],
+    [l('발행처','発行元','Publisher'),l('영등포문화재단','永登浦文化財団','Yeongdeungpo Cultural Foundation')]
+   ]},
   {id:'forest',year:2026,partner:l('경기상상캠퍼스 · 숲숲학교','京畿想像キャンパス・森の学校','Gyeonggi Sangsang Campus · Forest School'),
    title:'숲의 문장들',ko:true,
    photos:[
@@ -99,7 +113,7 @@ const workGallery=(()=>{
    people:[
     [l('글과 기록','文章と記録','Writing and journals'),l('숲숲학교 봄·가을 참여 작가들','春と秋の参加者','The spring and autumn groups')],
     [l('숲 해설·감정 기록','森の案内・感情の記録','Forest walks and reflection'),dasom()],
-    [l('드로잉·편집 디자인 수업','ドローイング・編集デザインの授業','Drawing and editorial design workshops'),illustrator()],
+    [l('드로잉 수업·편집 디자인','ドローイング講座・編集デザイン','Drawing workshops and editorial design'),illustrator()],
     [l('기획·글쓰기 수업','企画・執筆指導','Planning and writing workshops'),duru()],
     [l('책 만들기 지도','本作りの指導','Bookmaking workshops'),park()],
     [l('108 문장집 공동 기획','記録帳の共同企画','Journal planning'),l('개띠랑 · 박지현','Gaeddirang、パク・ジヒョン','Gaeddirang and Park Jihyeon')]
@@ -122,27 +136,19 @@ const workGallery=(()=>{
     [l('출판제작','出版制作','Production'),pressName()],
     [l('발행','発行','Publisher'),l('영등포구립 대림도서관','大林図書館','Daerim Library')]
    ]},
-  {id:'daerim6',year:2026,partner:l('영등포구립 대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Writing workshop 6'),
-   title:'나의 계절도감',ko:true,
-   body:l('여덟 번의 만남 동안 참여자들이 글과 이미지로 각자의 계절을 기록했습니다. 완성된 원고는 도서관에 모였습니다.','八回の集まりで、参加者がそれぞれの季節を文章と画像にしました。原稿をまとめて図書館に届けました。','Over eight sessions, writers recorded the seasons in words and images. Their manuscripts were collected and delivered to the library.'),
-   status:l('ISBN에 등록된 발행 예정일은 2026년 12월 17일입니다.','ISBN登録上の発行予定日は2026年12月17日です。','The ISBN record lists 17 December 2026 as the planned publication date.'),
-   people:[
-    [l('글·이미지','文章・画像','Writing and images'),l('기록공작소 6기 참여 작가들','第6期の参加者','Writers in the sixth group')],
-    [l('수업 기획·진행','講座の企画・進行','Workshop design and facilitation'),duru()],
-    [l('질문 기록장 제작','記録ノート制作','Writing journal'),pressName()],
-    [l('등록 발행처','登録発行者','Publisher of record'),l('영등포문화재단','永登浦文化財団','Yeongdeungpo Cultural Foundation')]
-   ]}
  ]
-
 
  const workshopCases=()=>`<aside class="alsoMade"><h3>${l('수업에서 만든 작은 책','講座で作った小さな本','Small books made in class')}</h3>
  <ul>${[
+  [l('여의샛강도서관','여의샛강도서관','Yeoui Saetgang Library'),l('초등 3·4학년 어린이들이 이다솜과 함께 색과 카드로 만든 나만의 감정도감','小学3・4年生がイ・ダソムと色やカードを使って作った感情図鑑','Children in grades 3 and 4 used colours and cards to make personal emotion guides with Dasom Lee')],
+  [l('책빵소 × 개띠랑','책빵소 × Gaeddirang','책빵소 × Gaeddirang'),l('마음빵 기록 워크숍에서 한 해의 기억을 접어 만든 아코디언북','一年の記憶を折り込む「마음빵」の蛇腹本ワークショップ','An accordion book of memories from the year, made at the 마음빵 workshop')],
   [l('양감초등학교 × 양감작은도서관','양감초등학교 × 양감작은도서관','Yanggam Elementary School × Yanggam Small Library'),l('사진과 글을 함께 엮는 포토북 수업','写真と文章でフォトブックを作る講座','Photo books combining images and writing')],
   [l('삼괴도서관 × 장안여자중학교','삼괴도서관 × 장안여자중학교','Samgoe Library × Jangan Girls’ Middle School'),l('식물 관찰 기록으로 만드는 작은 도감','植物の観察記録をまとめた小さな図鑑','A small field guide based on plant observations')],
-  [l('대림도서관 여름 독서교실','大林図書館・夏の読書教室','Daerim Library summer reading group'),l('어린이가 감정을 표현하는 소책자','子どもたちの気持ちを綴る小冊子','A zine for children to express feelings')],
+  [l('대림도서관 여름 독서교실','大林図書館・夏の読書教室','Daerim Library summer reading group'),l('작가 개띠랑과 어린이들이 함께 만든 감정 진(ZINE)과 키링','作家Gaeddirangと子どもたちが作る感情のZINEとキーホルダー','Emotion zines and key rings made by children with Gaeddirang')],
   [l('다원이음터도서관 겨울 독서교실','다원이음터도서관・冬の読書教室','Dawon Ieumteo Library winter reading group'),l('내 마음을 담은 미니북','自分の気持ちを綴るミニブック','Mini books about feelings')]
  ].map(([a,b])=>`<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ul></aside>`
  const edition=slug=>({
+   duru_someday_want_live_well:l('2022 초판','2022年 初版','2022 first edition'),
    gaeddirang_baekbbang1:l('3쇄 · 120 × 165 mm · 192쪽','第3刷 · 120 × 165 mm · 192頁','3rd printing · 120 × 165 mm · 192 pp.'),
    dasom_all_emotions_atlas:l('4쇄 · 유광 표지 · 164쪽','第4刷 · 光沢のある表紙 · 164頁','4th printing · Gloss cover · 164 pp.'),
    dasom_uncomfortable_is_uncomfortable:l('무광 표지 · 224쪽','マットな表紙 · 224頁','Matt cover · 224 pp.'),
@@ -155,6 +161,7 @@ const workGallery=(()=>{
   ['joint',l('도서관·기관','図書館・団体','Libraries & partners')],
   ['design',l('책 디자인','本のデザイン','Book design')],
   ['press',l('책과 카드','本とカード','Books & cards')],
+  ['collabs',l('협업·문구','コラボ・文具','Collaborations')],
   ['more',l('다른 책과 글','その他の著作','Other work')]
  ]
  const designNotes=()=>[
@@ -174,12 +181,12 @@ const workGallery=(()=>{
   }).join('')}</div>`
  }
  const creditRows=(pairs,cls)=>`<dl class="${cls}">${pairs.map(([key,text])=>`<div><dt>${key}</dt><dd>${text}</dd></div>`).join('')}</dl>`
- const photoPath=key=>'/assets/works/'+key+'.webp'
+ const photoPath=key=>key==='duru-original'?covers[catalog.books.findIndex(b=>b.slug==='duru_someday_want_live_well')]:'/assets/works/'+key+'.webp'
  const seasons=()=>`<section class="seasonTitles">
    <h3>${l('봄에 쓴 아홉 권의 책','春に生まれた九冊','Nine books from the spring group')}</h3>
    <p>${l('숲숲학교에 모인 아홉 작가가 같은 봄을 저마다 다른 책으로 남겼습니다. 표지를 눌러 한 권씩 만나보세요.','同じ春を過ごした九人が、それぞれの一冊を作りました。表紙をタップしてご覧ください。','Nine writers spent the spring together and each made a different book. Select a cover for a closer look.')}</p>
    <div class="leafRow">${[
-    ['spring-01',136,199,'이제야 안부를 묻는다. 지나온 나의 날들에게 · 안영애'],['spring-02',113,199,l('석양과 나무를 담은 표지','夕暮れの木の表紙','Trees at sunset')],['spring-03',138,200,'어쩌면 나는'],['spring-04',140,199,'일상의 문을 열다'],['spring-05',136,199,'나는 언제 웃고 있었지? · 엄인용'],['spring-06',912,1350,'꽃은 컬러로 말한다 · 장지은'],['spring-07',137,200,'어쩌면 당신 vol.2'],['spring-08',121,199,l('나뭇가지 사이 파란 하늘','青空と木の枝','Branches against a blue sky')],['spring-09',135,199,'나 사용설명서']
+    ['spring-01',136,199,'이제야 안부를 묻는다. 지나온 나의 날들에게 · 안영애'],['spring-02',113,199,l('석양과 나무를 담은 표지','夕暮れの木の表紙','Trees at sunset')],['spring-03',138,200,'어쩌면 나는'],['spring-04',140,199,'일상의 문을 열다'],['spring-05-hd',2236,3004,'나는 언제 웃고 있었지? · 엄인용'],['spring-06',912,1350,'꽃은 컬러로 말한다 · 장지은'],['spring-07',137,200,'어쩌면 당신 vol.2'],['spring-08',121,199,l('나뭇가지 사이 파란 하늘','青空と木の枝','Branches against a blue sky')],['spring-09',135,199,'나 사용설명서']
    ].map(([k,w,h,name],i)=>`<button type="button" aria-haspopup="dialog" data-case-image="${k}" aria-label="${i+1} · ${name}"><img loading="lazy" decoding="async" width="${Math.round(170*w/h)}" height="170" alt="${name}" src="${photoPath(k)}"><span>0${i+1}</span></button>`).join('')}</div>
  </section>`
 
@@ -194,9 +201,10 @@ const workGallery=(()=>{
    <div class="caseText">
     <div class="casePartner"><time>${x.year}</time> ${x.partner}</div>
     <h3${x.ko?' lang="ko"':''}>${x.title}</h3><p>${x.body}</p>
-    ${x.lines?creditRows(x.lines,'poetry'):''}
+    ${x.volumes?volumes(x.volumes):''}
     ${x.status?`<p class="pubStatus">${x.status}</p>`:''}
     ${identifiers[x.id]?`<small class="reg">ISBN ${identifiers[x.id]}</small>`:''}
+    ${x.links?`<div class="sources">${x.links.map(([url,name])=>koreanLink(url,name)).join('')}</div>`:''}
    </div>
    <div class="caseTeam">
     <h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>
@@ -211,7 +219,7 @@ const workGallery=(()=>{
    modal.innerHTML=`<div><h2 id="workPhotoTitle"></h2><button type="button" class="close" aria-label="${l('닫기','閉じる','Close')}" autofocus>×</button></div>`
    const key=button.dataset.caseImage
    const img=button.querySelector('img').cloneNode()
-   const isSmall=key.startsWith('spring-')&&key!=='spring-06'
+   const isSmall=key.startsWith('spring-')&&key!=='spring-06'&&key!=='spring-05-hd'
    const caption=project.matches('.seasonTitles')?img.alt:project.querySelector('h3').textContent+' · '+button.querySelector('span').textContent.trim()
    modal.querySelector('h2').textContent=caption
    // A print-quality file may have a small shelf thumbnail. Size the viewer from the actual image.
@@ -255,25 +263,128 @@ const workGallery=(()=>{
 
  const shelves=(kind,omitFeatured)=>`<div class="pressGrid">${catalog.books.map((b,i)=>{
   if(b.kind!==kind||omitFeatured&&featured.includes(b.slug))return ''
-  return buttons('book'+i,`<img loading="lazy" src="${covers[i]}" alt=""><b lang="ko">${b.title}</b><small> ${txt(b.by)}</small>${omitFeatured&&edition(b.slug)?'<small class="edition">'+edition(b.slug)+'</small>':''}`)
+  return buttons('book'+i,`<img loading="lazy" src="${covers[i]}" alt=""><b lang="ko">${b.title}</b><small> ${omitFeatured&&credit(b.slug)?credit(b.slug):txt(b.by)}</small>${omitFeatured&&edition(b.slug)?'<small class="edition">'+edition(b.slug)+'</small>':''}`)
  }).join('')}</div>`
  const smallHeading=text=>`<h3 class="subShelf">${text}</h3>`
+ const koreanLink=(url,name)=>external(url,name+l('','（韓国語）',' · Korean')+' ↗','workSource')
+ const bookPages=n=>n+l('쪽','頁',' pp.')
+ const volumes=rows=>`<dl class="poetry">${rows.map(([id,name,title,schools,pages,isbn])=>`<div>
+    <dt>${name} <strong lang="ko">${title}</strong></dt>
+    <dd><span lang="ko">${schools}</span>
+     <small class="reg">${bookPages(pages)} · ISBN ${isbn}</small>
+     ${koreanLink('https://hwaseong-osan-student-poetry.lushhare4.chatgpt.site/#'+id+'/1',l(name+' 전자책 읽기',name+'を読む','Read the '+name.toLowerCase()+' edition'))}
+    </dd>
+   </div>`).join('')}</dl>`
+ const indexLinks=(key,items)=>`<nav class="collectionJump" aria-label="${l('작업 바로가기','作品へ移動','Jump to a project')}">
+    ${items.map(([id,title])=>`<a href="#gallery/${languages[lang]}/${key}/${id}">${title} ↓</a>`).join('')}
+   </nav>`
+ const editions=()=>{
+   const book=catalog.books.find(b=>b.slug==='duru_someday_want_live_well')
+   const first=l('2022 초판','2022年 初版','2022 first edition')
+   const next=l('2026 개정판','2026年 改訂版','2026 revised edition')
+   return `<article class="caseEntry wide editionPair" data-project="editions">
+    ${casePhotos([
+     ['duru-original',l('노란 우산을 든 사람과 검은 파도가 그려진 초판 표지','黄色い傘と黒い波が描かれた初版の表紙','First edition with a yellow umbrella and dark waves'),first],
+     ['duru-revised',l('푸른 바다와 만화를 담은 개정판 인쇄용 앞표지','青い海とコマ絵をあしらった改訂版の表紙','Blue sea and comic panels on the revised print cover'),next]
+    ])}
+    <div class="caseText"><div class="casePartner">${l('한 권의 책, 두 번의 표지','一冊の本、二つの表紙','One book, two covers')}</div>
+     <h3 lang="ko">${book.title}</h3>
+     <p>${l('초판 표지에는 거센 파도 앞에 노란 우산을 든 사람이 서 있습니다. 개정판에서는 푸른 바다 위로 작은 만화가 펼쳐집니다.','初版の黄色い傘から、改訂版では青い海と短い漫画へ。絵と題字の配置を見比べてみてください。','A yellow umbrella on the first edition gives way to blue water and a short comic. Open the covers to compare how the art frames the title.')}</p></div>
+    <div class="caseTeam">${creditRows([
+      [first,credit(book.slug)+'<small class="reg">ISBN 979-11-980169-4-2</small>'],
+      [next,l('글·편집 장두루 · 표지와 내지 그림 검은콩','文・編集 チャン・ドゥル、表紙と挿絵 검은콩','Writing and editing by Jang Duru · Cover and interior art by 검은콩')+'<small class="reg">ISBN 979-11-992715-5-5</small>']
+    ],'makers')}</div></article>`
+ }
+ const features=()=>[
+  {person:0,year:2023,no:56,page:16,title:'내 곁엔 언제나 도서관!',url:'https://blog.naver.com/gaeddirang085/223305459936',by:l('글·그림 개띠랑','文・絵 Gaeddirang','Words and art by Gaeddirang')},
+  {person:1,year:2025,no:64,page:14,title:'선물을 고르듯 마음을 기록하며',url:'https://blog.naver.com/daasom135/224147572484',by:l('글 이다솜','文 イ・ダソム','Writing by Dasom Lee')}
+ ]
+ const issue=b=>l('화성시 도서관 소식지 《풍경》 '+b.year+' 겨울호','華城市図書館の広報誌『풍경』'+b.year+'年冬号','Hwaseong City Libraries · 풍경 · Winter '+b.year)
+ const essays=()=>`<div class="journalPair">${features().map(b=>`<article class="caseEntry" data-project="wind-${b.no}">
+  ${casePhotos([['wind-'+b.no,issue(b),l('제'+b.no+'호 표지','第'+b.no+'号 表紙','Issue '+b.no+' cover')]])}
+  <div><div class="casePartner">${issue(b)} · p. ${b.page}</div>
+   <h3 lang="ko">${b.title}</h3><p>${b.by}</p>
+   ${koreanLink(b.url,l('작가의 기고 이야기','寄稿について','Contributor’s note'))}</div>
+ </article>`).join('')}</div>`
+ function collaborations(){
+  const trio=l('개띠랑·이다솜·두루','Gaeddirang、イ・ダソム、ドゥル','Gaeddirang, Dasom Lee and Duru')
+  const story=(post,label)=>external('https://blog.naver.com/gaeddirang085/'+post,label+l(' · 한국어','・韓国語',' · Korean')+' ↗','textLink')
+  const items=[
+   {id:'pencils',year:2026,title:'연필문학',
+    category:l('문장 연필','言葉を刻んだ鉛筆','Engraved pencils'),
+    photos:[['pencils',l('개띠랑 책 세 권에서 고른 문장을 새긴 연필 네 세트','Gaeddirangの本3冊から選んだ言葉を刻んだ鉛筆4組','Four pencil sets with lines from three Gaeddirang books'),l('개띠랑 책 속 문장','本から選んだ言葉','Lines from our books')]],
+    body:l('연필 다섯 자루를 나란히 놓으면 한 편의 글이 됩니다. 《나에게도 빵빵한 하루가 필요해!》, 《모든 감정 도감》, 《불안과 밤 산책》에서 고른 문장을 새겼습니다.','鉛筆を5本並べると、ひとつの文章が読めます。写真の4組には、私たちが出版した3冊から言葉を選びました。','Line up five pencils to read a passage, one line at a time. The four sets pictured here draw on three books we published.'),
+    by:l('문장','文','Words by')+'　'+trio,
+    extra:`<div class="collabAside"><p>${l('화성오산교육지원청과 함께한 수업에서는 초·중학생이 직접 쓴 다섯 문장을 한 자루에 한 문장씩 새겼어요.','華城烏山教育支援庁と行った授業では、小中学生が自分で書いた5つの文を、鉛筆にひとつずつ刻みました。','In a separate project with the Hwaseong Osan Office of Education, elementary and middle school students each wrote five sentences, one for each pencil.')}</p>
+     ${story('224318103539',l('학생들의 연필 제작기','生徒の鉛筆づくり','The student project'))}</div>`},
+   {id:'memez',year:2022,title:'MEMEZ × 개띠랑',
+    category:l('캐릭터 협업','キャラクターコラボ','Character collaboration'),
+    photos:[['memez',l('개띠랑 캐릭터가 그려진 MEMEZ 무지노트','Gaeddirangのキャラクターを描いたMEMEZの無地ノート','An unlined MEMEZ notebook featuring Gaeddirang'),l('무지노트','無地ノート','Unlined notebook')]],
+    body:l('책 속에서 빵을 찾아다니던 개띠랑이 무지노트와 컵, 스티커에 등장합니다.','本の中でパンを探し歩くGaeddirangが、無地のノートやカップ、ステッカーに登場します。','Gaeddirang’s search for bread continues beyond the page, on unlined notebooks, cups and stickers.'),
+    by:l('캐릭터　개띠랑 · 제작 협업　샌드박스 MEMEZ','キャラクター　Gaeddirang · 制作協力　SANDBOX MEMEZ','Character by Gaeddirang · Produced with SANDBOX MEMEZ'),
+    extra:story('222896362470',l('처음 선보인 날','初公開の記録','See the collection'))},
+   {id:'stickers',year:2026,title:l('개띠랑 기록실의 문장 스티커','記録室のメッセージステッカー','Message stickers from our writing room'),translated:true,
+    category:l('기록 문구','文具','Stationery'),
+    photos:[
+     ['sticker-2',l('빵 바구니 위 개띠랑의 “오늘도 빵빵!” 스티커','パンかごの上の「오늘도 빵빵!」ステッカー','Gaeddirang’s “오늘도 빵빵!” sticker in a basket of bread'),l('개띠랑','Gaeddirang','Gaeddirang')],
+     ['sticker-4',l('이다솜의 “나는 나를 믿어” 스티커','イ・ダソムの「나는 나를 믿어」ステッカー','Dasom Lee’s “나는 나를 믿어” sticker'),dasom()],
+     ['sticker-3',l('두루의 “지금도 충분해!” 스티커','ドゥルの「지금도 충분해!」ステッカー','Duru’s “지금도 충분해!” sticker'),duru()]
+    ],
+    body:l('“오늘도 빵빵!” “나는 나를 믿어” “지금도 충분해!” 세 작가가 자신에게 건네고 싶은 한마디를 각자의 얼굴과 함께 담았어요.','「今日もパンで元気に！」「自分を信じる」「今のままで十分！」。3人の作家が自分に贈る言葉を、それぞれの似顔絵に添えました。','Each writer paired a character portrait with a little encouragement. A bread-filled day, a vote of confidence and a reminder that you’re already enough.'),
+    by:l('문장','言葉','Messages by')+'　'+trio},
+   {id:'maeumbbang',year:'2025–2026',title:'마음빵',
+    category:l('책빵소와 고른 책','책빵소と選んだ本','Books selected with 책빵소'),
+    body:l('원주 책빵소와 함께 표지와 제목을 감쌌어요. 그날 마음에 닿는 문장 하나를 고르고 포장을 풀면 책을 만납니다.','原州の書店「책빵소」と一緒に、表紙と題名を隠して本を包みました。心に響く一文を選び、包みを開いて本と出会います。','With the Wonju bookshop 책빵소, we wrapped books to hide their covers and titles. Readers chose a line that spoke to them before unwrapping the book.'),
+    by:l('책을 고른 사람들　책빵지기·개띠랑·이다솜·두루','選書　책빵지기、Gaeddirang、イ・ダソム、ドゥル','Selected by 책빵지기, Gaeddirang, Dasom Lee and Duru')},
+   {id:'blindbook',year:2026,title:'마음으로 고른 블라인드북',
+    category:l('책공방의 책 고르기','本の工房での選書','Book matching at the studio'),
+    body:l('이다솜의 감정카드나 두루의 키워드카드에서 끌리는 말 하나를 고르세요. 책공방에서 그 말과 어울리는 책을 골라 드립니다.','イ・ダソムの感情カードかドゥルのキーワードカードから、気になる言葉をひとつ。工房のスタッフがその言葉に合う本を選びます。','Pick a word from Dasom Lee’s emotion cards or Duru’s keyword cards. At the studio, we choose a book to match it.'),
+    by:l('책 선정　개띠랑 책공방 · 카드　이다솜·두루','選書　Gaeddirangの本の工房 · カード　イ・ダソム、ドゥル','Book selection by Gaeddirang · Cards by Dasom Lee and Duru')},
+   {id:'writers-study',year:2026,title:'기록하는 마음: 작가의 서재',
+    category:l('경기상상캠퍼스 전시','京畿想像キャンパスでの展示','Exhibition at Gyeonggi Sangsang Campus'),
+    body:l('박지현 작가의 책과 작업 도구 옆에 그의 수업에서 탄생한 책들을 나란히 놓았어요. 유리창에는 관람객이 남긴 문장들이 쌓였습니다.','パク・ジヒョンの本や仕事道具の隣に、その講座で生まれた本を並べました。窓ガラスには来場者の言葉が少しずつ増えていきました。','Books made in Park Jihyun’s classes sat alongside the author’s own books and tools. Visitors filled the windows with lines of their own.'),
+    by:l('기획　두루 · 공동 기획·공간 구성　박지현(아홉프레스)','企画　ドゥル · 共同企画・空間構成　パク・ジヒョン（아홉프레스）','Planned by Duru with Park Jihyun (아홉프레스), who also curated the space'),
+    extra:story('224315798701',l('작가 교류회 읽기','交流会の記録','Read about the writers’ gathering'))},
+   {id:'bread-detective',year:2026,title:'빵!탐정 개띠랑',
+    category:l('추리툰 연재','連載ミステリー漫画','Mystery comic series'),
+    body:l('빵을 좋아하는 개띠랑이 탐정으로 나섰어요. 7화에서는 똑같이 생긴 빵과 떡을 둘러싼 사건을 쫓습니다.','パンが大好きなGaeddirangが探偵に。第7話では、そっくりなパンとお餅をめぐる事件を追います。','Bread lover Gaeddirang turns detective. In episode seven, the mystery hinges on a piece of bread and a rice cake that look just alike.'),
+    by:l('글　신태림 · 그림　개띠랑','文　シン・テリム · 絵　Gaeddirang','Written by Shin Taerim · Illustrated by Gaeddirang'),
+    extra:story('224452940960',l('추리툰 이야기','漫画の紹介','About the comic'))}
+  ]
+  return `<div class="caseList collabList">${items.map(x=>`<article class="caseEntry" data-project="${x.id}">
+   ${x.photos?casePhotos(x.photos):''}
+   <div class="caseText">
+    <div class="casePartner">${x.year}　${x.category}</div>
+    <h3${x.translated?'':' lang="ko"'}>${x.title}</h3>
+    <p>${x.body}</p>
+    <p class="collabBy">${x.by}</p>
+    ${x.extra||''}
+   </div>
+  </article>`).join('')}</div>`
+ }
  function collection(key){
-  if(key==='schools')return cases(schools())
-  if(key==='joint')return `<nav class="collectionJump" aria-label="${l('기관별 작업','団体別の作品','By partner')}">
-   <a href="#gallery/${languages[lang]}/joint/forest">${l('숲숲학교','森の学校','Forest School')} ↓</a>
-   <a href="#gallery/${languages[lang]}/joint/daerim5">${l('대림도서관','大林図書館','Daerim Library')} ↓</a>
-  </nav>`+cases(libraries())+workshopCases()
-  if(key==='design')return designs()+smallHeading(l('개띠랑이 펴낸 다른 책','ほかの自社刊行物','More from our press'))+shelves('book',true)
+  if(key==='schools')return indexLinks(key,[
+   ['poems',l('화성·오산 학생 공동시집','華城・烏山の合同詩集','Student poetry')],
+   ['hojeo',l('호저초','호저초','Hojeo')],['heungeop',l('흥업초','흥업초','Heungeop')]
+  ])+cases(schools())
+  if(key==='joint')return indexLinks(key,[
+   ['daerim6',l('대림도서관 6기','大林図書館 第6期','Daerim 6')],
+   ['daerim5',l('대림도서관 5기','大林図書館 第5期','Daerim 5')],
+   ['forest',l('숲숲학교','森の学校','Forest School')]
+  ])+cases(libraries())+workshopCases()
+  if(key==='collabs')return collaborations()
+  if(key==='design')return editions()+designs()+smallHeading(l('개띠랑이 펴낸 다른 책','ほかの自社刊行物','More from our press'))+shelves('book',true)
   if(key==='press')return (category==='all'?'':shelves('book',false)+smallHeading(l('기록 카드','記録カード','Card decks')))+shelves('card',false)
   return `<div class="pressGrid">${previous().map(b=>`<article><img loading="lazy" src="/assets/books/${b.cover}.jpg" alt=""><b lang="ko">${b.title}</b><small>${b.role}${b.year?' · '+b.year:''}</small>
+    ${b.authors?`<details><summary>${l('함께 쓴 사람들','共著者','Co-authors')}</summary><p lang="ko">${b.authors}</p></details>`:''}
     ${b.person===0&&b.year==='2026'?external('https://ch.yes24.com/Article/Details/81852',l('작가 인터뷰 · 한국어','インタビュー・韓国語','Interview · Korean')+' ↗','textLink'):''}
-   </article>`).join('')}</div>${notes()}`
+   </article>`).join('')}</div>${essays()}`
  }
  function results(){
   const headings={
    schools:l('학교와 함께 만든 책','学校と作った本','Books with schools'),
    joint:l('도서관과 지역에서 모은 이야기','図書館と地域で集めた物語','Stories from libraries and the community'),
+   collabs:l('책에서 이어진 작업','本から広がった仕事','Beyond the book'),
    design:l('개띠랑의 편집과 북디자인','私たちの編集と本のデザイン','Our editing and book design'),
    press:category==='all'?l('기록 카드','記録カード','Card decks'):label('books')
   }

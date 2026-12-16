@@ -123,7 +123,6 @@
 .casePhotos svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .casePhotos button:is(:hover,:focus-visible) span{background:var(--green);color:white}
 .casePhotos [data-case-image=hojeo] img{filter:none}
-[data-project=poems] .casePhotos button{background:#e4ecec}
 [data-project=daerim5] .casePhotos{display:block}
 [data-project=daerim5] .casePhotos button:only-child{
   height:auto;background:transparent;gap:10px;padding:0;
@@ -212,3 +211,65 @@
 .alsoMade strong{color:var(--green);display:block}
 .collections .edition{font-size:13px;color:#22503c}
 @media(max-width:670px){.alsoMade ul{grid-template-columns:1fr}.alsoMade{padding:16px}.alsoMade li{font-size:13px}}
+/* Book records and links to the corresponding public editions. */
+.caseEntry,.folioNav{scroll-margin-top:12px}
+.caseEntry .caseText,.caseEntry .caseTeam,.journalPair>*{min-width:0}
+.caseEntry[data-project=daerim6]{padding:24px 0 30px;border-top:1px solid var(--border)}
+[data-project=poems] .caseTeam,[data-project=daerim6] .caseTeam{align-self:start}
+.poetry{gap:8px;grid-template-columns:1fr}
+.poetry>div,.poetry>div:last-child{background:#f4efdd;border-left:3px solid #6386a0;padding:12px 16px 2px}
+.poetry>div:last-child{border-left-color:#557967}
+.poetry dt{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;color:#585747}
+.poetry dt strong{font-size:18px;color:#382a20}
+.poetry dd .reg{margin-top:3px}
+.workSource,.pressGrid summary{display:inline-flex;min-height:44px;align-items:center;color:var(--green);font:650 15px/1.55 var(--sans);text-decoration:underline;text-underline-offset:4px}
+.sources{display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap;margin-top:9px}
+[data-project=poems] .sources a:first-child{background:var(--green);color:#fffdf4;padding:9px 14px;border-radius:6px;text-decoration:none}
+[data-project=poems] .sources a:first-child:hover{background:#134b36}
+.caseEntry[data-project=poems] .caseTeam{margin-top:4px}
+.pressGrid summary{display:list-item;cursor:pointer;padding-top:10px}
+.pressGrid details p{font-size:14px;margin-top:0}
+.editionPair{padding:0 0 28px;margin-bottom:28px}
+.editionPair .casePhotos button{background:#f4e6c5}
+.editionPair .casePhotos button+button{background:#e2ebef}
+.editionPair .makers>div{border-top:1px dashed var(--border);padding:12px 0 4px}
+.makers .reg{display:block;font:400 13px/1.6 system-ui,sans-serif;margin-top:4px}
+.journalPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%;margin-top:26px;border-top:1px solid var(--border)}
+.journalPair .caseEntry{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:18px;align-items:center}
+.journalPair .caseEntry h3{font-size:clamp(18px,1.4vw,22px)}
+.journalPair .casePhotos button:only-child{background:transparent;height:auto;padding:0}
+.journalPair .casePhotos img{width:95%;aspect-ratio:.7;object-fit:contain}
+@media(max-width:900px){
+ .journalPair{grid-template-columns:minmax(0,1fr)}
+ .journalPair .caseEntry{grid-template-columns:minmax(0,min(32%,145px)) minmax(0,1fr)}
+}
+@media(max-width:800px){
+ [data-project=poems] .caseTeam,[data-project=daerim6] .caseTeam{width:100%}
+ .editionPair .casePhotos{order:1}
+ .editionPair .caseTeam{order:2}
+ .editionPair .makers{grid-template-columns:fit-content(32%) minmax(0,1fr)}
+ .editionPair .casePhotos button{height:clamp(220px,65vw,320px)}
+ .caseEntry[data-project=daerim6]{padding-block:17px 24px}
+ .poetry>div,.poetry>div:last-child{padding-inline:12px}
+ .poetry dt strong{font-size:17px}
+ .journalPair .caseEntry{gap:12px}
+ .journalPair .casePhotos span{font-size:12px;padding-inline:2px}
+ .workSource,.collectionJump a{min-height:44px;font-size:14px}
+}
+.collabList .caseEntry:nth-child(-n+2){padding-top:0}
+.collabList .casePhotos button{background:#f0eadd;padding:12px 6px;gap:10px}
+.collabList .casePhotos img{border-radius:3px;filter:none}
+.collabList .caseText .collabBy{margin-top:10px;font-size:15px;line-height:1.7;font-weight:600;color:#664b36}
+.collabList .collabAside{border-left:2px solid #b5c9bc;margin-top:16px;padding-left:14px}
+.collabList .collabAside p{font-size:15px}
+.collabList .textLink{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;margin:4px 0 0}
+.collabList [data-project=stickers]{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(26px,4vw,66px);align-items:center}
+.collabList [data-project=stickers] .casePhotos{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.collabList [data-project=stickers] button{height:auto;padding:0 0 5px;gap:4px;background:transparent}
+.collabList [data-project=stickers] img{display:block;width:100%;max-width:none;aspect-ratio:3/4;object-fit:contain}
+.collabList [data-project=stickers] span{white-space:nowrap;gap:4px;padding:5px 2px}
+@media(max-width:760px){
+ .collabList.caseList,.collabList [data-project=stickers]{grid-template-columns:minmax(0,1fr)}
+ .collabList .caseEntry:nth-child(2){padding-top:24px}
+ .collabList [data-project=stickers] span svg{display:none}
+}

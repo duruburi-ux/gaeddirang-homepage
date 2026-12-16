@@ -409,7 +409,7 @@
   {
     "slug": "collective_gray_hair_so_what",
     "title": "흰머리가 어때서!",
-    "author": "글 개띠랑·이다솜·두루 / 그림 개띠랑",
+    "author": "글 이다솜·두루 / 그림 개띠랑",
     "cat": "book",
     "img": "assets/books/collective_gray_hair_so_what.jpg",
     "desc": "<b>그래, 뭐 어때! 흰머리가 어때서!</b><br>어느 날 갑자기 찾아온 흰머리, 그리고 우리 곁의 ‘흰머리 요정’ 이야기.<br>흰머리가 나기 시작한 사람, 이미 빼곡한 사람, 혹은 흰머리가 있는 누군가를 생각하는 모두에게 전하는 유쾌하고 따뜻한 공생 에세이입니다.",
