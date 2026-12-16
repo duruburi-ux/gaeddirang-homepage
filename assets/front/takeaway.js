@@ -19,9 +19,8 @@ async function downloadList(ids, button) {
     ? '"Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif'
     : '"Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
   const korean = '"Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
-  const display = 'Pixel, ' + sans;
   await doc.fonts.ready;
-  await doc.fonts.load('700 60px ' + display, title);
+  await doc.fonts.load('700 60px ' + sans, title);
   if (logo) await logo.decode();
 
   async function loadCover(item) {
@@ -86,7 +85,7 @@ async function downloadList(ids, button) {
     rect(0, 0, width, height, paper);
     if (logo) contain(logo, 149, 53, 190, 51);
     else text('Gaeddirang', 54, 52, '700 33px ' + sans, leaf);
-    text(title, 52, 122, '700 60px ' + display, ink);
+    text(title, 52, 122, '700 60px ' + sans, ink);
     rect(54, header - 2, 792, 2, '#c79758');
 
     // A ribbon-shaped folio with a tiny paw print.

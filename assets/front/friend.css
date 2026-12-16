@@ -5,24 +5,24 @@
 .friend-art .palette-lavender{filter:hue-rotate(250deg) saturate(.70)}
 .friend-art .palette-sky{filter:hue-rotate(155deg) saturate(.72)}
 .friend-art.legacy-art .accessory{transform:translateY(1%) scaleX(.88)}
-.friend-modal{width:min(740px,95vw);max-height:94dvh;padding:17px 23px 20px;gap:10px;font:14px/1.4 var(--pix);color:var(--dark)}
+.friend-modal{width:min(740px,95vw);max-height:94dvh;padding:17px 23px 20px;gap:10px;font:14px/1.4 var(--sans);color:var(--dark)}
 .friend-heading,.friend-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .friend-heading{border-bottom:2px dashed #dcb782;padding-bottom:5px}
-.friend-heading h2{outline:none;font:22px/1.3 var(--pix);margin:0}
+.friend-heading h2{outline:none;font:700 22px/1.4 var(--sans);margin:0}
 .friend-x{flex:none;font:26px/1 sans-serif;width:40px;height:40px;border-radius:50%}
 .friend-x:hover,.friend-skip:hover,.friend-reset:hover{background:#f2d298}
 .friend-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px;min-height:0;overflow:auto;align-items:center;overscroll-behavior:contain;padding:6px}
 .friend-card{background-color:#e5f1cd;background-image:radial-gradient(#96b88777 1px,transparent 1px);background-size:12px 12px;box-shadow:inset 0 0 0 5px #fffae8,0 4px #c88b54;border:2px solid var(--dark);border-radius:9px;text-align:center;position:relative;padding:18px 10px 10px}
 .friend-card::before{content:"";position:absolute;inset:-8px 32% auto;height:18px;background:repeating-linear-gradient(45deg,#f5bf6b 0 5px,#ffdf95 5px 10px);transform:rotate(-4deg)}
 .friend-picture{height:175px}
-.friend-profile strong{display:block;width:fit-content;background:#fff8d9;border:2px solid var(--dark);border-radius:5px;padding:3px 16px;font:17px var(--pix);margin:12px auto 2px}
-.friend-reset,.friend-skip{font:14px var(--pix);text-decoration:underline;text-underline-offset:4px;border-radius:6px;min-height:42px;padding:3px 6px}
+.friend-profile strong{display:block;width:fit-content;background:#fff8d9;border:2px solid var(--dark);border-radius:5px;padding:3px 16px;font:17px var(--sans);margin:12px auto 2px}
+.friend-reset,.friend-skip{font:14px var(--sans);text-decoration:underline;text-underline-offset:4px;border-radius:6px;min-height:42px;padding:3px 6px}
 .friend-options{display:grid;gap:12px}
 .friend-options fieldset{min-width:0;padding:0;margin:0;border:0}
-.friend-options legend{color:var(--leaf);padding:0;margin-bottom:6px;font:15px var(--pix)}
+.friend-options legend{color:var(--leaf);padding:0;margin-bottom:6px;font:15px var(--sans)}
 .friend-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .friend-kind .friend-choices{grid-template-columns:repeat(6,minmax(0,1fr))}
-.friend-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:12px/1.34 var(--pix);padding:2px 0 4px;border:2px solid #ceaa7c;border-radius:8px;background:#fffdf2;box-shadow:0 2px #e4c796;min-height:44px}
+.friend-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:13px/1.4 var(--sans);padding:2px 0 4px;border:2px solid #ceaa7c;border-radius:8px;background:#fffdf2;box-shadow:0 2px #e4c796;min-height:44px}
 .friend-option:hover{border-color:var(--leaf)}
 .friend-option:has(:checked){border-color:#255436;background:#d4efb2;box-shadow:0 2px #255436}
 .friend-option:has(:focus-visible){outline:3px solid #006fbd;outline-offset:1px}
@@ -33,7 +33,7 @@
 .friend-bottom{display:grid;gap:9px;border-top:2px dashed #dcb782;padding-top:9px}
 .friend-hint,.friend-warning{font:13px/1.5 system-ui,sans-serif;word-break:keep-all}
 .friend-warning{font-weight:bold;color:#962c11}
-.friend-save{background:#256447;color:#fffbd6;border:2px solid #432a19;box-shadow:0 3px #432a19,inset 0 3px #478c65;border-radius:9px;padding:7px 20px;min-height:44px;font:16px var(--pix)}
+.friend-save{background:#256447;color:#fffbd6;border:2px solid #432a19;box-shadow:0 3px #432a19,inset 0 3px #478c65;border-radius:9px;padding:7px 20px;min-height:44px;font:700 16px var(--sans)}
 .friend-save:hover{background:#195439}
 .friend-save:active{transform:translateY(2px);box-shadow:0 1px #432a19}
 @media(max-width:650px){

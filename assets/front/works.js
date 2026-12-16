@@ -107,9 +107,11 @@ const workGallery=(()=>{
   {id:'daerim5',year:2025,partner:l('영등포구립 대림도서관 · 기록공작소 5기','大林図書館・記録工房 第5期','Daerim Library · Writing workshop 5'),
    title:'감정을 쓰다, 나를 만나다',ko:true,
    photos:[
-    ['daerim5-title',l('기록공작소 5기 내지의 하트 그림과 손글씨가 담긴 속표지','ハートの絵と手書きの文字を配した本扉','Published title page with a hand-drawn heart'),l('속표지','本扉','Title page')],
-    ['daerim5-book',l('분홍빛 기록공작소 5기 책 목업','第5期のピンクの本の見本','Pink mockup of the fifth group’s book'),l('겉표지 목업','表紙見本','Mockup')],
-    ['daerim5-launch',l('출판기념회 탁자에 펼친 분홍빛 문집','出版記念会で展示された実物','Books at the launch'),l('출판기념회','出版記念会','Book launch')]
+    ['daerim5-cover',
+     l('분홍색과 연보라색이 어우러진 《감정을 쓰다, 나를 만나다》 실물 앞표지. 오른쪽에 아홉 작가의 이름이 적혀 있습니다.',
+       '『감정을 쓰다, 나를 만나다』の実物の表紙。淡いピンクと紫の右側に九人の書き手の名前が並びます。',
+       'The printed cover of 감정을 쓰다, 나를 만나다 in soft pink and lilac, with the nine writers’ names on the right.'),
+     l('실물 앞표지 보기','実物の表紙を見る','View the printed cover')]
    ],
    body:l('시민들이 자기 마음을 쓰고 고친 글을 한 권의 에세이집으로 엮었습니다. 도서관에서 열린 출판기념회에서는 저자들이 직접 자기 문장을 낭독했습니다.','市民が自分の気持ちを何度も書き直し、一冊のエッセイ集にまとめました。図書館での出版記念会では書き手自身が朗読しました。','Residents wrote and revised essays about their inner lives. We brought the essays together in a collection that the authors read from at the library launch.'),
    people:[
@@ -209,14 +211,39 @@ const workGallery=(()=>{
    modal.innerHTML=`<div><h2 id="workPhotoTitle"></h2><button type="button" class="close" aria-label="${l('닫기','閉じる','Close')}" autofocus>×</button></div>`
    const key=button.dataset.caseImage
    const img=button.querySelector('img').cloneNode()
-   const isSmall=key.startsWith('daerim5-')&&key!=='daerim5-title'||key.startsWith('spring-')&&key!=='spring-06'
+   const isSmall=key.startsWith('spring-')&&key!=='spring-06'
    const caption=project.matches('.seasonTitles')?img.alt:project.querySelector('h3').textContent+' · '+button.querySelector('span').textContent.trim()
    modal.querySelector('h2').textContent=caption
-   if(isSmall)img.className='smallPrint'
+   // A print-quality file may have a small shelf thumbnail. Size the viewer from the actual image.
+   img.removeAttribute('width')
+   img.removeAttribute('height')
+   if(isSmall)modal.querySelector('h2').textContent+=' · '+l('미리보기','プレビュー','Preview')
    img.loading='eager'
    img.removeAttribute('decoding')
-   modal.append(img)
-   modal.querySelector('button').onclick=()=>modal.close()
+   const frame=document.createElement('div')
+   frame.className='photoFrame'
+   frame.append(img)
+   modal.append(frame)
+   modal.querySelector('.close').onclick=()=>modal.close()
+   if(!isSmall){
+     const zoom=document.createElement('button')
+     zoom.type='button'
+     zoom.className='zoomPhoto'
+     const larger=l('원본 크기로 보기','原寸で見る','View at full size')
+     const smaller=l('화면에 맞추기','画面に合わせる','Fit to screen')
+     zoom.textContent=larger
+     zoom.onclick=()=>{
+       const full=frame.classList.toggle('fullSize')
+       zoom.textContent=full?smaller:larger
+       frame.tabIndex=full?0:-1
+       if(!full)frame.scrollTo(0,0)
+     }
+     modal.append(zoom)
+     // Only offer enlargement when the file has more detail than the fitted view.
+     img.decode().then(()=>{
+       if(modal.open&&!frame.classList.contains('fullSize')&&img.clientWidth>=img.naturalWidth)zoom.remove()
+     }).catch(()=>zoom.remove())
+   }
    modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
    modal.addEventListener('close',()=>{
      modal.remove()

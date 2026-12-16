@@ -1,18 +1,18 @@
 /* The entrance uses the press's navigation, illustrations, type and colour tokens. */
 .intoTour,.tourStrip,.tourStrip button,.tourFoot,.stopHeading,.joinOptions,.tourOverline,.pad>div{display:flex;align-items:center;gap:12px}
 .intoTour{margin:clamp(14px,1.5vw,24px) var(--marg) 0;background:#e4eed8;border:1px solid #b8c898;border-radius:12px;min-height:56px;padding:10px 1.4em;text-decoration:none;color:#20573f}
-.intoTour b,.intoTour strong,.tourStrip b,.textLink{font:700 15px/1.5 var(--pix)}
+.intoTour b,.intoTour strong,.tourStrip b,.textLink{font:700 15px/1.5 var(--sans)}
 .intoTour b{font-size:18px}.intoTour span{font-size:14px}.intoTour strong{margin-left:auto}
 .intoTour:hover{background:#d9e9c7}
 .tour-session{display:flex;align-items:center;color:#225c42;font-size:14px;gap:5px}
 .tourBar .brand{text-decoration:none}
-.tour{--wood:#653f24;--pixel:var(--pix);--green:#215a42;--border:#d3b480}
+.tour{--wood:#653f24;--green:#215a42;--border:#d3b480}
 .tour .textLink,.tourFoot a,.tourFoot button,.tourStrip a{display:inline-flex;min-height:42px;align-items:center;justify-content:center;text-decoration:none;color:var(--leaf);font-weight:700}
 .tour .textLink:hover,.tourFoot a:hover,.tourStrip a:hover,.tourStrip button:hover b{text-decoration:underline;text-underline-offset:4px}
 .tour .stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(275px,26vw,450px);background-color:#e6b37c;border-bottom:3px solid #6a3922}
 .tour .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 78%;z-index:-2}
-.tour .spot{position:absolute;z-index:2;display:flex;min-height:46px;align-items:center;gap:9px;padding:5px 13px 7px;border:2px solid var(--wood);border-radius:8px;background:#fff2d6;color:var(--wood);box-shadow:inset 0 -3px #eac891,0 4px #5c382676;white-space:nowrap;font:700 clamp(15px,1.12vw,21px) var(--pixel);transform:translateX(-50%)}
-.tour .spot span{font:700 .84em var(--pixel);display:grid;place-content:center;width:2em;min-height:1.9em;border-radius:5px;background:#f7d486;color:#553a25}
+.tour .spot{position:absolute;z-index:2;display:flex;min-height:46px;align-items:center;gap:9px;padding:5px 13px 7px;border:2px solid var(--wood);border-radius:8px;background:#fff2d6;color:var(--wood);box-shadow:inset 0 -3px #eac891,0 4px #5c382676;white-space:nowrap;font:700 clamp(15px,1.12vw,21px) var(--sans);transform:translateX(-50%)}
+.tour .spot span{font:700 .84em var(--sans);display:grid;place-content:center;width:2em;min-height:1.9em;border-radius:5px;background:#f7d486;color:#553a25}
 .tour .spot:hover{background:#fff6b7}
 .tour .spot:after{content:'';position:absolute;bottom:-7px;width:10px;height:10px;rotate:45deg;background:#f3dcae;border-bottom:2px solid var(--wood);border-right:2px solid var(--wood);left:calc(50% - 6px)}
 .tour .spot[aria-current]{background:#28684a;box-shadow:inset 0 -3px #12472d,0 4px #5c382676;color:#fff9e9}
@@ -35,17 +35,17 @@
 .sessionRow{display:grid;grid-template-columns:76px 1fr 12px;align-items:center;gap:16px;text-align:left;padding:12px;width:100%;border-bottom:1px solid #dcc69f;font-size:17px;line-height:1.5}
 .sessionRow[aria-pressed=true]{background:#e4eed8;box-shadow:inset 4px 0 #2b654b;color:#174b35}
 .sessionRow:hover{background:#f5e7c9}
-.sessionRow time{font:700 17px/1.5 var(--pix);text-align:center;color:#94451a}
-.sessionRow small{display:block;font:500 13px/1.5 'Noto Sans CJK KR',sans-serif;margin-top:3px;color:#714c31}
+.sessionRow time{font:700 17px/1.5 var(--sans);text-align:center;color:#94451a}
+.sessionRow small{display:block;font:500 14px/1.55 var(--sans);margin-top:3px;color:#714c31}
 .sessionRow i{font-style:normal;font-size:20px}
 .tour .tacked{position:relative;padding:clamp(18px,2.3vw,42px);background:#fff3ce;border:1px solid #d2ac6d;border-radius:5px;box-shadow:0 4px #ecd4a0,0 6px #ccab74,0 10px 14px -8px #8344146b}
 .tour .tacked:before{content:'';position:absolute;top:-10px;left:calc(50% - 40px);width:80px;height:22px;background:repeating-linear-gradient(110deg,#e4ad5b99 0 5px,#e6bb76a8 5px 10px);transform:rotate(-4deg)}
-.tourOverline{font:700 14px var(--pix);color:#8c481f;justify-content:space-between;margin-bottom:14px}
+.tourOverline{font:700 14px var(--sans);color:#8c481f;justify-content:space-between;margin-bottom:14px}
 .tourOverline span{background:#e2e8bd;padding:4px 9px;border-radius:5px;color:#28513d;font-size:13px}
 .tour .tacked h2{font-size:clamp(21px,1.85vw,33px)}
 .tour .slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .tour .slots:empty{display:none}
-.tour .slots button{font:700 14px var(--pix);border:1px solid #c29250;border-radius:6px;padding:8px 12px;background:#fffaed;min-height:40px;box-shadow:0 2px #e1bb81}
+.tour .slots button{font:700 14px var(--sans);border:1px solid #c29250;border-radius:6px;padding:8px 12px;background:#fffaed;min-height:40px;box-shadow:0 2px #e1bb81}
 .tour .slots button[aria-pressed=true]{background:#315f47;color:#fff9dd;border-color:#184730;box-shadow:0 2px #183c27}
 .sessionTime{margin:15px 0;color:#794223;font-size:15px;line-height:1.55}
 .tourStep{display:block;color:#27664b;margin-top:16px;font-size:16px}
@@ -59,12 +59,12 @@
 .shelfBook{display:flex;align-items:center;flex-direction:column;text-align:left;padding:16px 0}
 .shelfBook img{width:min(60%,165px);height:220px;object-fit:contain;filter:drop-shadow(3px 4px 2px #72371842)}
 .shelfBook>span{display:flex;flex-direction:column;height:100%;border-top:5px solid #a96b37;margin-top:0;padding:22px 6px 0;font-size:15px;line-height:1.65}
-.shelfBook strong{font:700 19px/1.5 var(--pix)}.shelfBook small{color:#83542c;margin:5px 0 10px}
+.shelfBook strong{font:700 19px/1.5 var(--sans)}.shelfBook small{color:#83542c;margin:5px 0 10px}
 .shelfBook b{color:var(--leaf);margin-top:auto;padding-top:18px}
 .tourDesk{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 .tourDesk p{font-size:15px;line-height:1.8;margin:12px 0}
 .pad label{font-weight:700;font-size:21px;line-height:1.6}
-.pad textarea{display:block;width:100%;min-height:185px;margin:12px 0 4px;background:repeating-linear-gradient(#fffef7 0 33px,#dfc497 33px 34px) content-box,#fffef7;padding:14px 16px;border:1px solid #bb9661;border-radius:6px;font:17px/34px 'Noto Sans CJK KR',sans-serif;color:#482e27;resize:vertical}
+.pad textarea{display:block;width:100%;min-height:185px;margin:12px 0 4px;background:repeating-linear-gradient(#fffef7 0 33px,#dfc497 33px 34px) content-box,#fffef7;padding:14px 16px;border:1px solid #bb9661;border-radius:6px;font:17px/34px var(--sans);color:#482e27;resize:vertical}
 .pad>div{justify-content:space-between}.pad>div button:last-child{font-size:13px;color:#964320}
 @media(max-width:1000px){
  .tour .sessionRow{grid-template-columns:64px 1fr 9px;gap:8px;font-size:15px}
@@ -108,15 +108,15 @@
 /* Shared entrance and creator shelves on the homepage, fair and shop. */
 .tourEntries{margin:clamp(14px,1.5vw,24px) var(--marg) 0;display:grid;grid-template-columns:1.8fr minmax(280px,1fr);gap:14px}
 .tourEntries .intoTour{margin:0}
-.intoWorks{display:flex;align-items:center;gap:12px;background:#ffebba;border:1px solid #e4c188;color:#773c1d;font:700 18px/1.45 var(--pix);border-radius:12px;min-height:56px;padding:10px 1.4em;text-decoration:none}
+.intoWorks{display:flex;align-items:center;gap:12px;background:#ffebba;border:1px solid #e4c188;color:#773c1d;font:700 18px/1.45 var(--sans);border-radius:12px;min-height:56px;padding:10px 1.4em;text-decoration:none}
 .intoWorks .pix,.intoTour .pix{width:25px;height:25px;flex:none}
 .intoWorks span{font:400 14px/1.5 sans-serif}
 .intoWorks strong{margin-left:auto}
 .intoWorks:hover{background:#ffdd93}
 .fairWorks{margin:24px var(--marg)}
-#page .shelfpage h3.creditLabel{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--leaf);font:700 18px/1.5 var(--pix);margin:8px 0 -6px;border-top:1px solid #cfb085;padding:16px 0 0}
+#page .shelfpage h3.creditLabel{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--leaf);font:700 18px/1.5 var(--sans);margin:8px 0 -6px;border-top:1px solid #cfb085;padding:16px 0 0}
 #page .shelfpage h3.creditLabel:first-child{padding:0;border:0}
-.creditLabel span{color:#875532;font:700 14px var(--pix)}
+.creditLabel span{color:#875532;font:700 14px var(--sans)}
 .earlier{overflow-wrap:anywhere}
 @media(max-width:1060px){
  .tourEntries .intoTour span,.tourEntries .intoWorks span{display:none}
@@ -124,7 +124,7 @@
 }
 @media(max-width:790px){
  .tourEntries{grid-template-columns:1.15fr 1fr;gap:8px}
- .tourEntries .intoTour,.intoWorks{font:700 15px/1.4 var(--pix);min-height:49px;padding:7px 12px;gap:7px}
+ .tourEntries .intoTour,.intoWorks{font:700 15px/1.4 var(--sans);min-height:49px;padding:7px 12px;gap:7px}
  .tourEntries .intoTour strong{font-size:0}
  .tourEntries .intoTour strong:after{content:'›';font-size:15px}
  .tourEntries .pix{width:20px;height:20px}
@@ -145,6 +145,6 @@
 
 .workNote{grid-column:1/-1;margin:14px 0 0;font-size:14px;line-height:1.6;color:#744c27;border-top:1px dashed #c19a67;padding-top:14px}
 #page .creatorMeetings{margin:-7px 0 18px;background:#e6efda;border-radius:6px;color:#29563e;padding:0 14px}
-.creatorMeetings summary{padding:12px 0;font:700 15px/1.4 var(--pix);cursor:pointer}
+.creatorMeetings summary{padding:12px 0;font:700 15px/1.4 var(--sans);cursor:pointer}
 .creatorMeetings button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;font-size:14px;min-height:44px;text-align:left;border-top:1px solid #adc4a2;padding:8px 0}
 .creatorMeetings button small{flex:none;font-weight:700}
