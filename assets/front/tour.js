@@ -3,10 +3,11 @@
 window.shopTour=(()=>{
  const $=q=>front.querySelector(q)
  const zones=['shelf','gallery','board','desk']
- const zoneNames=()=>[l('책장','本棚','Books'),l('작업 전시','制作展示','Gallery'),l('모임 게시판','集まり','Meetings'),l('연습 노트','練習帳','Scratchpad')]
+ const zoneNames=()=>[l('책장','本棚','Books'),l('작업 전시','制作実績','Our work'),l('모임 게시판','集まり','Meetings'),l('연습 노트','練習帳','Scratchpad')]
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
+ let project=''
  let zone='board',current=-1,chosenDay='',practice=0,revision=''
  function next(i){
    const e=catalog.events[i]
@@ -25,7 +26,12 @@ window.shopTour=(()=>{
  }
  function saveRoute(){
    const {e,s}=selected()
-   const hash='#'+zone+'/'+languages[lang]+(zone==='board'?'/'+e.slug+'/'+s.date:'')
+   let hash='#'+zone+'/'+languages[lang]
+   if(zone==='board')hash+='/'+e.slug+'/'+s.date
+   if(zone==='gallery'&&workGallery.current()!=='all'){
+     hash+='/'+workGallery.current()
+     if(project)hash+='/'+project
+   }
    if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash)
  }
  function enter(){
@@ -33,11 +39,23 @@ window.shopTour=(()=>{
    zone=zones.includes(spot)?spot:'board'
    lang=languages.indexOf(locale)
    if(lang<0)lang=0
+   project=''
+   if(zone==='gallery')workGallery.select(slug)
    current=catalog.events.findIndex(e=>e.slug===slug)
    if(current<0)current=order()[0]
    chosenDay=catalog.events[current].sessions.find(s=>s.date===date)?.date||next(current).date
    if(page.open)page.close()
+   document.querySelector('.workPhotoDialog[open]')?.close()
    render()
+   if(zone==='gallery'){
+     // Only jump to a project rendered in the selected collection.
+     const item=slug&&date&&[...front.querySelectorAll('[data-project]')].find(el=>el.dataset.project===date)
+     if(item)project=date
+     const target=item||(workGallery.current()==='all'?$('#display'):$('.folioNav'))
+     document.fonts.ready.then(()=>{
+       if(target.isConnected)target.scrollIntoView({block:'start',behavior:'instant'})
+     })
+   }
    saveRoute()
  }
  function render(){
@@ -178,9 +196,16 @@ window.shopTour=(()=>{
    if(!b)return
    const d=b.dataset
    if(d.act==='write'&&b.closest('.joinOptions')&&selected().isDuru)chooseWritingSession(selected().n)
-   if(d.works!=null)return workGallery.filter(b)
+   if(d.caseImage!=null)return workGallery.enlarge(b)
+   if(d.works!=null){
+     project=''
+     workGallery.filter(b)
+     saveRoute()
+     return
+   }
    if(d.zone){
      if(zone===d.zone)return
+     project=''
      zone=d.zone;showZone(true)
    }else if(d.event!=null){
      const i=Number(d.event)
