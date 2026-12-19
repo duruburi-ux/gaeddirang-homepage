@@ -680,3 +680,28 @@ dialog{border-width:3px;max-height:91dvh;border-radius:16px}
  .press .welcome:not(:lang(ko)) .closed{padding-left:26px}
  .press .welcome:not(:lang(ko)) .rights{margin:0;justify-content:start}
 }
+
+/* Home motion: the four shelf buttons stay visible and interactive throughout. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (translate: 0 1px) {
+    .press:not(.fair) #main .realbooks > .volume {
+      animation: gd-home-shelf-settle 180ms cubic-bezier(.2,.75,.3,1) backwards;
+    }
+    .press:not(.fair) #main .realbooks > .volume:nth-child(2) { animation-delay: 32ms; }
+    .press:not(.fair) #main .realbooks > .volume:nth-child(3) { animation-delay: 64ms; }
+    .press:not(.fair) #main .realbooks > .volume:nth-child(4) { animation-delay: 96ms; }
+
+    .press:not(.fair) #main > .one-card-link > img {
+      transition: translate 120ms ease-out, rotate 120ms ease-out;
+    }
+    .press:not(.fair) #main > .one-card-link:active > img {
+      translate: 0 2px;
+      rotate: -4deg;
+    }
+
+    @keyframes gd-home-shelf-settle {
+      from { translate: 0 4px; }
+      to { translate: 0 0; }
+    }
+  }
+}
