@@ -132,7 +132,7 @@ function visit(){
  return `<img class="atshop" src="${workshop}" alt="${l('책공방 모임에서 책과 카드를 펼친 테이블','集まりのテーブルに並ぶ本とカード','Books and cards on the workshop table')}">
   <div class="notes visit"><img alt="" src="${dog}"><div><h3>${l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong · Building B · 2F, W241')}</h3>
   <p>${l('경기도 화성시 동탄구 동탄대로5길 21','韓国 京畿道 華城市 東灘区 東灘大路5キル 21','21 Dongtan-daero 5-gil, Dongtan-gu, Hwaseong-si, Gyeonggi-do, Korea.')}</p>
-  <p>${l('화–일 13:00–20:00 · 월요일 휴무','火〜日 13:00–20:00・月曜定休','Tue–Sun 13:00–20:00 · Closed Mondays')}</p></div></div>
+  <p>${shopHours(true)}</p></div></div>
   ${copyline(l('지도 검색용 주소','地図検索用の住所（韓国語）','Address for maps (Korean)'),address)}
   <p class="compact">${l('예약 없이 책을 보러 오셔도 돼요.','お買い物や見学にご予約は不要です。','You can browse without a reservation.')} ${closureMessage(true)}</p>
   <div class="subgroup">${external(catalog.visit.map,icontext('pin',l('네이버 지도','NAVER地図','Naver Map')),'key green map') }${go('calendar',icontext('cal',calendarLabel()))}</div>

@@ -24,7 +24,7 @@ function render(){
  const shopName=isFair?fairName():l('개띠랑 <em>책공방</em>','Gaeddirang <em>本の工房</em>','Gaeddirang <em>Books</em>')
  const headline=isFair?fairPitch():l('빵집을 따라 떠난 여행과<br>말로 다 못 한 마음을 책으로 만들어요.','パンの旅や言葉にしにくい気持ちを、<br>絵と文章で本にしています。','We make books about bakery trips and feelings that are hard to put into words.')
  const location=l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong, Dongtan · B, 2F, W241')
- const hours=l('화–일 13:00–20:00','火〜日 13:00–20:00','Tue–Sun 13:00–20:00')
+ const hours=shopHours()
  const closed=closureMessage()
  const contact=l('출판·판권 문의','出版・版権のご相談','Publishing & rights')
  const names=[l('개띠랑','Gaeddirang','Gaeddirang'),l('이다솜','ダソム','Dasom'),l('장두루','ドゥル','Duru')]

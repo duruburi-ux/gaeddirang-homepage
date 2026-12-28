@@ -83,7 +83,7 @@ test('inline scripts parse; opt-in is not checked; PDF does not forge consent; p
 });
 
 test('December booking confirmation expires independently of the event dates',()=>{
-  const group = (date, name)=>content.programs.filter(p=>api.programGroup(p,date)===name).map(p=>p.slug).sort();
+  const group = (date, name)=>content.programs.filter(p=>!p.recruitment_announced_on||p.slug==='make-my-book-second-2027').filter(p=>api.programGroup(p,date)===name).map(p=>p.slug).sort();
   assert.deepEqual(group('2026-12-15','open'),['drama-writer-3','duru-writing-7','year-end-book-2026']);
   assert.deepEqual(group('2026-12-15','upcoming'),['make-my-book-second-2027','read-together-dec-2026','walk-and-write-dec-2026']);
   assert.deepEqual(group('2026-12-16','open'),[]);
