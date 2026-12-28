@@ -259,3 +259,14 @@
  .folioNav a{font-size:13px}
  .workCaption strong{font-size:15px}
 }
+
+/* Portfolio directory: primary areas plus the preserved collaborations archive. */
+.portfolioIntro{font:500 16px/1.65 var(--sans);color:#735b45;margin:10px 0 0}
+.folioNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 16px;align-items:end}
+.folioNav a{font-size:clamp(14px,1.3vw,17px);text-align:center;word-break:keep-all}
+.portfolioPast{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;margin:0 0 18px;padding:0}
+.portfolioPast li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.6}
+.bookSet>.workLines{margin-top:16px}
+.casePartner,.workCaption small{overflow-wrap:anywhere}
+@media(max-width:800px){.folioNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.folioNav a{min-height:44px;font-size:14px}.folioNav a:last-child{grid-column:1/-1}.galleryView :is(.workTile,.workLine,summary){scroll-margin-top:160px}}
+@media(max-width:640px){.portfolioPast{grid-template-columns:1fr}.folioNav{position:static}.folioNav a{min-height:44px}.portfolioIntro{font-size:14px}.galleryView :is(.workTile,.workLine,summary){scroll-margin-top:20px}.workGrid+.workLines{margin-top:12px}}

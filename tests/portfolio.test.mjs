@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+import content from '../assets/public-content.js';
+const root=new URL('../',import.meta.url);
+const read=f=>readFile(new URL(f,root),'utf8');
+const ctx=vm.createContext({GaeddirangContent:content,lang:0,l:(...v)=>v[ctx.lang],txt:v=>v[ctx.lang],languages:['ko','ja','en'],
+ icon:x=>x,icontext:(x,label)=>label,buttons:(act,label)=>'<button data-act="'+act+'">'+label+'</button>',external:(url,text,cls)=>'<a href="'+url+'" class="'+cls+'">'+text+'</a>',
+ buyLink:()=>'',TextEncoder});
+for(const name of ['catalog','works'])vm.runInContext(await read('assets/front/'+name+'.js'),ctx);
+const {catalog,workGallery}=vm.runInContext('({catalog,workGallery})',ctx);
+const detail=(key,id)=>{assert.equal(workGallery.select(key,id),id);return workGallery.render(id)};
+const index=key=>{workGallery.select(key,'');return workGallery.render('')};
+test('All four primary entry areas and the preserved collaboration archive work in Korean, Japanese and English',()=>{
+ for(let lang=0;lang<3;lang++){
+  ctx.lang=lang;
+  for(const key of ['design','schools','programs','more','collabs']){
+   const html=index(key);
+   assert.equal((html.match(/data-works="/g)||[]).length,5);
+   assert.match(html,new RegExp('data-works="'+key+'" aria-current="page"'));
+   assert.match(html,new RegExp('data-collection="'+key+'"'));
+  }
+ }
+});
+test('Known legacy school and published-book routes are preserved and nine annual books are represented',()=>{
+ ctx.lang=0;
+ const design=index('design');
+ for(const id of ['poems','hojeo','heungeop','forest','daerim6','daerim5','moongori','village-stories-2026'])assert.match(design,new RegExp('data-work="'+id+'"'));
+ assert.match(detail('schools','poems'),/내 마음의 날씨/);
+ assert.match(detail('schools','poems'),/아직 자라는 중입니다/);
+ for(const [key,id] of [['schools','hojeo'],['schools','heungeop'],['joint','forest'],['joint','daerim6'],['joint','daerim5']])assert.match(detail(key,id),new RegExp('data-project="'+id+'"'));
+ const village=detail('design','village-stories-2026');
+ assert.match(village,/2026 마을이야기/);
+ assert.match(village,/영등포문화재단 · 영등포구립도서관/);
+ assert.match(village,/편집·디자인/);
+ assert.doesNotMatch(village,/출간 완료|발행일|ISBN|<img/);
+});
+test('Publication metadata is retained; Daerim 6 launch is not incorrectly represented as retail publication',()=>{
+ for(const lang of [0,1,2]){
+  ctx.lang=lang;
+  const html=detail('joint','daerim6');
+  assert.match(html,/979-11-996430-5-5/);
+  assert.match(html,/9791199643055/);
+  assert.doesNotMatch(html,/daerim5-cover|발행 예정|発行予定|Scheduled for/);
+  assert.match(html,/출간기념회|出版記念会|Launch gathering/);
+ }
+});
+test('Both catalog and portfolio descriptions correctly state six pieces of music without pairing stories',()=>{
+ const book=catalog.books.find(x=>x.slug==='moongori');
+ for(const lang of [0,1,2]){
+  ctx.lang=lang;
+  const html=detail('design','moongori');
+  for(const v of [html,book.desc[lang]])assert.doesNotMatch(v,/한 곡씩|一曲ずつ|Each comes|Each of Shin/);
+  assert.match(html,/여섯 곡|六曲|six original pieces/);
+  assert.match(book.desc[lang],/여섯 곡|六曲|six original pieces/);
+ }
+});
+test('Institution and creator filters share the same verified talks; no unverified Harmony row or private source link',()=>{
+ ctx.lang=0;
+ for(const id of ['dunchon-emotions-202605','mokdong-emotion-opening-202604','hwaseong-citizen-ai-2026']){
+  assert.match(index('schools'),new RegExp('data-work="'+id+'"'));
+  assert.match(index('more'),new RegExp('data-work="'+id+'"'));
+  const html=detail('schools',id);
+  assert.match(html,/이다솜/);
+  assert.doesNotMatch(html,/지급완료|정산|notion\.com|drive\.google|수강료|신청자수/);
+ }
+ assert.doesNotMatch(index('schools'),/하모니학교/);
+ assert.match(detail('joint','forest'),/총 20회/);
+ assert.match(detail('joint','forest'),/개인 책 6종/);
+ assert.match(detail('joint','forest'),/경기문화재단/);
+ assert.match(detail('schools','hojeo'),/강원특별자치도교육청/);
+ assert.match(detail('programs','walk-and-write-3-review'),/작은 책/);
+ assert.match(index('programs'),/#board\/ko/);
+});
+test('Home offers direct links to the four areas, and backing site resources are cache versioned',async()=>{
+ const src=await read('assets/front/press.js');
+ for(const key of ['design','schools','programs','more'])assert.match(src,new RegExp("\\['"+key+"'"));
+ assert.match(src,/class="portfolioLinks"/);
+ const page=await read('bookshop/index.html');
+ assert.match(page,/gallery\.css\?v=20261228portfolio/);
+ assert.match(page,/works\.js\?v=20261228portfolio/);
+});

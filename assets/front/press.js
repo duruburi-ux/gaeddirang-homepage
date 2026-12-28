@@ -70,10 +70,18 @@ function render(){
     <a class="benchLink" href="${workPath}">${l('작업 전시 보기','制作実績','View our work')}　→</a></div>
     <a href="${workPath}" class="benchStory">
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
-      <div class="benchText"><b>${l('우리 책은 대부분 직접 디자인해요.','自分たちの手で本をデザイン。','We design most of our own books.')}</b>
-      <p>${l('화성·오산 열 학교의 시집부터 흥업초와 호저초의 문집, 대림도서관의 에세이집까지. 교실과 도서관에서도 함께 책을 만듭니다.','華城・烏山地域の十校の詩集や、小学生の文集、大林図書館のエッセイ集。学校や図書館と一緒に本を作ります。','We also make poetry collections with schools in Hwaseong and Osan, classroom anthologies in Wonju and books of essays with Daerim Library.')}</p></div>
+      <div class="benchText"><b>${l('책을 만들고, 교육하고, 사람을 잇습니다.','本をつくり、学び、人をつなぐ。','Making books, learning and connecting people.')}</b>
+      <p>${l('화성·오산 열 학교의 시집, 원주 어린이 문집, 경기상상캠퍼스 숲의 문장들, 대림도서관 계절도감과 영등포 마을이야기. 글쓰기 수업부터 편집·디자인까지 함께합니다.','華城・烏山の十校の詩集、原州の児童文集、京畿想像キャンパスの森の記録、大林図書館の季節の本と永登浦の地域記録。文章講座から編集・デザインまで手がけます。','Poetry from ten schools, classroom anthologies in Wonju, forest writing at Gyeonggi Sangsang Campus, Daerim Library essays and Yeongdeungpo’s local stories. We work from writing education through editing and design.')}</p></div>
       <div class="benchBooks"><img loading="lazy" src="/assets/moongori/cover.png" alt="문고리"><img loading="lazy" src="/assets/books/duru_anxiety_night_walk.jpg" alt="불안과 밤 산책"><img loading="lazy" src="/assets/books/duru_toward_outside_of_depression.jpg" alt="우울의 바깥을 향하며"></div>
     </a>
+    <nav class="portfolioLinks" aria-label="${l('작업 분야','制作分野','Areas of work')}">
+      ${[
+        ['design',l('출판·편집디자인','出版・編集デザイン','Publishing & design'),l('책을 엮고 만드는 일','本を編み、つくる','Books we make')],
+        ['schools',l('기관 교육·강연','教育・講演','Institutional education'),l('학교·도서관·문화기관','学校・図書館・文化機関','Schools, libraries & institutions')],
+        ['programs',l('책공방 운영 프로그램','工房のプログラム','Studio programs'),l('읽고 쓰고 걷는 모임','読む、書く、歩く','Reading, writing & walking')],
+        ['more',l('작가별 이력','作家別の実績','Creator credits'),l('저서·기고·강연','著作・寄稿・講演','Books, features & talks')]
+      ].map(([key,title,desc])=>`<a href="${workPath}/${key}"><b>${title}</b><span>${desc}</span><i aria-hidden="true">→</i></a>`).join('')}
+    </nav>
   </section>
   <div class="bottomrow">
    ${buttons('people','<div><h2>'+icontext('paw',l('책을 만든 세 사람','三人の作り手','Meet the team'))+'</h2><p>'+catalog.people.map(p=>'<span style="white-space:nowrap">'+txt(p.name)+'</span>').join(' · ')+'</p></div><aside>'+faces.map(f=>'<img src="'+f+'" alt="">').join('')+'</aside>','bottomlink people')}

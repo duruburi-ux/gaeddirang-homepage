@@ -248,9 +248,9 @@ const catalog = {
         "Shin Taerim"
       ],
       "desc": [
-        "익숙한 물건과 가까운 사람들 사이에 숨어 있던 불안을 따라가는 여섯 편의 단편소설입니다. 작가가 이야기마다 한 곡씩 음악을 만들었습니다.",
-        "身近な物や人との関係に潜む不安をたどる六つの短編。物語ごとに著者が一曲ずつ作った音楽も楽しめます。",
-        "Six stories trace the unease hidden in familiar objects and everyday relationships. Each comes with an original piece of music by the author."
+        "익숙한 물건과 가까운 사람들 사이에 숨어 있던 불안을 따라가는 여섯 편의 단편소설입니다. 신태림 작가가 직접 만든 북OST 여섯 곡도 함께 만날 수 있습니다.",
+        "身近な物や人との関係に潜む不安をたどる六つの短編。著者シン・テリムが自ら制作したブックOST六曲も楽しめます。",
+        "Six stories trace the unease hidden in familiar objects and everyday relationships, accompanied by six original pieces of music created by Shin Taerim."
       ],
       "slug": "moongori",
       "kind": "book",
