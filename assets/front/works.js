@@ -298,6 +298,10 @@ const workGallery=(()=>{
   const trio=l('개띠랑·이다솜·두루','Gaeddirang、イ・ダソム、ドゥル','Gaeddirang, Dasom Lee and Duru')
   const story=(post,label)=>external('https://blog.naver.com/gaeddirang085/'+post,label+l(' · 한국어','・韓国語',' · Korean')+' ↗','textLink')
   return [
+   {id:'mundeuk',year:2024,title:'문을 열다, 문장을 얻다 — 문득',
+    category:l('출판사 고잠 · 출간 클래스','出版社 고잠・出版講座','Publishing workshop with 고잠'),
+    by:l('두루 · 출판사 고잠 협업','ドゥルと出版社 고잠 の共同講座','Duru in collaboration with publisher 고잠'),
+    body:l('두루와 출판사 고잠이 온라인과 오프라인에서 함께한 출간 수업입니다. 글의 주제를 정하고, 원고의 순서를 짜고, 문장을 다듬어 한 권으로 엮는 과정을 다뤘습니다.','ドゥルが出版社 고잠 とオンラインと対面で開いた講座です。テーマの選び方から、原稿の構成、文章の推敲、一冊にまとめるまでを取り上げました。','Duru and publisher 고잠 held this workshop online and in person. They explored how to choose a theme, arrange a manuscript and revise the writing for a book.')},
    {id:'pencils',year:2026,title:'연필문학',
     category:l('문장 연필','言葉を刻んだ鉛筆','Engraved pencils'),
     photos:[['pencils',l('개띠랑 책 세 권에서 고른 문장을 새긴 연필 네 세트','Gaeddirangの本3冊から選んだ言葉を刻んだ鉛筆4組','Four pencil sets with lines from three Gaeddirang books'),l('개띠랑 책 속 문장','本から選んだ言葉','Lines from our books')]],
@@ -357,11 +361,11 @@ const workGallery=(()=>{
     forest:l('경기상상캠퍼스 · 숲숲학교','京畿想像キャンパス・森の学校','Forest School'),
     hojeo:l('호저초등학교','호저초등학교','Hojeo Elementary School'),
     heungeop:l('흥업초등학교','흥업초등학교','Heungeop Elementary School'),
-    daerim5:l('대림도서관 · 기록공작소 5기','大林図書館・記録工房 第5期','Daerim Library · Group 5'),
-    daerim6:l('대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Group 6')
+    daerim5:l('대림도서관 · 기록공작소 5기','大林図書館・記録工房 第5期','Daerim Library · Writing workshop 5'),
+    daerim6:l('대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Writing workshop 6')
    }
    // Use the full mockup on the shelf, not the partial ISBN thumbnail.
-   return ['forest','hojeo','daerim5','heungeop','daerim6','poems'].map(id=>{
+   return ['daerim6','daerim5','forest','hojeo','heungeop','poems'].map(id=>{
      const x=items.find(item=>item.id===id)
      return {...x,caption:captions[id]||x.partner,art:id==='daerim6'?'/assets/works/daerim6-cover.png':id==='hojeo'?'hojeo':x.photos?.[0][0],
        listing:id==='poems'?'내 마음의 날씨 · 아직 자라는 중입니다':x.title}
@@ -490,27 +494,68 @@ const workGallery=(()=>{
  const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
  // Selected projects show real outcomes rather than a list of programme names.
  function selectedProjects(){
-   const book=ourBooks().find(x=>x.id==='moongori'), cases=institutions();
-   return [
-    [book,l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
-    [cases.find(x=>x.id==='forest'),l('문화기관 · 프로젝트 교육','文化施設・プロジェクト学習','Cultural institution · Project-based education'),l('두 계절 20회, 개인 책 15종과 공동문집 2권','二つの季節・全20回、個人作品15種と共同文集2冊','20 workshops, 15 individual books and 2 anthologies'),l('경기문화재단 · 기획·글쓰기·편집디자인','京畿文化財団・企画・執筆・編集デザイン','Gyeonggi Cultural Foundation · Planning, writing & editorial design')],
-    [cases.find(x=>x.id==='hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
-    [cases.find(x=>x.id==='daerim5'),l('도서관 · 시민 기록','図書館・市民の記録','Libraries · Community writing'),l('시민의 글을 에세이집으로, 저자의 낭독까지','市民の文章をエッセイ集に、書き手による朗読も','Community writing becomes an essay collection, with readings by its authors'),l('영등포구립 대림도서관 · 글쓰기·편집디자인·출판제작','永登浦区立大林図書館・執筆・編集デザイン・出版制作','Daerim Library · Writing, editorial design & production')]
-   ];
+   const cases=institutions(), collabs=itemsFor('collabs')
+   const find=id=>cases.find(x=>x.id===id)
+   const sixth=find('daerim6'),fifth=find('daerim5')
+   const covers=[
+    [sixth,sixth.caption,l('일곱 작가가 여덟 번 만나 쓴 사계절의 기억','七人の書き手が八回の集まりで綴った四季の記憶','Seven writers, eight meetings and four seasons of memories'),l('두루 수업 기획·진행 · 개띠랑 편집·디자인','ドゥル 講座企画・進行／Gaeddirang 編集・デザイン','Workshop by Duru · Editing and design by Gaeddirang')],
+    [fifth,fifth.caption,l('아홉 시민 작가의 에세이가 낭독으로 이어진 날','九人の市民作家が綴ったエッセイと朗読','Nine local writers, an essay collection and a reading'),l('두루 글쓰기·퇴고 지도 · 개띠랑 출판제작','ドゥル 執筆指導／Gaeddirang 制作','Writing guidance by Duru · Production by Gaeddirang')],
+    [find('forest'),l('문화기관 · 프로젝트 교육','文化施設・プロジェクト学習','Cultural institution · Project-based education'),l('두 계절 20회, 개인 책 15종과 공동문집 2권','二つの季節・全20回、個人作品15種と共同文集2冊','20 workshops, 15 individual books and 2 anthologies'),l('경기문화재단 · 기획·글쓰기·편집디자인','京畿文化財団・企画・執筆・編集デザイン','Gyeonggi Cultural Foundation · Planning, writing & editorial design')],
+    [find('hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
+    [find('heungeop'),l('흥업초등학교 · 학급 문집','흥업초등학교・学級文集','Heungeop Elementary · Class anthology'),l('다섯 가지 마음을 글과 두 컷 만화로','五つの気持ちを文章と二コマ漫画で','Five emotions in words and two-panel comics'),l('문막교육도서관 · 수업·편집·디자인·인쇄','文幕教育図書館・授業・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
+    [ourBooks().find(x=>x.id==='moongori'),l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
+   ]
+   const records=[
+    [find('poems'),l('화성오산교육지원청','華城烏山教育支援庁','Hwaseong Osan Office of Education'),l('초등·중등 시집','小・中学生の詩集','Student poetry')],
+    ...commissionedBooks().map(x=>[x,x.caption,l('편집·디자인','編集・デザイン','Editing & design')]),
+    ...['mundeuk','writers-study','bread-detective','pencils','memez'].map(id=>{
+      const x=collabs.find(c=>c.id===id)
+      return [x,x.category,x.by]
+    })
+   ]
+   const contributions=writing()
+   return {covers,records,contributions,items:[...covers.map(([x])=>x),...records.map(([x])=>x),...contributions]}
  }
- function showroom(){
-   const selection=selectedProjects()
+ function shelves(source=selectedProjects()){
+   const {contributions,items}=source
+   const group=(id,label,test)=>({id,label,items:items.filter(test)})
+   const inList=ids=>x=>ids.includes(x.id)
+   return [
+    group('all',l('전체','すべて','All'),()=>true),
+    group('library',l('도서관·문화기관','図書館・文化施設','Libraries & culture'),inList(['daerim6','daerim5','forest','village-stories-2026','writers-study'])),
+    group('school',l('학교·교육청','学校・教育支援庁','Schools'),inList(['hojeo','heungeop','poems','pencils'])),
+    group('partners',l('출판·협업','出版・コラボ','Publishing & collaborations'),inList(['moongori','mundeuk','bread-detective','memez'])),
+    group('authors',l('외부 집필·기고','寄稿・挿絵','Writing & illustration'),inList(contributions.map(x=>x.id)))
+   ]
+ }
+ function showroom(filter='all'){
+   const all=selectedProjects(),groups=shelves(all),selected=groups.find(g=>g.id===filter)||groups[0]
+   const {items}=selected
+   const includes=x=>items.some(i=>i.id===x.id)
+   const covers=all.covers.filter(([x])=>includes(x)),records=all.records.filter(([x])=>includes(x)),contributions=all.contributions.filter(includes)
    return `<section class="showroom" aria-labelledby="showroom-title">
-     <div class="showroomHeader"><div><span class="folioEyebrow">SELECTED WORKS <span>·</span> 2025–2026</span>
-       <h2 id="showroom-title">${l('함께 만든 책과 프로젝트','一緒につくった本とプロジェクト','Books and projects we’ve made')}</h2></div>
-       <p>${l('작가의 원고, 어린이의 그림, 시민의 기록. 실제로 완성한 책과 제작 이야기를 만나보세요.','作家の原稿、子どもの絵、市民の記録。完成した本と、その制作の物語をご覧ください。','Manuscripts, children’s drawings and community stories. Explore the finished books and the work behind them.')}</p>
+     <div class="showroomHeader"><div><span class="folioEyebrow">SELECTED WORKS <span>·</span> ${all.items.length}</span>
+       <h2 id="showroom-title">${l('함께 만든 책과 프로젝트','<span class="jpUnit">一緒につくった本と</span><span class="jpUnit">プロジェクト</span>','Books and projects we’ve made')}</h2></div>
+       <p>${l('도서관에서 쓴 사계절의 기억, 교실에서 그린 두 컷 만화. 책을 펼쳐 함께 만든 사람들을 만나보세요.','図書館で綴った四季の記憶、教室で描いた二コマ漫画。本を開いて、作り手に出会ってください。','Four seasons of memories from a library. Two-panel comics from a classroom. Open a book to meet its makers.')}</p>
      </div>
-     <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
+     <div class="workFilters" role="group" aria-label="${l('작업별로 보기','分野で絞り込む','Filter projects')}">${groups.map(g=>`<button type="button" data-filter-work="${g.id}" aria-pressed="${selected.id===g.id}">${g.label} <small>${g.items.length}</small></button>`).join('')}</div>
+     ${covers.length?`     <div class="showroomGrid">${covers.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
        <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager',true)}</span>
        <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
          <span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
          <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
-       </span></a>`)).join('')}</div></section>`
+       </span></a>`)).join('')}</div>`:''}
+     ${records.length?`<h3 class="creditsTitle51">${l("시집과 기록집, 수업과 협업","詩集と記録集、講座とコラボ","Poetry, local histories and collaborations")}</h3><div class="projectIndex51">${records.map(([x,kind,role])=>`<a href="${path(x.key,x.id)}" data-showcase="${x.id}">
+       <small>${x.year} · ${kind}</small>
+       <strong${x.ko||x.listing?' lang="ko"':''}>${x.listing||x.title}</strong>
+       <span>${role}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>`:''}
+     ${contributions.length?`<h3 class="creditsTitle51">${l('다른 출판사와 매체에서 쓴 글과 그린 그림','他の出版社や広報誌での執筆とイラスト','Writing and illustration for other publishers and magazines')}</h3>
+     <div class="projectIndex51 credits51">${contributions.map(x=>`<a href="${path(x.key,x.id)}" data-showcase="${x.id}">
+       <img loading="lazy" alt="" src="${x.art.startsWith('/')?x.art:'/assets/works/'+x.art+'.webp'}">
+       <small>${x.id.startsWith('wind-')?x.partner:x.year+' · '+x.caption}</small>
+       <strong lang="ko">${x.title}</strong>
+       <span>${x.body}</span><i aria-hidden="true">↗</i></a>`).join('')}</div>`:''}
+     </section>`
  }
  function activityAreas(){
    return [
@@ -592,8 +637,10 @@ const workGallery=(()=>{
    return itemsFor(category).some(x=>x.id===id&&x.key===category)?id:''
  }
  const current=()=>category
- function projectPager(project){
-   const list=selectedProjects().map(([item])=>item)
+ function projectPager(project,filter){
+   const groups=shelves()
+   const selected=groups.find(g=>g.id===filter&&g.items.some(x=>x.id===project))||groups[0]
+   const list=selected.items
    const i=list.findIndex(x=>x.id===project)
    if(i<0)return ''
    const step=(offset,label)=>{
@@ -601,14 +648,14 @@ const workGallery=(()=>{
      return `<a href="${path(item.key,item.id)}" data-step="${item.id}" aria-label="${label} · ${item.title}" title="${item.title}"><span aria-hidden="true">${offset<0?'←':'→'}</span></a>`
    }
    return `<nav class="projectPager" aria-label="${l('함께 만든 책 둘러보기','制作した本を巡る','Browse selected works')}">
-     <a class="toProjects" href="${path('all')}"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>${l('함께 만든 책','制作した本','Selected works')}</a>
-     ${step(-1,l('이전 책','前の本','Previous book'))}
+     <a class="toProjects" href="${path('all')}"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>${selected.id==='all'?l('전체 작업','制作一覧','All projects'):l('목록으로','一覧へ','Back to list')}</a>
+     ${step(-1,l('이전 작업','前の作品','Previous project'))}
      <span class="projectCount"><b>${i+1}</b> / ${list.length}</span>
-     ${step(1,l('다음 책','次の本','Next book'))}
+     ${step(1,l('다음 작업','次の作品','Next project'))}
    </nav>`
  }
- function render(project,fromShowroom=false){
-   const pager=project&&fromShowroom?projectPager(project):''
+ function render(project,fromShowroom=false,filter="all"){
+   const pager=project&&fromShowroom?projectPager(project,filter):''
 
    const items=itemsFor(category)
    const overview=category==='all'
@@ -624,11 +671,11 @@ const workGallery=(()=>{
    return `<div class="galleryView">
      ${pager||showroomPortal()+`<div class="galleryHead">${heading}${inquiry}</div>`}
      ${work?'':nav}
-     <div class="collections" data-collection="${tab}">${work?detail(work):overview?activityGuide()+showroom()+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
+     <div class="collections" data-collection="${tab}">${work?detail(work):overview?activityGuide()+showroom(filter)+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
      ${pager?`<div class="projectEnd">${inquiry}${pager}${showroomPortal()}</div>`:''}
    </div>`
  }
 
  const binding=(art,alt="",flat=false)=>displayArt({art,key:"design"},"lazy",flat).replaceAll("<span","<i").replaceAll("</span>","</i>").replace('class="book34','role="img" aria-label="'+alt+'" class="book34')
- return {binding,frontCover:(art,alt)=>binding(art,alt,true),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
+ return {showroom,binding,frontCover:(art,alt)=>binding(art,alt,true),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
 })()

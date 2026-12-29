@@ -78,7 +78,7 @@ function render(){
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
       <div class="benchText"><b>${l('한 사람의 소설부터 한 교실의 문집까지','一人の小説から、クラスの文集まで','From one writer’s stories to a classroom anthology')}</b>
       <p>${l('작가의 원고를 편집하고 표지와 본문을 디자인합니다. 학교와 도서관에서는 어린이와 시민이 직접 쓴 글과 그림을 모아 한 권의 책으로 엮습니다.','原稿を編集し、表紙と本文をデザインします。学校や図書館では、子どもたちや地域の人が書いた文章や絵を一冊の本にまとめます。','We edit manuscripts and design covers and interiors. At schools and libraries, we bring children’s drawings and local writers’ stories together in print.')}</p></div>
-      <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('daerim5-front','감정을 쓰다, 나를 만나다')}</div>
+      <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('/assets/works/daerim6-cover.png','나의 계절도감')}</div>
     </a>
 
   </section>

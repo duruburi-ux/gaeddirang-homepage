@@ -517,3 +517,44 @@
 .galleryView [data-project=forest] .coverShelf .casePhotos button{background:#efede8;justify-content:flex-end}
 .galleryView [data-project=forest] .coverShelf .casePhotos button.pickedEdition{box-shadow:inset 0 -2px var(--accent)}
 .galleryView .projectPager a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Six cover-led books followed by the project index. */
+@media(min-width:930px){
+ .galleryView .showroomGrid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+ #front .showroomGrid .showroomPhoto:has(.book34){aspect-ratio:1}
+ #front .showroomGrid .showroomPhoto .book34{max-width:calc(var(--shelf-width)*.82)}
+}
+.galleryView .showroomMeta small{font-size:clamp(12px,1vw,14px);color:#30563f}
+.projectIndex51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;margin-top:44px}
+.projectIndex51 a{position:relative;display:grid;align-content:start;gap:7px;padding:24px 34px 24px 0;border-top:1px solid var(--rule);word-break:keep-all;overflow-wrap:anywhere;text-decoration:none}
+.projectIndex51 small{font-size:14px;font-weight:600;color:var(--accent)}
+.projectIndex51 strong{font-size:clamp(18px,1.55vw,23px);line-height:1.4}
+.projectIndex51 span{font-size:14px;line-height:1.6;color:#595e54}
+.projectIndex51 i{position:absolute;top:22px;right:2px;color:var(--accent);font:22px system-ui}
+.projectIndex51 a:is(:hover,:focus-visible) strong{color:var(--accent);text-decoration:underline}
+@media(max-width:680px){
+ .projectIndex51{grid-template-columns:1fr;margin-top:28px}
+ .projectIndex51 a{padding-block:18px}
+ .galleryView .showroomMeta>span{display:none}
+ .galleryView .showroomMeta small:lang(ko){word-break:keep-all}
+}
+.galleryView .creditsTitle51{margin:64px 0 22px;font-size:clamp(21px,2vw,29px);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.projectIndex51.credits51{margin-top:0}
+.credits51 a{grid-template-columns:clamp(55px,8vw,94px) minmax(0,1fr);column-gap:clamp(12px,2vw,24px);align-content:center}
+.credits51 a img{grid-row:1/4;width:100%;height:auto;align-self:center}
+.credits51 a strong{font-size:clamp(17px,1.4vw,21px)}
+.creditsTitle51+.projectIndex51{margin-top:0}
+.galleryView .showroomTitle>span,.projectIndex51 i{font-size:0;width:15px;height:22px;display:grid;place-items:center}
+.galleryView .showroomTitle>span::before,.projectIndex51 i::before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(18% 8%,92% 8%,92% 82%,81% 82%,81% 27%,15% 93%,7% 85%,73% 19%,18% 19%)}
+.showroom .workFilters{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 26px;border-block:1px solid var(--rule);padding:4px 0}
+.workFilters button{display:inline-flex;align-items:center;gap:6px;min-height:44px;background:transparent;box-shadow:none;border:0;border-radius:0;padding:6px 3px;font:600 15px/1.42 var(--sans);color:var(--muted);cursor:pointer;text-align:left;word-break:keep-all}
+.workFilters small{font:500 .83em/1.4 system-ui}
+.workFilters button:is([aria-pressed=true],:hover){color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.workFilters button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.galleryView .workFilters+.creditsTitle51{margin-top:20px}
+@media(max-width:600px){
+ .showroom .workFilters{gap:0 12px;margin-bottom:18px}
+ .workFilters button{font-size:14px;padding-inline:1px;min-height:44px;gap:4px}
+}
+#showroom-title .jpUnit{display:inline-block;max-width:100%;line-break:strict}
+#showroom-title{text-wrap:balance}
+.showroomHeader p:lang(ko){word-break:keep-all;text-wrap:pretty}

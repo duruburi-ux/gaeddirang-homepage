@@ -81,8 +81,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=browse43/);
- assert.match(page,/works\.js\?v=browse43/);
+ assert.match(page,/gallery\.css\?v=shelf52/);
+ assert.match(page,/works\.js\?v=shelf52/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -143,7 +143,7 @@ test('Standing books on the home shelf and in the commissioned collections, with
  for(let lang=0;lang<3;lang++){
    ctx.lang=lang
    const main=index('all')
-   assert.equal((main.match(/class="book34(?: real34)?"/g)||[]).length,5)
+   assert.equal((main.match(/class="book34(?: real34)?"/g)||[]).length,7)
    assert.match(main,/data-season="1"/)
    assert.match(main,/class="book34 real34"/)
    for(const tab of ['design','schools']){
@@ -193,26 +193,45 @@ test('Home and selected works show front covers without the fair spine',async()=
  for(let lang=0;lang<3;lang++){
    ctx.lang=lang
    const main=index('all')
-   assert.equal((main.match(/data-flat/g)||[]).length,5)
+   assert.equal((main.match(/data-flat/g)||[]).length,7)
    assert.doesNotMatch(main,/edge34/)
  }
 })
 
-test('The selected works pager follows the four displayed projects in each language',()=>{
+test('The selected works pager follows the 21 displayed projects in each language',()=>{
  for(let lang=0;lang<3;lang++){
    ctx.lang=lang
    const list=[...index('all').matchAll(/href="(#gallery\/[^"]+)" data-showcase="([^"]+)"/g)]
-   assert.equal(list.length,4)
+   assert.deepEqual(list.map(x=>x[2]),['daerim6','daerim5','forest','hojeo','heungeop','moongori','poems','village-stories-2026','mundeuk', 'writers-study', 'bread-detective', 'pencils', 'memez', 'gaeddirang_korea_bread_odyssey', 'gaeddirang_quit_company_bakery_parttimer', 'dasom_snapshot_emotion', 'duru_night_snow_erased_edges', 'duru_family_cant_tell', 'duru_you_should_write_too', 'wind-56', 'wind-64'])
+   assert.match(index('all'),/daerim6-cover\.png/)
    list.forEach(([,href,id],n)=>{
      const tab=href.split('/')[2]
      assert.equal(workGallery.select(tab,id),id)
      const html=workGallery.render(id,true)
-     for(const neighbor of [(n+3)%4,(n+1)%4]){
+     for(const neighbor of [(n+list.length-1)%list.length,(n+1)%list.length]){
        const [,path,key]=list[neighbor]
        assert.ok(html.includes('href="'+path+'" data-step="'+key+'"'))
      }
      assert.equal(html.split('class="toProjects"').length-1,2)
      assert.match(workGallery.render(id),/workBreadcrumb/)
    })
+ }
+})
+test('Showroom filters cover every entry exactly once and constrain both pager directions',()=>{
+ for(ctx.lang=0;ctx.lang<3;ctx.lang++){
+  const ids=filter=>[...workGallery.showroom(filter).matchAll(/data-showcase="([^"]+)"/g)].map(m=>m[1])
+  const seen=[]
+  for(const [filter,n] of Object.entries({library:5,school:4,partners:4,authors:8})){
+   const list=ids(filter)
+   assert.equal(list.length,n)
+   seen.push(...list)
+   for(const [i,id] of list.entries()){
+    const href=workGallery.showroom(filter).split('data-showcase="'+id+'"')[0].split('href="').pop()
+    assert.equal(workGallery.select(href.split('/')[2],id),id)
+    const html=workGallery.render(id,true,filter)
+    for(const offset of [-1,1])assert.ok(html.includes('data-step="'+list[(i+offset+n)%n]+'"'))
+   }
+  }
+  assert.deepEqual(seen.sort(),ids('all').sort())
  }
 })

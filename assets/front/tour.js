@@ -7,7 +7,7 @@ window.shopTour=(()=>{
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
- let project='',returnToWork=null,seasonIndex=0
+ let workFilter='all',project='',returnToWork=null,seasonIndex=0
  function setSeason(wrap){
    wrap.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.season)===seasonIndex)))
    wrap.querySelectorAll('.book34').forEach((b,i)=>b.hidden=i!==seasonIndex)
@@ -104,7 +104,7 @@ window.shopTour=(()=>{
     if(b.dataset.zone===zone)b.setAttribute('aria-current','location')
     else b.removeAttribute('aria-current')
    })
-   $('#display').innerHTML=zone==='gallery'?workGallery.render(project,returnToWork?.showroom):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   $('#display').innerHTML=zone==='gallery'?workGallery.render(project,returnToWork?.showroom,workFilter):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
    if(zone==='gallery'){
      front.querySelectorAll('.seasonBooks').forEach(setSeason)
      if(returnToWork) $('.caseEntry[data-project="forest"] .coverShelf')?.querySelectorAll('button')[seasonIndex]?.classList.add('pickedEdition')
@@ -208,6 +208,18 @@ window.shopTour=(()=>{
    $('.tourList').scrollLeft=left
  }
  front.addEventListener('click',e=>{
+   const filter=e.target.closest('[data-filter-work]')
+   if(filter){
+     if(filter.getAttribute('aria-pressed')==='true')return
+     workFilter=filter.dataset.filterWork
+     const top=filter.closest('.workFilters').getBoundingClientRect().top
+     filter.closest('.showroom').outerHTML=workGallery.showroom(workFilter)
+     front.querySelectorAll('.seasonBooks').forEach(setSeason)
+     const active=$('.workFilters [aria-pressed=true]')
+     window.scrollBy({top:$('.workFilters').getBoundingClientRect().top-top,behavior:'instant'})
+     active.focus({preventScroll:true})
+     return
+   }
    const season=e.target.closest('[data-season]')
    if(season){
      seasonIndex=Number(season.dataset.season)
