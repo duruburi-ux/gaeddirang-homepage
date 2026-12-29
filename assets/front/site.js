@@ -44,7 +44,7 @@ function siteFooter(){
  경기도 화성시 동탄구 동탄대로5길 21, 라크몽 B동 2층 W241호 · 고객센터 010-3343-0936</p></details>
  <small>© Gaeddirang · Dongtan, Korea</small></footer>`
 }
-const directModes=['author0','author1','author2','books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
+const directModes=[...caseIds,'author0','author1','author2','books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
 const aliases={library:'books',program:'events',programs:'events',authors:'people',publisher:'people',writing:'write',duru:'write',map:'visit'}
 function saveRoute(){
  if(window.shopTour)return shopTour.saveRoute()

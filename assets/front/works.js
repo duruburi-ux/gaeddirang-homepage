@@ -332,7 +332,7 @@ const workGallery=(()=>{
     category:l('추리툰 연재','連載ミステリー漫画','Mystery comic series'),
     body:l('빵을 좋아하는 개띠랑이 탐정으로 나섰어요. 7화에서는 똑같이 생긴 빵과 떡을 둘러싼 사건을 쫓습니다.','パンが大好きなGaeddirangが探偵に。第7話では、そっくりなパンとお餅をめぐる事件を追います。','Bread lover Gaeddirang turns detective. In episode seven, the mystery hinges on a piece of bread and a rice cake that look just alike.'),
     by:l('글　신태림 · 그림　개띠랑','文　シン・テリム · 絵　Gaeddirang','Written by Shin Taerim · Illustrated by Gaeddirang'),
-    extra:external('https://www.instagram.com/p/DewQ6cUoIFH/?img_index=1',l('추리툰 7화 보기 · 한국어','第7話を読む・韓国語','Read episode 7 · Korean')+' ↗','textLink')}
+    extra:`<a class="textLink" href="/#home/${languages[lang]}/bread">${l('첫 사건 풀어보기','事件をのぞく','Explore the case')} →</a> `+external('https://www.instagram.com/p/DewQ6cUoIFH/?img_index=1',l('추리툰 7화 보기 · 한국어','第7話を読む・韓国語','Read episode 7 · Korean')+' ↗','textLink')}
   ]
  }
  // A route identifies one work, while several older route groups share the same shelf.

@@ -51,12 +51,13 @@ function render(){
       ${catalog.people.map((person,n)=>buttons('author'+n,'<span>'+names[n]+'<i aria-hidden="true">›</i></span>','meet m'+n,txt(person.name)+' · '+l('작가 책장','作家の本棚','Creator shelf'))).join('')}
     </div>
   </div>
-  ${isFair?fairTables():`
+  ${isFair?fairTables()+caseEntry():`
   <section class="welcome">
    ${buttons('visit',icontext('pin',location)+'<span class="hours">'+hours+'</span>','place')}
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
+  ${caseEntry()}
   <a class="playInvite" href="/play/#${locale}">
    <span class="playInviteBadge" aria-hidden="true">PLAY</span>
    <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('매일 새로운 책방 탐정 퀴즈와 책 표지 짝 맞추기!','毎日の本のクイズと表紙のペア合わせ！','Daily bookshop quiz and cover matching!')}</small></span>

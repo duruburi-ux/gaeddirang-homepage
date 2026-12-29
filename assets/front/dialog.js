@@ -151,6 +151,7 @@ function show(act){
  const num=Number(act.replace(/^\D+/,''))
  if(isList(act)){shelf=act;title=shelfName(act);ico='books';body=library(act)}
  else if(/^book\d+$/.test(act)){title=label('books');ico='books';body=bookDetail(num)}
+ else if(caseIds.includes(act)){title=caseName();ico='books';body=casePage(act)}
  else if(act==='people'){title=label(act);ico='paw';body=team()}
  else if(eventTabs.includes(act)){title=meetingLabel();ico='cal';body=eventsList(act)}
  else if(act==='calendar'){title=calendarLabel();ico='cal';body=calendarView()+go('eventList',meetingLabel()+'　›','touch')}
@@ -163,6 +164,7 @@ function show(act){
  activeView=act;page.dataset.mode=act
  page.classList.toggle('library',isList(act))
  page.innerHTML=formatHead(title,ico)+'<div class="inside">'+body+'</div>'
+ if(act==='bread')panel35(0)
  if(!page.open)page.showModal()
  if(act==='try'){
   $ui('#sample').value=samples[promptId]
