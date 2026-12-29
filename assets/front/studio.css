@@ -42,7 +42,7 @@
  .press:not(.fair) .sign{padding-top:13px;padding-bottom:17px}
  .press:not(.fair) .tables{gap:26px;margin-top:16px}
  .press:not(.fair) .ourdates{order:-1}
- .press:not(.fair) .ourdates .eventline:nth-of-type(n+3){display:none}
+ .press:not(.fair) .ourdates .eventGroup .eventline{display:grid}
  .press:not(.fair) .ourdates .eventline{padding-block:9px}
  .press .atBench{margin-top:11px}
  .benchStory{grid-template-columns:1fr 1.07fr;gap:0}

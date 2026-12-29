@@ -100,3 +100,14 @@ a:focus-visible{outline:3px solid #0073bd;outline-offset:3px}
 #page .dayChoice .key{font-size:14px;flex:1;padding:5px;min-height:42px}
 #page .dayChoice .key:disabled{opacity:.65;text-decoration:line-through;cursor:default}
 #page .saveMeeting{margin-block:8px;display:flex;align-items:center;gap:6px;color:#17563c}
+
+/* Date-driven recruitment and in-progress sections, visible in full on phones. */
+.press .eventGroup{margin:16px 0 22px}
+.press .eventGroup h3{display:flex;align-items:center;gap:8px;font:700 16px/1.5 var(--sans);color:#20583c;padding:7px 10px;background:#e8f0d7;border:1px solid #c7d0b5;border-radius:8px}
+.press .eventGroup[data-event-group="running"] h3{color:#824a29;background:#f8e3b9;border-color:#d9bd91}
+.press .eventGroup[data-event-group="upcoming"] h3{color:#76553d;background:#f5ecd4;border-color:#d9c9a6}
+.press .eventGroup h3 span{font-size:13px;color:inherit;border-radius:20px;padding:0 8px;background:#fff9e7}
+.press .eventGroupNote{font:500 13px/1.6 var(--sans);color:#77553c;margin:6px 2px}
+.press .eventGroup .eventline{min-height:70px}
+.press .eventGroup .eventline b{overflow-wrap:anywhere}
+@media(max-width:790px){.press .eventGroup .eventline{min-height:62px;grid-template-columns:4.6em minmax(0,1fr) auto}.press .eventGroup .eventline small{font-size:13px}.press .eventGroup .eventline span{font-size:12px}.press .eventGroup h3{font-size:16px}}

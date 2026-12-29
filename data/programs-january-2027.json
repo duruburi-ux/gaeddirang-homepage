@@ -1,0 +1,641 @@
+{
+  "source": "2026-12-25 검수된 1월 프로그램 안내, 12-28 사용자 카드, 12-29 네이버 고객 화면 선택일·1/2인 합계 재확인(예약·결제 제출 없음). 두루쓰기 8기 종료 시각은 팀 제목 21:00과 네이버 90~120분 차이로 시작만 표시.",
+  "programs": [
+    {
+      "event": {
+        "title": [
+          "나도 어린이 작가! 내 첫 책 만들기",
+          "子ども作家！はじめての本づくり",
+          "Young authors · Make your first book"
+        ],
+        "date": [
+          "2027년 1월 6·13·20·27일(수) 10:00–12:00 · 초등 3~6학년 · 책공방",
+          "1月6・13・20・27日（水）10:00–12:00・小学3〜6年生・書店",
+          "6, 13, 20 & 27 Jan 2027 · 10:00–12:00 · Grades 3–6 · Bookshop"
+        ],
+        "price": "135,000",
+        "intro": [
+          "이번 겨울방학, 내 이름이 적힌 첫 번째 책을 만들어 봐요.",
+          "冬休みに、自分の名前が入ったはじめての本を作りましょう。",
+          "Make your first book with your own name on it this winter break."
+        ],
+        "forWhom": [
+          "초등학교 3~6학년 어린이",
+          "小学3〜6年生",
+          "Elementary school grades 3–6"
+        ],
+        "detail": [
+          "이다솜 작가와 책을 읽고 마음을 글과 그림으로 표현합니다. 네 번의 만남으로 완성한 이야기를 개띠랑이 편집·디자인하여 실제 종이책 한 권으로 제작합니다.",
+          "イ・ダソムと本を読み、気持ちを文章と絵で表現します。4回の作品をGaeddirangが編集・デザインし、一冊の紙の本に仕上げます。",
+          "Read with Dasom, express feelings through words and pictures, and bring four sessions of work together. Gaeddirang edits, designs and produces a printed book."
+        ],
+        "host": [
+          "이다솜",
+          "イ・ダソム",
+          "Dasom Lee"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-06",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          },
+          {
+            "date": "2027-01-13",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          },
+          {
+            "date": "2027-01-20",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          },
+          {
+            "date": "2027-01-27",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          }
+        ],
+        "slug": "children-author-2027-01",
+        "feeBasis": "full_series"
+      },
+      "program": {
+        "slug": "children-author-2027-01",
+        "title": "나도 어린이 작가! 내 첫 책 만들기",
+        "target": "초등학교 3~6학년 어린이",
+        "description": "이번 겨울방학, 내 이름이 적힌 첫 번째 책을 만들어 봐요.",
+        "time_info": "2027년 1월 6·13·20·27일(수) 10:00–12:00 · 초등 3~6학년 · 책공방",
+        "benefit": "이다솜 작가와 책을 읽고 마음을 글과 그림으로 표현합니다. 네 번의 만남으로 완성한 이야기를 개띠랑이 편집·디자인하여 실제 종이책 한 권으로 제작합니다.",
+        "price": "4회 전체 135,000원",
+        "instructor": "이다솜",
+        "start_date": "2027-01-06",
+        "end_date": "2027-01-27",
+        "icon_emoji": "📚",
+        "sort_no": -20,
+        "location": "개띠랑책공방 · 동탄 라크몽 B동 2층 복도 안쪽 W241호",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "late_join": false,
+        "recruitment_announced_on": "2026-12-25",
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8345915?startDate=2027-01-06",
+        "apply_label": "네이버 예약에서 현재 접수 확인",
+        "badge_type": "모집 안내 · 접수 상태는 네이버 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "4회 전체 135,000원",
+        "stat2_label": "신청",
+        "stat2_value": "네이버 예약 확인"
+      }
+    },
+    {
+      "event": {
+        "title": [
+          "책 짓는 사이 2기: 나만의 책 만들기",
+          "自分の本を作る・第2期",
+          "Make your own book · Group 2"
+        ],
+        "date": [
+          "2027년 1월 8·15·22·29일, 2월 5·12일(금) 19:00 · 1·2·5회 온라인, 3·4·6회 책공방",
+          "1月8日〜2月12日（金）19:00開始。第1・2・5回はオンライン、第3・4・6回は書店。",
+          "Fridays, 8 Jan–12 Feb 2027 · 19:00. Sessions 1, 2 and 5 online, 3, 4 and 6 at the shop."
+        ],
+        "price": "240,000",
+        "intro": [
+          "내가 쓴 글을 책으로 펼치면 어떤 모습일까요? 여섯 주 동안 내 손으로 한 권을 엮습니다.",
+          "自分の文章が本になったら、どんな姿になるでしょう。6週間かけて、自分の手で一冊にまとめます。",
+          "What would your writing look like in a book? Spend six weeks making a copy of your own."
+        ],
+        "forWhom": [
+          "써 둔 글이나 오래 품어 온 이야기를 내 책으로 만들고 싶은 분",
+          "書きためた文章や、長く心に温めてきた物語を一冊の本にしたい方",
+          "Anyone who wants to make a book from existing drafts or a story they’ve carried for a long time."
+        ],
+        "detail": [
+          "아홉프레스 박지현과 함께 책에 넣을 원고를 고릅니다. 고른 글이 페이지마다 어떻게 보일지 살피며 본문과 표지를 편집합니다. 샘플책 한 권의 제작을 지원합니다.",
+          "パク・ジヒョンと一緒に本に収める原稿を選びます。ページを開いたときに文章がどう見えるかを考えながら、本文と表紙をレイアウトします。見本の本を一冊作るためのサポートがあります。",
+          "Work with Park Jihyeon to choose which pieces to include. Consider how your words will look on each page as you lay out the interior and design the cover. You’ll get help producing one sample copy."
+        ],
+        "host": [
+          "박지현 · 아홉프레스",
+          "パク・ジヒョン（아홉프레스）",
+          "Park Jihyeon · 아홉프레스"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-08",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-01-15",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-01-22",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          },
+          {
+            "date": "2027-01-29",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          },
+          {
+            "date": "2027-02-05",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-02-12",
+            "start": "19:00",
+            "end": "",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          }
+        ],
+        "slug": "make-my-book-second-2027",
+        "feeBasis": "full_series"
+      },
+      "program": {
+        "slug": "make-my-book-second-2027",
+        "target": "써둔 글이나 오래 품어온 이야기를 내 책으로 만들고 싶은 분",
+        "title": "책 짓는 사이 2기: 나만의 책 만들기",
+        "description": "원고를 고르고 내지와 표지를 편집해 샘플책 한 권으로 엮는 6주 수업입니다.",
+        "time_info": "2027년 1월 8·15·22·29일, 2월 5·12일(금) 19:00",
+        "benefit": "1·2·5회는 온라인, 3·4·6회는 책공방. 샘플책 1권 제작 지원.",
+        "price": "6회 240,000원",
+        "instructor": "박지현 · 아홉프레스",
+        "start_date": "2027-01-08",
+        "end_date": "2027-02-12",
+        "icon_emoji": "📕",
+        "sort_no": -24,
+        "location": "온라인 · 개띠랑책공방",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "late_join": false,
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8274323/?startDate=2027-01-08",
+        "apply_label": "네이버 예약 확인하기 (한국어)",
+        "badge_type": "네이버 예약에서 접수 상태 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "6회 240,000원",
+        "stat2_label": "일정",
+        "stat2_value": "상세 안내",
+        "recruitment_announced_on": "2026-12-25"
+      }
+    },
+    {
+      "event": {
+        "title": [
+          "새해 첫 책갈피",
+          "新年最初のしおり",
+          "First bookmark of the new year"
+        ],
+        "date": [
+          "2027년 1월 10일(일) 14:00 시작 · 책공방",
+          "1月10日（日）14:00開始・書店",
+          "10 Jan 2027 · Starts 14:00 · Bookshop"
+        ],
+        "price": "10,000",
+        "intro": [
+          "새해에 곁에 두고 싶은 책 한 권으로 올해도 잊고 싶지 않은 마음을 나눕니다.",
+          "新年もそばに置きたい一冊を通して、大切にしたい気持ちを分かち合います。",
+          "Bring a book you want beside you in the new year and share what you want to remember."
+        ],
+        "forWhom": [
+          "책을 매개로 새해의 마음을 천천히 돌아보고 싶은 분",
+          "本を通して新年の気持ちをゆっくり振り返りたい方",
+          "Anyone who wants to reflect on the new year through a book."
+        ],
+        "detail": [
+          "책 속 기억에 남는 문장과 장면에서 출발해 올해도 잊고 싶지 않은 것을 이야기합니다. 거창한 목표보다 소중한 마음부터 살펴봐요.",
+          "本の心に残った言葉や場面から、今年も忘れたくないことを話しましょう。",
+          "Start from a passage or scene that stayed with you and talk about what you want to carry into the year."
+        ],
+        "host": [
+          "두루",
+          "ドゥル",
+          "Duru"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-10",
+            "start": "14:00",
+            "end": "",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          }
+        ],
+        "slug": "new-year-bookmark-2027",
+        "feeBasis": "per_visit"
+      },
+      "program": {
+        "slug": "new-year-bookmark-2027",
+        "title": "새해 첫 책갈피",
+        "target": "책을 매개로 새해의 마음을 천천히 돌아보고 싶은 분",
+        "description": "새해에 곁에 두고 싶은 책 한 권으로 올해도 잊고 싶지 않은 마음을 나눕니다.",
+        "time_info": "2027년 1월 10일(일) 14:00 시작 · 책공방",
+        "benefit": "책 속 기억에 남는 문장과 장면에서 출발해 올해도 잊고 싶지 않은 것을 이야기합니다. 거창한 목표보다 소중한 마음부터 살펴봐요.",
+        "price": "1회 10,000원",
+        "instructor": "두루",
+        "start_date": "2027-01-10",
+        "end_date": "2027-01-10",
+        "icon_emoji": "📖",
+        "sort_no": -19,
+        "location": "개띠랑책공방 · 동탄 라크몽 B동 2층 복도 안쪽 W241호",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "late_join": false,
+        "recruitment_announced_on": "2026-12-25",
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8345669?startDate=2027-01-10",
+        "apply_label": "네이버 예약에서 현재 접수 확인",
+        "badge_type": "모집 안내 · 접수 상태는 네이버 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "1회 10,000원",
+        "stat2_label": "신청",
+        "stat2_value": "네이버 예약 확인",
+        "session_dates": [
+          "2027-01-10"
+        ]
+      }
+    },
+    {
+      "event": {
+        "title": [
+          "나도 드라마 작가 4기",
+          "ドラマ脚本を書く・第4期",
+          "Writing for the screen · Group 4"
+        ],
+        "date": [
+          "2027년 1월 12·19·26일, 2월 2일(화) 19:30–21:00 · 첫 세 번 온라인, 마지막 책공방",
+          "1月12・19・26日、2月2日（火）19:30–21:00・最初の3回オンライン、最終回書店",
+          "12, 19, 26 Jan & 2 Feb 2027 · 19:30–21:00 · Three online meetings, final at bookshop"
+        ],
+        "price": "80,000",
+        "intro": [
+          "일상의 한 장면을 대본으로 쓰고 나만의 1분 드라마로 만들어 봅니다.",
+          "日常のひとこまを脚本にして、1分のドラマに仕上げます。",
+          "Turn a moment from everyday life into a script and a one-minute drama."
+        ],
+        "forWhom": [
+          "일상의 이야기를 대사와 영상으로 표현하고 싶은 분",
+          "日々の物語をせりふや映像で表現したい方",
+          "Anyone interested in telling a personal story through dialogue and video."
+        ],
+        "detail": [
+          "이다솜 작가와 대본을 쓰고 AI를 활용해 이미지와 영상을 구현합니다. 마지막 회차에는 완성한 1분 드라마를 함께 감상합니다.",
+          "イ・ダソムと脚本を作り、AIを使って画像と映像にします。最後に1分の作品を見合います。",
+          "Write a script with Dasom, use AI to bring it to images and video, and watch the finished one-minute dramas together."
+        ],
+        "host": [
+          "이다솜",
+          "イ・ダソム",
+          "Dasom Lee"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-12",
+            "start": "19:30",
+            "end": "21:00",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-01-19",
+            "start": "19:30",
+            "end": "21:00",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-01-26",
+            "start": "19:30",
+            "end": "21:00",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-02-02",
+            "start": "19:30",
+            "end": "21:00",
+            "place": [
+              "책공방",
+              "書店",
+              "Bookshop"
+            ]
+          }
+        ],
+        "slug": "drama-writer-4",
+        "feeBasis": "full_series"
+      },
+      "program": {
+        "slug": "drama-writer-4",
+        "title": "나도 드라마 작가 4기",
+        "target": "일상의 이야기를 대사와 영상으로 표현하고 싶은 분",
+        "description": "일상의 한 장면을 대본으로 쓰고 나만의 1분 드라마로 만들어 봅니다.",
+        "time_info": "2027년 1월 12·19·26일, 2월 2일(화) 19:30–21:00 · 첫 세 번 온라인, 마지막 책공방",
+        "benefit": "이다솜 작가와 대본을 쓰고 AI를 활용해 이미지와 영상을 구현합니다. 마지막 회차에는 완성한 1분 드라마를 함께 감상합니다.",
+        "price": "4회 전체 80,000원",
+        "instructor": "이다솜",
+        "start_date": "2027-01-12",
+        "end_date": "2027-02-02",
+        "icon_emoji": "🎬",
+        "sort_no": -18,
+        "location": "첫 3회 온라인·마지막 책공방",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "late_join": false,
+        "recruitment_announced_on": "2026-12-25",
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8345922?startDate=2027-01-12",
+        "apply_label": "네이버 예약에서 현재 접수 확인",
+        "badge_type": "모집 안내 · 접수 상태는 네이버 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "4회 전체 80,000원",
+        "stat2_label": "신청",
+        "stat2_value": "네이버 예약 확인"
+      }
+    },
+    {
+      "event": {
+        "title": [
+          "같이 걷고 같이 써요 4기",
+          "散歩と文章・第4期",
+          "Walk and write · Group 4"
+        ],
+        "date": [
+          "2027년 1월 16일(토)·21일(목)·26일(화) 10:00–12:00 · 원하는 날짜 하루 선택",
+          "1月16日（土）・21日（木）・26日（火）10:00–12:00・希望日を一日選択",
+          "16, 21 or 26 Jan 2027 · 10:00–12:00 · Choose one date"
+        ],
+        "price": "25,000",
+        "intro": [
+          "겨울 호숫가를 걸으며 작은 자연의 조각과 나의 마음을 발견해요.",
+          "冬の湖畔を歩き、小さな自然のかけらと自分の気持ちを見つけます。",
+          "Discover small details of nature and your own feelings on a winter walk."
+        ],
+        "forWhom": [
+          "산책과 글쓰기를 함께 즐기고 싶은 분",
+          "散歩と文章を一緒に楽しみたい方",
+          "Anyone who enjoys walking and writing."
+        ],
+        "detail": [
+          "숲해설가 이다솜과 동탄호수공원을 걸으며 눈에 들어온 풍경을 살피고 사진과 글로 남깁니다. 세 날짜 중 하루만 선택하세요.",
+          "森のガイド、イ・ダソムと東灘湖公園を歩き、風景を写真と文章に残します。3日から一日選んでください。",
+          "Walk with forest guide Dasom Lee in Dongtan Lake Park, noticing the landscape and capturing it in photos and words. Choose one date."
+        ],
+        "host": [
+          "이다솜 · 숲해설가",
+          "イ・ダソム（森のガイド）",
+          "Dasom Lee · Forest guide"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-16",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "동탄호수공원",
+              "東灘湖公園",
+              "Dongtan Lake Park"
+            ]
+          },
+          {
+            "date": "2027-01-21",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "동탄호수공원",
+              "東灘湖公園",
+              "Dongtan Lake Park"
+            ]
+          },
+          {
+            "date": "2027-01-26",
+            "start": "10:00",
+            "end": "12:00",
+            "place": [
+              "동탄호수공원",
+              "東灘湖公園",
+              "Dongtan Lake Park"
+            ]
+          }
+        ],
+        "slug": "walk-and-write-4",
+        "feeBasis": "per_visit"
+      },
+      "program": {
+        "slug": "walk-and-write-4",
+        "title": "같이 걷고 같이 써요 4기",
+        "target": "산책과 글쓰기를 함께 즐기고 싶은 분",
+        "description": "겨울 호숫가를 걸으며 작은 자연의 조각과 나의 마음을 발견해요.",
+        "time_info": "2027년 1월 16일(토)·21일(목)·26일(화) 10:00–12:00 · 원하는 날짜 하루 선택",
+        "benefit": "숲해설가 이다솜과 동탄호수공원을 걸으며 눈에 들어온 풍경을 살피고 사진과 글로 남깁니다. 세 날짜 중 하루만 선택하세요.",
+        "price": "1회 25,000원",
+        "instructor": "이다솜 · 숲해설가",
+        "start_date": "2027-01-16",
+        "end_date": "2027-01-26",
+        "icon_emoji": "🌿",
+        "sort_no": -17,
+        "location": "동탄호수공원 및 개띠랑책공방",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "late_join": false,
+        "recruitment_announced_on": "2026-12-25",
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8346296?startDate=2027-01-16",
+        "apply_label": "네이버 예약에서 현재 접수 확인",
+        "badge_type": "모집 안내 · 접수 상태는 네이버 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "1회 25,000원",
+        "stat2_label": "신청",
+        "stat2_value": "네이버 예약 확인",
+        "session_dates": [
+          "2027-01-16",
+          "2027-01-21",
+          "2027-01-26"
+        ]
+      }
+    },
+    {
+      "event": {
+        "title": [
+          "온라인 두루쓰기 8기",
+          "ドゥルと書く会・第8期",
+          "Online Duru Writing · Group 8"
+        ],
+        "date": [
+          "2027년 1월 20·27일, 2월 3·10일(수) 19:30 시작 · 전 회차 온라인 · 회당 90~120분(예약 안내)",
+          "1月20・27日、2月3・10日（水）19:30開始・全4回オンライン・各90〜120分（予約案内）",
+          "20, 27 Jan & 3, 10 Feb 2027 · Starts 19:30 · All online · 90–120 min per session (booking info)"
+        ],
+        "price": "40,000",
+        "intro": [
+          "매일의 질문을 따라 내 마음과 일상을 기록하고 함께 읽고 씁니다.",
+          "日々の問いに沿って心と日常を記録し、一緒に読み書きします。",
+          "Follow daily prompts to record your feelings and everyday life, and write alongside others."
+        ],
+        "forWhom": [
+          "글쓰기가 처음인 분과 다시 쓰기 시작하고 싶은 분",
+          "初めて書く方、また書き始めたい方",
+          "Beginners and anyone who wants to start writing again."
+        ],
+        "detail": [
+          "매일 건네는 질문을 따라 내 이야기를 기록합니다. 네 번의 온라인 모임에서 서로의 이야기를 읽고 나눕니다.",
+          "毎日の問いをきっかけに自分の物語を記録し、4回のオンライン会で読み合います。",
+          "Record your own stories through daily questions and share what you write across four online meetings."
+        ],
+        "host": [
+          "두루",
+          "ドゥル",
+          "Duru"
+        ],
+        "sessions": [
+          {
+            "date": "2027-01-20",
+            "start": "19:30",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-01-27",
+            "start": "19:30",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-02-03",
+            "start": "19:30",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          },
+          {
+            "date": "2027-02-10",
+            "start": "19:30",
+            "end": "",
+            "place": [
+              "온라인",
+              "オンライン",
+              "Online"
+            ]
+          }
+        ],
+        "slug": "duru-writing-8",
+        "feeBasis": "full_series"
+      },
+      "program": {
+        "slug": "duru-writing-8",
+        "title": "온라인 두루쓰기 8기",
+        "target": "글쓰기가 처음인 분과 다시 쓰기 시작하고 싶은 분",
+        "description": "매일의 질문을 따라 내 마음과 일상을 기록하고 함께 읽고 씁니다.",
+        "time_info": "2027년 1월 20·27일, 2월 3·10일(수) 19:30 시작 · 전 회차 온라인 · 회당 90~120분(예약 안내)",
+        "benefit": "매일 건네는 질문을 따라 내 이야기를 기록합니다. 네 번의 온라인 모임에서 서로의 이야기를 읽고 나눕니다.",
+        "price": "4회 전체 40,000원",
+        "instructor": "두루",
+        "start_date": "2027-01-20",
+        "end_date": "2027-02-10",
+        "icon_emoji": "✍️",
+        "sort_no": -16,
+        "location": "온라인",
+        "border_color": "#285943",
+        "bg_color": "#edf4eb",
+        "is_open": true,
+        "late_join": false,
+        "recruitment_announced_on": "2026-12-25",
+        "registration_verified_on": "2026-12-29",
+        "registration_verified_until": "2026-12-29",
+        "apply_url": "https://booking.naver.com/booking/6/bizes/1609502/items/8345646?startDate=2027-01-20",
+        "apply_label": "네이버 예약에서 현재 접수 확인",
+        "badge_type": "모집 안내 · 접수 상태는 네이버 확인",
+        "stat1_label": "참가비",
+        "stat1_value": "4회 전체 40,000원",
+        "stat2_label": "신청",
+        "stat2_value": "네이버 예약 확인"
+      }
+    }
+  ]
+}

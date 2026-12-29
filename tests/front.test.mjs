@@ -14,9 +14,9 @@ for (const name of ['catalog', 'meetings']) {
 const {catalog,covers,eventState,calendarFile,chosenSession} = vm.runInContext(
   '({catalog,covers,eventState,calendarFile,chosenSession})', ctx);
 
-test('Public calendar has the published dates, prices, venues and translations for all six programs', () => {
-  assert.equal(catalog.events.length,6);
-  assert.equal(catalog.events.flatMap(e=>e.sessions).length,18);
+test('Public calendar has the published dates, prices, venues and translations for all eleven programs', () => {
+  assert.equal(catalog.events.length,11);
+  assert.equal(catalog.events.flatMap(e=>e.sessions).length,34);
   for(const e of catalog.events){
     const source = content.programs.find(p=>p.slug===e.slug);
     assert.ok(source?.price.includes(e.price),e.slug);
@@ -32,13 +32,23 @@ test('Public calendar has the published dates, prices, venues and translations f
 
 test('KST registration expires without hiding the schedule. Completed events have no future sessions.',()=>{
   const states=stamp=>Array.from(catalog.events,(_,i)=>eventState(i,stamp));
-  assert.deepEqual(states('2026-12-15T19:29'),['events','events','events','upcoming','upcoming','upcoming']);
+  assert.deepEqual(states('2026-12-15T19:29').slice(0,6),['events','events','events','upcoming','upcoming','upcoming']);
   assert.equal(eventState(1,'2026-12-15T19:30'),'running');
   assert.equal(eventState(0,'2026-12-16T00:00'),'upcoming');
   assert.equal(eventState(0,'2026-12-16T19:30'),'running');
   assert.equal(eventState(2,'2026-12-20T16:00'),'past');
   assert.equal(eventState(3,'2026-12-20T16:00'),'upcoming');
   assert.ok(states('2027-03-01T00:00').every(s=>s==='past'));
+  const bySlug=(slug,stamp)=>eventState(catalog.events.findIndex(e=>e.slug===slug),stamp);
+  const now='2026-12-28T17:00';
+  for(const slug of ['children-author-2027-01','make-my-book-second-2027','new-year-bookmark-2027','drama-writer-4','walk-and-write-4','duru-writing-8']) assert.equal(bySlug(slug,now),'events',slug);
+  for(const slug of ['duru-writing-7','drama-writer-3']) assert.equal(bySlug(slug,now),'running',slug);
+  assert.equal(bySlug('children-author-2027-01','2027-01-06T10:00'),'running');
+  assert.equal(bySlug('walk-and-write-4','2027-01-16T13:00'),'events');
+  assert.equal(bySlug('walk-and-write-4','2027-01-26T12:00'),'past');
+  assert.equal(bySlug('drama-writer-4','2027-02-02T21:00'),'past');
+  assert.equal(bySlug('duru-writing-8','2027-02-10T21:00'),'running'); // End time is not confirmed; status only.
+  assert.equal(bySlug('duru-writing-8','2027-02-10T23:59'),'past');
 });
 
 test('Per-visit dates survive calendar selection. Series export remaining dates in UTC with UTF-8 folding.',()=>{

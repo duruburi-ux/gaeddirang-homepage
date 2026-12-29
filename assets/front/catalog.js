@@ -154,7 +154,9 @@ const catalog = {
         "ある日、感情がぜんぶ消えてしまった！ 喜びや悲しみ、怒りや怖さを探す冒険を読みながら、子どもも大人もお互いの気持ちを話し合える童話です。",
         "One day, every feeling disappears! A quest to find joy, sadness, anger and fear gives children and grown-ups a way to talk about their own feelings."
       ],
-      "writers": [1],
+      "writers": [
+        1
+      ],
       "slug": "dasom_caught_my_emotion",
       "kind": "book",
       "makers": [
@@ -202,7 +204,9 @@ const catalog = {
         "憂うつの中で過ごした時間と、ふとその外に目を向けた瞬間。ドゥルが憂うつとともに暮らしながら、少しずつ世界に歩み出す日々を綴ります。",
         "Duru writes about living with depression and the small moments when the world beyond it began to come back into view."
       ],
-      "writers": [2],
+      "writers": [
+        2
+      ],
       "slug": "duru_toward_outside_of_depression",
       "kind": "book",
       "makers": [
@@ -820,6 +824,351 @@ const catalog = {
         }
       ],
       "slug": "make-my-book-second-2027",
+      "feeBasis": "full_series"
+    },
+    {
+      "title": [
+        "나도 어린이 작가! 내 첫 책 만들기",
+        "子ども作家！はじめての本づくり",
+        "Young authors · Make your first book"
+      ],
+      "date": [
+        "2027년 1월 6·13·20·27일(수) 10:00–12:00 · 초등 3~6학년 · 책공방",
+        "1月6・13・20・27日（水）10:00–12:00・小学3〜6年生・書店",
+        "6, 13, 20 & 27 Jan 2027 · 10:00–12:00 · Grades 3–6 · Bookshop"
+      ],
+      "price": "135,000",
+      "intro": [
+        "이번 겨울방학, 내 이름이 적힌 첫 번째 책을 만들어 봐요.",
+        "冬休みに、自分の名前が入ったはじめての本を作りましょう。",
+        "Make your first book with your own name on it this winter break."
+      ],
+      "forWhom": [
+        "초등학교 3~6학년 어린이",
+        "小学3〜6年生",
+        "Elementary school grades 3–6"
+      ],
+      "detail": [
+        "이다솜 작가와 책을 읽고 마음을 글과 그림으로 표현합니다. 네 번의 만남으로 완성한 이야기를 개띠랑이 편집·디자인하여 실제 종이책 한 권으로 제작합니다.",
+        "イ・ダソムと本を読み、気持ちを文章と絵で表現します。4回の作品をGaeddirangが編集・デザインし、一冊の紙の本に仕上げます。",
+        "Read with Dasom, express feelings through words and pictures, and bring four sessions of work together. Gaeddirang edits, designs and produces a printed book."
+      ],
+      "host": [
+        "이다솜",
+        "イ・ダソム",
+        "Dasom Lee"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-06",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        },
+        {
+          "date": "2027-01-13",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        },
+        {
+          "date": "2027-01-20",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        },
+        {
+          "date": "2027-01-27",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        }
+      ],
+      "slug": "children-author-2027-01",
+      "feeBasis": "full_series"
+    },
+    {
+      "title": [
+        "새해 첫 책갈피",
+        "新年最初のしおり",
+        "First bookmark of the new year"
+      ],
+      "date": [
+        "2027년 1월 10일(일) 14:00 시작 · 책공방",
+        "1月10日（日）14:00開始・書店",
+        "10 Jan 2027 · Starts 14:00 · Bookshop"
+      ],
+      "price": "10,000",
+      "intro": [
+        "새해에 곁에 두고 싶은 책 한 권으로 올해도 잊고 싶지 않은 마음을 나눕니다.",
+        "新年もそばに置きたい一冊を通して、大切にしたい気持ちを分かち合います。",
+        "Bring a book you want beside you in the new year and share what you want to remember."
+      ],
+      "forWhom": [
+        "책을 매개로 새해의 마음을 천천히 돌아보고 싶은 분",
+        "本を通して新年の気持ちをゆっくり振り返りたい方",
+        "Anyone who wants to reflect on the new year through a book."
+      ],
+      "detail": [
+        "책 속 기억에 남는 문장과 장면에서 출발해 올해도 잊고 싶지 않은 것을 이야기합니다. 거창한 목표보다 소중한 마음부터 살펴봐요.",
+        "本の心に残った言葉や場面から、今年も忘れたくないことを話しましょう。",
+        "Start from a passage or scene that stayed with you and talk about what you want to carry into the year."
+      ],
+      "host": [
+        "두루",
+        "ドゥル",
+        "Duru"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-10",
+          "start": "14:00",
+          "end": "",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        }
+      ],
+      "slug": "new-year-bookmark-2027",
+      "feeBasis": "per_visit"
+    },
+    {
+      "title": [
+        "나도 드라마 작가 4기",
+        "ドラマ脚本を書く・第4期",
+        "Writing for the screen · Group 4"
+      ],
+      "date": [
+        "2027년 1월 12·19·26일, 2월 2일(화) 19:30–21:00 · 첫 세 번 온라인, 마지막 책공방",
+        "1月12・19・26日、2月2日（火）19:30–21:00・最初の3回オンライン、最終回書店",
+        "12, 19, 26 Jan & 2 Feb 2027 · 19:30–21:00 · Three online meetings, final at bookshop"
+      ],
+      "price": "80,000",
+      "intro": [
+        "일상의 한 장면을 대본으로 쓰고 나만의 1분 드라마로 만들어 봅니다.",
+        "日常のひとこまを脚本にして、1分のドラマに仕上げます。",
+        "Turn a moment from everyday life into a script and a one-minute drama."
+      ],
+      "forWhom": [
+        "일상의 이야기를 대사와 영상으로 표현하고 싶은 분",
+        "日々の物語をせりふや映像で表現したい方",
+        "Anyone interested in telling a personal story through dialogue and video."
+      ],
+      "detail": [
+        "이다솜 작가와 대본을 쓰고 AI를 활용해 이미지와 영상을 구현합니다. 마지막 회차에는 완성한 1분 드라마를 함께 감상합니다.",
+        "イ・ダソムと脚本を作り、AIを使って画像と映像にします。最後に1分の作品を見合います。",
+        "Write a script with Dasom, use AI to bring it to images and video, and watch the finished one-minute dramas together."
+      ],
+      "host": [
+        "이다솜",
+        "イ・ダソム",
+        "Dasom Lee"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-12",
+          "start": "19:30",
+          "end": "21:00",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-01-19",
+          "start": "19:30",
+          "end": "21:00",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "start": "19:30",
+          "end": "21:00",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-02-02",
+          "start": "19:30",
+          "end": "21:00",
+          "place": [
+            "책공방",
+            "書店",
+            "Bookshop"
+          ]
+        }
+      ],
+      "slug": "drama-writer-4",
+      "feeBasis": "full_series"
+    },
+    {
+      "title": [
+        "같이 걷고 같이 써요 4기",
+        "散歩と文章・第4期",
+        "Walk and write · Group 4"
+      ],
+      "date": [
+        "2027년 1월 16일(토)·21일(목)·26일(화) 10:00–12:00 · 원하는 날짜 하루 선택",
+        "1月16日（土）・21日（木）・26日（火）10:00–12:00・希望日を一日選択",
+        "16, 21 or 26 Jan 2027 · 10:00–12:00 · Choose one date"
+      ],
+      "price": "25,000",
+      "intro": [
+        "겨울 호숫가를 걸으며 작은 자연의 조각과 나의 마음을 발견해요.",
+        "冬の湖畔を歩き、小さな自然のかけらと自分の気持ちを見つけます。",
+        "Discover small details of nature and your own feelings on a winter walk."
+      ],
+      "forWhom": [
+        "산책과 글쓰기를 함께 즐기고 싶은 분",
+        "散歩と文章を一緒に楽しみたい方",
+        "Anyone who enjoys walking and writing."
+      ],
+      "detail": [
+        "숲해설가 이다솜과 동탄호수공원을 걸으며 눈에 들어온 풍경을 살피고 사진과 글로 남깁니다. 세 날짜 중 하루만 선택하세요.",
+        "森のガイド、イ・ダソムと東灘湖公園を歩き、風景を写真と文章に残します。3日から一日選んでください。",
+        "Walk with forest guide Dasom Lee in Dongtan Lake Park, noticing the landscape and capturing it in photos and words. Choose one date."
+      ],
+      "host": [
+        "이다솜 · 숲해설가",
+        "イ・ダソム（森のガイド）",
+        "Dasom Lee · Forest guide"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-16",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "동탄호수공원",
+            "東灘湖公園",
+            "Dongtan Lake Park"
+          ]
+        },
+        {
+          "date": "2027-01-21",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "동탄호수공원",
+            "東灘湖公園",
+            "Dongtan Lake Park"
+          ]
+        },
+        {
+          "date": "2027-01-26",
+          "start": "10:00",
+          "end": "12:00",
+          "place": [
+            "동탄호수공원",
+            "東灘湖公園",
+            "Dongtan Lake Park"
+          ]
+        }
+      ],
+      "slug": "walk-and-write-4",
+      "feeBasis": "per_visit"
+    },
+    {
+      "title": [
+        "온라인 두루쓰기 8기",
+        "ドゥルと書く会・第8期",
+        "Online Duru Writing · Group 8"
+      ],
+      "date": [
+        "2027년 1월 20·27일, 2월 3·10일(수) 19:30 시작 · 전 회차 온라인 · 회당 90~120분(예약 안내)",
+        "1月20・27日、2月3・10日（水）19:30開始・全4回オンライン・各90〜120分（予約案内）",
+        "20, 27 Jan & 3, 10 Feb 2027 · Starts 19:30 · All online · 90–120 min per session (booking info)"
+      ],
+      "price": "40,000",
+      "intro": [
+        "매일의 질문을 따라 내 마음과 일상을 기록하고 함께 읽고 씁니다.",
+        "日々の問いに沿って心と日常を記録し、一緒に読み書きします。",
+        "Follow daily prompts to record your feelings and everyday life, and write alongside others."
+      ],
+      "forWhom": [
+        "글쓰기가 처음인 분과 다시 쓰기 시작하고 싶은 분",
+        "初めて書く方、また書き始めたい方",
+        "Beginners and anyone who wants to start writing again."
+      ],
+      "detail": [
+        "매일 건네는 질문을 따라 내 이야기를 기록합니다. 네 번의 온라인 모임에서 서로의 이야기를 읽고 나눕니다.",
+        "毎日の問いをきっかけに自分の物語を記録し、4回のオンライン会で読み合います。",
+        "Record your own stories through daily questions and share what you write across four online meetings."
+      ],
+      "host": [
+        "두루",
+        "ドゥル",
+        "Duru"
+      ],
+      "sessions": [
+        {
+          "date": "2027-01-20",
+          "start": "19:30",
+          "end": "",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-01-27",
+          "start": "19:30",
+          "end": "",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-02-03",
+          "start": "19:30",
+          "end": "",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        },
+        {
+          "date": "2027-02-10",
+          "start": "19:30",
+          "end": "",
+          "place": [
+            "온라인",
+            "オンライン",
+            "Online"
+          ]
+        }
+      ],
+      "slug": "duru-writing-8",
       "feeBasis": "full_series"
     }
   ],

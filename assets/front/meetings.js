@@ -1,10 +1,15 @@
 // All day/time comparisons use Seoul time, including on phones at overseas fairs.
 const seoulStamp=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,16)
 const seoulDay=()=>seoulStamp().slice(0,10)
+function shopHours(long=false,day=seoulDay()){
+ const next=day>='2027-01-01'
+ const regular=next?l('화–토 13:00–20:00 · 일 11:00–18:00','火〜土 13:00–20:00・日 11:00–18:00','Tue–Sat 13:00–20:00 · Sun 11:00–18:00'):l('화–일 13:00–20:00','火〜日 13:00–20:00','Tue–Sun 13:00–20:00')
+ return regular+(long?l(' · 월요일 휴무','・月曜定休',' · Closed Mondays'):'')
+}
 const eventTabs=['events','upcoming','running','past']
 const calendarLabel=()=>l('모임 달력','カレンダー','Calendar')
 const eventTabName=id=>({
- events:l('신청 가능','受付中','Open'),upcoming:l('예정','開催予定','Upcoming'),
+ events:l('모집 안내','募集案内','Booking info'),upcoming:l('예정','開催予定','Upcoming'),
  running:l('진행 중','開催中','Ongoing'),past:l('지난 프로그램','過去の会','Past')
 })[id]
 const programSource=i=>GaeddirangContent.programs.find(p=>p.slug===catalog.events[i].slug)
@@ -25,8 +30,11 @@ function eventState(i,now=seoulStamp()){
  if(!next)return 'past'
  const started=now>=e.sessions[0].date+'T'+e.sessions[0].start
  if(started&&(e.feeBasis==='full_series'||now>=e.sessions.at(-1).date+'T'+e.sessions.at(-1).start))return 'running'
- // A published session or a booking link alone does not prove open registration.
- if(p?.is_open && p.registration_verified_on<=now.slice(0,10)&&p.registration_verified_until>=now.slice(0,10))return 'events'
+ // A published invitation is distinct from freshly verified availability.
+ const day=now.slice(0,10)
+ if(p?.is_open!==true||p.schedule_needs_confirmation||p.registration_end&&p.registration_end<day||p.registration_start&&p.registration_start>day)return 'upcoming'
+ if(p.registration_verified_on<=day&&p.registration_verified_until>=day)return 'events'
+ if(p.recruitment_announced_on&&p.recruitment_announced_on<=day)return 'events'
  return 'upcoming'
 }
 function orderedEvents(state){
@@ -41,9 +49,8 @@ const feeText=i=>{
  return (e.feeBasis==='full_series'?l(n+'회 전체', '全'+n+'回',n+' sessions'):l('1회','1回','Per visit'))+' · '+money(e)
 }
 function frontMeetings(){
- const order=['events','upcoming','running'].flatMap(orderedEvents)
  const headline=l('책공방 모임','工房の集まり','Events')
- const rows=order.slice(0,3).map(i=>{
+ const row=i=>{
   const e=catalog.events[i],s=nextSession(i),dow=new Date(s.date+'T00:00:00Z').getUTCDay()
   const day=l('일월화수목금토'[dow],'日月火水木金土'[dow],['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dow])
   const shortPlace=txt(s.place)
@@ -52,11 +59,17 @@ function frontMeetings(){
   return buttons('event'+i,`<time datetime="${s.date}">${start} <i>${day}</i></time>
    <b>${txt(e.title)}<small>${s.start} · ${shortPlace} · ${price}</small></b>
    <span>${eventTabName(eventState(i))}<i>›</i></span>`,'eventline')
+ }
+ const groups=['events','running','upcoming'].map(state=>{
+  const ids=orderedEvents(state)
+  if(!ids.length)return ''
+  const note=state==='events'?'<p class="eventGroupNote">'+l('현재 예약 가능 여부는 네이버에서 확인해 주세요.','受付状況はNAVER予約でご確認ください。','Check current availability on Naver.')+'</p>':''
+  return `<div class="eventGroup" data-event-group="${state}"><h3>${eventTabName(state)} <span>${ids.length}</span></h3>${note}${ids.map(row).join('')}</div>`
  }).join('')
  return `<section class="ourdates">
   <div class="sectionhead"><h2>${icontext('cal',headline)}</h2>
    <div class="agendaLinks">${buttons('calendar',l('달력 보기','カレンダー','Calendar'),'calLink')}${buttons('events',l('전체 일정','一覧','All events')+' →')}</div></div>
-  ${rows||buttons('past',l('새 일정이 정해지면 여기에 알려드릴게요. 지난 프로그램 보기 →','新しい日程は決まり次第お知らせします。過去の会を見る →','More dates to come. Browse past events →'),'emptyEvents')}
+  ${groups||buttons('past',l('새 일정이 정해지면 여기에 알려드릴게요. 지난 프로그램 보기 →','新しい日程は決まり次第お知らせします。過去の会を見る →','More dates to come. Browse past events →'),'emptyEvents')}
  </section>`
 }
 function eventsList(act){
@@ -69,8 +82,8 @@ function eventsList(act){
    <b>${feeText(i)}</b></div><i aria-hidden="true">›</i>`,'eventitem')
  }).join('')
  const previous=act==='past'?catalog.past.map((t,i)=>`<p class="old">${txt(t)}${i===0?l(' · 12월 6일·9일',' · 12月6日・9日',' · 6 & 9 Dec'):''}${lang?'<small lang="ko">'+t[0]+'</small>':''}</p>`).join(''):''
- const none=l('현재 신청이 확인된 모임이 없어요.','現在、受付を確認できた会はありません。','No events are currently confirmed open.')
- const notice=act==='events'?l('추가 신청은 책공방 인스타그램으로 문의해 주세요. 잔여석은 네이버 예약에서 확인할 수 있어요.','追加のお申し込みは書店のInstagramへ。空席はNAVER予約でご確認ください。','Check Naver for seats or message the bookshop on Instagram about joining.'):
+ const none=l('현재 모집 안내 중인 모임이 없어요.','現在、受付を確認できた会はありません。','No events are currently confirmed open.')
+ const notice=act==='events'?l('모집 안내가 게시된 모임입니다. 현재 접수 가능 여부와 잔여석은 각 네이버 예약에서 확인해 주세요.','募集案内中の集まりです。受付状況・空席はNAVER予約でご確認ください。','These programmes have been announced. Check Naver for current booking status and seats.'):
   act==='upcoming'?l('일정이 정해진 모임이에요. 접수 여부는 각 모임의 네이버 예약에서 확인해 주세요.','日程が決まっている会です。受付状況は各会のNAVER予約でご確認ください。','Dates are confirmed. Check Naver for current availability.'):
   act==='running'?l('이미 시작한 모임이에요. 회차별 안내를 확인해 주세요.','すでに始まった会です。各回のご案内をご覧ください。','These events have started. See each listing for details.'):''
  return `<div class="scheduleTools"><b>${l('한국 시간','韓国時間','Korea time')} · KST</b>${go('calendar',icontext('cal',calendarLabel()),'calLink')}</div>
@@ -88,10 +101,12 @@ function eventDetail(i){
  const pickOne=e.feeBasis==='per_visit'&&e.sessions.length>1
  const pickedStarted=e.feeBasis==='per_visit'&&next&&next.date+'T'+next.start<=seoulStamp()
  const pickedEnded=pickedStarted&&sessionEnd(next)<=seoulStamp()
- const allowLate=ongoing&&p?.late_join===true&&e.feeBasis==='full_series'&&e.sessions.some(s=>s.date+'T'+s.start>seoulStamp())
+ const allowLate=ongoing&&p?.late_join===true&&p.registration_verified_until>=seoulDay()&&e.feeBasis==='full_series'&&e.sessions.some(s=>s.date+'T'+s.start>seoulStamp())
  const dates=pickOne&&!last?'<div class="dayChoice"><b>'+l('참여할 날짜','参加日','Choose a date')+'</b>'+
    e.sessions.map(s=>'<button class="key '+(s===next?'green':'')+'" type="button" data-act="pickDay:'+s.date+'" aria-pressed="'+(s===next)+'" '+(s.date+'T'+s.start<=seoulStamp()?'disabled':'')+'>'+dateShort(s.date)+'</button>').join('')+'</div>':''
- let href=p?.apply_url
+ const day=seoulDay()
+ const closed=p?.is_open!==true||p?.schedule_needs_confirmation||p?.registration_end&&p.registration_end<day||p?.registration_start&&p.registration_start>day
+ let href=closed?'':p?.apply_url
  if(e.feeBasis==='per_visit'&&next&&href)href=href.replace(/startDate=[\d-]+/,'startDate='+next.date)
  if(pickedStarted||(ongoing&&!allowLate))href=''
  const dayRows=e.sessions.map((s,n)=>`<li class="${sessionEnd(s)<=seoulStamp()?'finished':''}">
@@ -103,13 +118,14 @@ function eventDetail(i){
   pickedStarted&&!ongoing?l('선택한 회차가 시작됐어요. 다른 날짜를 선택해 주세요.','選んだ回は始まりました。別の日を選んでください。','This session has started. Select another date.'):
   allowLate?l('진행 중인 모임입니다. 중간 참여가 가능한지 책공방에 먼저 문의해 주세요.','開催中です。途中参加できるか書店にお問い合わせください。','This series has started. Ask the bookshop whether you can still join.'):
   ongoing?l('이미 시작한 모임입니다.','すでに始まった会です。','This event has already started.'):
-  current?l('추가 신청은 책공방에 DM으로 문의해 주세요. 잔여석은 네이버 예약에서 확인해 주세요.','追加のお申し込みは書店のInstagramへ。空席はNAVER予約でご確認ください。','Message the shop about joining. Check Naver for seats.'):
+  current?l('모집 안내가 게시된 모임입니다. 현재 신청 가능 여부와 잔여석은 네이버 예약에서 확인해 주세요.','募集案内中の集まりです。受付状況・空席はNAVER予約でご確認ください。','Check Naver for current booking status and availability.'):
   l('일정이 확정된 모임입니다. 현재 접수 여부는 네이버 예약에서 확인해 주세요.','日程は確定しています。受付状況はNAVER予約でご確認ください。','The dates are confirmed. Check Naver for availability.')
  const call=last?'':`<div class="subgroup actionsForEvent">
    ${href?external(href,allowLate?l('네이버 상세 안내 · 한국어','NAVER詳細・韓国語','Naver details · Korean'):bookingLabel(),'key green reserve'):''}
    ${external(catalog.visit.dm,dmLabel(),'key ask')}
  </div>`
- const how=i===0?`<blockquote>“${txt(prompts[0])}”</blockquote>
+ const isDuru=e.slug==='duru-writing-7'||e.slug==='duru-writing-8'
+ const how=e.slug==='duru-writing-7'?`<blockquote>“${txt(prompts[0])}”</blockquote>
    <p>${txt(e.detail)}</p>${writingSteps()}
    <p>${l('숙제도, 첨삭도, 원고 공개도 모두 선택이에요.','宿題、添削、作品の共有はすべて自由です。','Homework, feedback and sharing are optional.')}</p>`:'<p>'+txt(e.detail)+'</p>'
  const location=e.sessions.some(s=>s.place[0]==='책공방')?go('visit',icontext('pin',label('visit')),'touch'):''
@@ -124,7 +140,7 @@ function eventDetail(i){
    <h4>${l('일정과 장소','日程と会場','Dates & places')} · KST</h4><ul class="sessionList">${dayRows}</ul>
    ${!last&&!pickedStarted?go('ics',icontext('cal',l('내 캘린더에 저장','予定を保存','Save to calendar'))+' (.ics)','touch saveMeeting'):''}
    <div class="shopInfo">${go('calendar',icontext('cal',calendarLabel()),'touch')}${location}
-   ${i===0?go('write',icontext('pencil',label('write')),'touch'):''}${go('eventList',meetingLabel()+'　›','touch')}</div>
+   ${isDuru?go('write',icontext('pencil',label('write')),'touch'):''}${go('eventList',meetingLabel()+'　›','touch')}</div>
  </article>`
 }
 
