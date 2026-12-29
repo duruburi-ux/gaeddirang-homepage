@@ -161,10 +161,9 @@ window.shopTour=(()=>{
     <div class="tourBoard">
      <div class="tourList" role="group" aria-label="${meetingLabel()}">
       ${ids.map(i=>{
-        const e=catalog.events[i],s=next(i),state=eventState(i)
+        const e=catalog.events[i],s=next(i)
         const stamp=i===current?selected().s:s
-        let status=eventTabName(state)
-        if(stamp.date===seoulDay())status=l('오늘','今日','Today')
+        const status=sessionTiming(stamp)
         return `<button type="button" class="sessionRow" data-event="${i}" aria-pressed="${i===current}">
           <time datetime="${stamp.date}">${stamp.date.slice(5).replace('-','.')}<small>${stamp.start}</small></time>
           <span><b>${txt(e.title)}</b><small>${txt(stamp.place)} · ${status}</small></span><i>›</i></button>`
@@ -176,18 +175,20 @@ window.shopTour=(()=>{
  function sessionPanel(){
    const {i,e,n,s,isDuru}=selected()
    return `<article class="tacked">
-    <div class="tourOverline">${l('이번 모임','今回の集まり','Selected meeting')} <span>${eventTabName(eventState(i))}</span></div>
+    <div class="tourOverline">${l('프로그램 전체','プログラム全体','Programme')} <span>${eventTabName(eventState(i))}</span></div>
     <h2>${txt(e.title)}</h2>
     <div class="slots" role="group" aria-label="${l('회차 선택','日程を選ぶ','Choose a session')}">
      ${e.sessions.length>1?e.sessions.map((x,k)=>`<button type="button" data-day="${x.date}" aria-pressed="${k===n}" title="${dateShort(x.date)}">${e.feeBasis==='per_visit'?dateShort(x.date):l((k+1)+'회차','第'+(k+1)+'回','Session '+(k+1))}</button>`).join(''):''}
     </div>
     <div class="sessionTime"><time datetime="${s.date}">${dateShort(s.date)}</time> · ${dateTime(s)} KST · ${txt(s.place)}</div>
+    <p class="sessionFacts"><strong>${sessionTiming(s)}</strong> · ${feeText(i)}</p>
     ${isDuru?`<strong class="tourStep">${writingStepNames()[n]}</strong>`:''}
-    <p class="tourQuestion">${txt(e.intro)}</p><div class="programmeAbout"><h3>${l('함께 하는 일','当日の活動','What we’ll do')}</h3><p>${txt(e.detail)}</p></div>
+    <p class="tourQuestion">${isDuru?txt(duruPrompts[n]):txt(e.intro)}</p><div class="programmeAbout"><h3>${l('함께 하는 일','当日の活動','What we’ll do')}</h3><p>${txt(e.detail)}</p></div>
     <div class="joinOptions">
-     ${action('info',eventState(i)==='events'?l('모임 상세·신청 안내','詳細・参加申込','Programme & booking'):l('모임 상세 안내','集まりの詳細','Programme details')+'　›','key green')}
+     ${isDuru?buttons('write',l('이 질문으로 쓰기','この問いで書く','Write with this prompt'),'key green'):''}
+     ${action('info',eventState(i)==='events'?l('모임 상세·신청 안내','詳細・参加申込','Programme & booking'):l('모임 상세 안내','集まりの詳細','Programme details')+'　›',isDuru?'textLink':'key green')}
     </div>
-    <small>${l('신청 가능 여부와 회차별 안내는 모임 상세에서 확인해 주세요.','受付状況と各回のご案内は詳細でご確認ください。','See programme details for booking information and session dates.')}</small>
+    <small>${eventState(i)==='past'?l('종료된 모임의 기록입니다.','終了した集まりの記録です。','This programme has ended.'):eventState(i)==='running'?l('이미 시작한 모임입니다. 회차 표시는 추가 모집을 뜻하지 않아요.','すでに始まった会です。日程の表示は追加募集の案内ではありません。','This programme has started. Session dates do not indicate open places.'):l('날짜를 선택해도 예약되지 않아요. 접수 여부는 모임 상세에서 확인해 주세요.','日付を選ぶだけでは予約されません。受付状況は詳細でご確認ください。','Selecting a date does not book a place. See programme details for registration information.')}</small>
    </article>`
  }
  function choose(i,day,selector){

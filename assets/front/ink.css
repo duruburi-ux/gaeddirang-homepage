@@ -1,0 +1,79 @@
+/* Paper, pine ink and an oxide red, shared by the public bookshop. */
+:root{
+ --sheet:#fff9ec;--stock:#fbeccf;--rule-ink:#e5cba5;--graphite:#432c1e;
+ --pine:#295b42;--wash:#f1efcf;--oxide:#9b4221;--pencil:#6c4a34;
+ --dark:var(--graphite);--t:var(--graphite);--leaf:var(--pine);
+ --paper:var(--sheet);--light:var(--stock);background:var(--sheet)
+}
+.press,.press header,.press .tourBar{background:var(--sheet);color:var(--graphite)}
+.press header,.press .tourBar{box-shadow:none;border-color:var(--rule-ink)}
+.press header nav :is(a,button),.press:not(.fair) header nav a.playNav{color:var(--graphite);background:transparent}
+.press header nav :is(a,button):hover,.press:not(.fair) header nav a.playNav:hover{color:var(--oxide)}
+.press .lang button[aria-pressed=true],#page .lang button[aria-pressed=true]{background:var(--pine);color:white;box-shadow:none;border-color:var(--pine);border-radius:4px}
+.press .lang button[aria-pressed=false]:hover{background:var(--wash)}
+/* Subdue only the room behind the existing characters. */
+.press .room{border-color:#b5783e;box-shadow:none}
+.press .room::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:#888;mix-blend-mode:saturation;opacity:.06}
+.press .sign{background:var(--sheet);border-color:#7b4b24;box-shadow:inset 0 0 0 5px var(--sheet),inset 0 0 0 6px #e2b571,0 4px 0 #6a4934,0 9px 15px #38231530;border-radius:10px}
+.press .bolts::before,.press .bolts::after{background:#ae8c65;box-shadow:none;border-color:#78583c}
+.press .sign h1{color:#422f24}
+.press .sign h1 em,.press .sign .rubric{color:var(--pine)}
+.press .sign p{color:#543621}
+.press .room .meet span{background:var(--sheet);color:#492811;border-color:#87542d;box-shadow:0 2px 3px #432f1926}
+.press .welcome{background:var(--stock);border-color:var(--rule-ink);color:var(--graphite)}
+.press .welcome .hours{color:var(--pencil);border-color:#c7c1b5}
+.press .welcome .rights{color:var(--pine)}
+#front .door35{background:#39293a;color:var(--sheet);border-radius:5px}
+#front .door35 h2,#front .door35 button{color:#ffda98;border-color:#ab9884}
+.press .playInvite,.press .benchStory,.press .bottomrow>.one-card-link,.press .activityGuide nav .activityItem{background:var(--stock);color:var(--graphite);border-color:var(--rule-ink);box-shadow:none;border-radius:5px}
+.press .playInviteBadge{background:var(--oxide);border-color:var(--oxide);color:white}
+.press .eventGroup h3,.tourBoard .sessionFacts,#page .selectedSession,.tourOverline span{background:var(--wash);border-color:#c9d7d1;color:var(--pine)}
+.press .eventGroup[data-event-group=running] h3{background:#f3e9e3;border-color:#dfc7bc;color:#803d2d}
+.press .eventGroup[data-event-group=upcoming] h3,#page .eventFacts{background:var(--stock);border-color:var(--rule-ink);color:var(--graphite)}
+.press .eventGroupNote,.press .eventGroup .eventline small,.tour .sessionRow small,.tour .tacked small{color:var(--pencil)}
+.press .eventGroup .eventline time,.tour .sessionRow time,.tour .tourOverline,#page .eventitem b{color:var(--oxide)}
+.press .eventGroup .eventline,.tour .sessionRow,.tour .joinOptions{border-color:var(--rule-ink)}
+.press .eventGroup .eventline:hover,.tour .sessionRow:hover,#page .eventitem:hover{background:var(--stock)}
+.tour .tacked,.tour .sessionRow,.tour .tourList{background:var(--sheet);border-color:var(--rule-ink);box-shadow:none}
+.tour .tacked:before{background:#d9cbb5ba}
+.tour .sessionRow[aria-pressed=true]{background:var(--wash);color:var(--pine);box-shadow:inset 3px 0 var(--pine)}
+#page{background:var(--sheet);color:var(--graphite);border:1px solid #b6ad9f;border-radius:10px;box-shadow:0 16px 52px #211d1938}
+#page::backdrop{background:#25242199;backdrop-filter:blur(3px)}
+#page .diahead,#page .savebar,#page .look,#page .copyblock,#page .single .relatedReading{border-color:var(--rule-ink)}
+#page .diahead{border-bottom:1px solid var(--rule-ink)}
+#page .note,#page .showcase,#page .eventdetail blockquote{background:var(--stock);border-color:var(--rule-ink);box-shadow:none}
+#page .note h3,#page .single h3,#page .eventdetail h3,#page .eventitem strong,#page .notes h3,#page .eventFacts strong{color:var(--pine)}
+#page .spec,#page .byline,#page .compact,#page .demo,#page .eventitem small{color:var(--pencil)}
+#page .single .category,#page .eventMeta,#page .note small{color:var(--oxide)}
+#page .single>img{box-shadow:0 4px 10px #342b1f1a}
+.press .tools button,#page .key,#page .copy,#page .close,#page .diahead .back,#page .single .subgroup .key.green,.tour .slots button,.tour .tacked .key{
+ background:var(--sheet);color:var(--pine);border:1px solid #b08958;border-radius:5px;box-shadow:none
+}
+.press .tools .solid,#page .key.green,#page .purchase .key.buy,.tour .slots button[aria-pressed=true],.tour .tacked .key.green{
+ background:var(--pine);color:white;border-color:var(--pine);box-shadow:none
+}
+#page .close:not(.back){color:var(--oxide);border-color:#b79786}
+#page .key:disabled{color:#69655e;background:var(--stock);border-color:#cfc8ba;opacity:1}
+#page .key:not(:disabled):hover,.press .tools button:hover,.tour .slots button:hover{border-color:var(--pine);box-shadow:0 2px 0 #2d4e4826}
+@media(max-width:790px){
+ .press .sign{box-shadow:none;border-radius:0;border-color:#d1a565}
+ .press:not(.fair) header nav a.playNav{background:var(--wash);color:var(--pine)}
+}
+.press .sign,.press .room .meet span{background:#fff3d6}
+.press .welcome{background:#ffebc1}
+.press .tools button,#page .key{border-radius:8px}
+.press .tools button{background:#fff9e9;color:#59351d;border:1.5px solid #936036;box-shadow:0 2px #be8d53}
+.press .tools .solid{background:#285d41;color:#fffaf0;border-color:#224b35;box-shadow:0 2px #193f2c}
+.press .room .meet span{box-shadow:0 2px #996334}
+.press .playInviteBadge{background:#9d4225}
+#front .door35{background:#342838;color:#fff4da}
+#front .door35 h2,#front .door35 button{color:#ffd68c}
+/* Kotatsu quilt beneath the transparent character layer. */
+.press .artists::before{inset:0;pointer-events:none;z-index:1;filter:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800'%3E%3Cpath d='M1026 625Q1065 608 1100 607L1107 617Q1065 626 1025 639Z' fill='%23f7bf7b'/%3E%3Cpath d='M1026 625Q1065 608 1100 607' fill='none' stroke='%23391f13' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.press .artists::after{content:"";position:absolute;pointer-events:none;z-index:-1;left:0;top:65%;width:100%;height:47.5%;background:url("kotatsu.svg") center/100% 100% no-repeat}
+@media(min-width:791px){
+ .press .room .artists,.press:not(.fair) .room .artists{bottom:11%;max-width:740px}
+}
+@media(max-width:790px){
+ .press .room .artists,.press:not(.fair) .room .artists{top:calc(var(--depth)*.515)}
+}

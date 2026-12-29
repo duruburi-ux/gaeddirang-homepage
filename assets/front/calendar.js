@@ -36,7 +36,7 @@ const gdCalendar = (() => {
     const total = event.sessions.length;
     const sequence = event.feeBasis === 'full_series' && total > 1
       ? l(number + '회차', '第' + number + '回', 'Session ' + number) : '';
-    const facts = [sequence, time, txt(session.place)].filter(Boolean).join(' · ');
+    const facts = [sequence, time, txt(session.place), sessionTiming(session)].filter(Boolean).join(' · ');
     return buttons('event' + index,
       '<span><strong>' + escape(txt(event.title)) + '</strong><small>' + escape(facts) +
       '</small></span><i aria-hidden="true">›</i>', 'cal-session');

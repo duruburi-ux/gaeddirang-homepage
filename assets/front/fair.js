@@ -40,9 +40,10 @@ function extras(i){
  const book=catalog.books[i]
  const entries=[l('한국어판','韓国語版','Korean edition')]
  if(book.pages)entries.push(l(book.pages+'쪽',book.pages+'ページ',book.pages+' pages'))
+ if(book.trim)entries.push(book.trim)
  if(book.date)entries.push(book.date)
  if(book.cards)entries.push(l(book.cards+'장',book.cards+'枚',book.cards+' cards'))
- if(book.isbn)entries.push('ISBN '+book.isbn)
+ if(book.isbn)entries.push('<span>ISBN '+book.isbn+'</span>')
  return '<div class="spec">'+entries.join(' · ')+'</div>'
 }
 function toggleSection(fair){

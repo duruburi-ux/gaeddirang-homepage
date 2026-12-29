@@ -83,3 +83,32 @@ test('Entrances and images exist locally. The writing room does not post manuscr
   assert.match(room,/localStorage\.setItem/);
   assert.doesNotMatch(room,/\b(fetch|sendBeacon|XMLHttpRequest|WebSocket|createClient)\b/);
 });
+
+test('Session labels use the selected time, independently of the entire series',()=>{
+ const timing=vm.runInContext('sessionTiming',ctx)
+ ctx.l=(...v)=>v[ctx.lang]
+ const s=catalog.events[0].sessions[1]
+ for(const n of [0,1,2]){
+   ctx.lang=n
+   assert.equal(eventState(0,'2026-12-29T17:30'),'running')
+   assert.equal(timing(s,'2026-12-29T17:30'),['종료된 회차','終了した回','Session ended'][n])
+   assert.equal(timing(s,s.date+'T19:30'),['진행 중인 회차','開催中の回','Session in progress'][n])
+   assert.equal(timing(s,s.date+'T19:29'),['예정 회차','開催予定の回','Upcoming session'][n])
+   assert.equal(timing({...s,end:''},s.date+'T21:01'),['시작 시간 지남','開始時刻を過ぎました','Start time passed'][n])
+ }
+})
+
+test('Korean bibliographic notes exclude unresolved editions and all cards',()=>{
+ const books=catalog.books.filter(b=>b.isbn)
+ assert.equal(books.length,9)
+ assert.equal(new Set(books.map(b=>b.isbn)).size,9)
+ for(const b of books){
+   assert.equal(b.kind,'book')
+   assert.match(b.trim,/^\d+ × \d+ mm$/)
+   assert.ok(b.pages>0)
+   assert.match(b.isbn,/^97[89]\d{10}$/)
+   assert.equal([...b.isbn].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10,0)
+ }
+ for(const slug of ['dasom_caught_my_emotion','duru_someday_want_live_well'])
+   assert.equal(catalog.books.find(b=>b.slug===slug).isbn,undefined)
+})

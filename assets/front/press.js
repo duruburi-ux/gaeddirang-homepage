@@ -19,10 +19,10 @@ function render(){
    `<a href="${tourPath}">${l('책방 둘러보기','本の工房を巡る','Explore')}</a>`,
    `<a class="playNav" href="/play/#${locale}">${l('책방 놀이터','本の遊び場','Playroom')}</a>`
  ].join('')
- const direct=l('오시는 길','アクセス','Directions'), join=l('모임 보기','集まりと予約','Events')
+ const direct=l('오시는 길','アクセス','Directions'), join=l('모임과 일정','集まりの日程','Programmes')
  const artistsTitle=l('세 작가의 캐릭터를 누르면 작가별 책장이 열려요.','三人をタップすると、それぞれの本棚が開きます。','Choose a creator to open their bookshelf.')
  const shopName=isFair?fairName():l('개띠랑 <em>책공방</em>','Gaeddirang <em>本の工房</em>','Gaeddirang <em>Books</em>')
- const headline=isFair?fairPitch():l('책을 읽고, 쓰고, 만드는 작은 문화공간.<br>출판과 책 만들기 교육, 다양한 모임을 엽니다.','本を読み、書き、つくる小さな文化の場。<br>出版、本づくり教育、さまざまな集まりを開きます。','A small cultural space to read, write and make books. Publishing, bookmaking education and gatherings.')
+ const headline=isFair?fairPitch():l('빵을 찾아 떠난 여행은 만화로, 마음은 책과 카드로.<br>동탄에서 함께 읽고 쓰며 책을 만듭니다.','パン屋を巡る旅は漫画に、気持ちは本やカードに。<span class="placeName">トンタンの工房</span>で一緒に読み、書き、本を作ります。','We turn bakery trips into comics and feelings into books and cards. Join us in Dongtan to read, write and make books.')
  const location=l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong, Dongtan · B, 2F, W241')
  const hours=shopHours()
  const closed=closureMessage()
@@ -43,7 +43,7 @@ function render(){
        ${isFair?fairKicker():''}<div class="rubric">${icon('logo')} ${l('동탄호수공원 옆 독립출판사','湖のそばの小さな出版社','An independent press in Korea')}</div>
        <h1>${shopName}</h1>
        <p>${headline}</p>
-       <div class="tools">${isFair?fairTools():''}${isFair?'':buttons('events',icontext('cal',orderedEvents('events').length?l('모임 안내·신청','集まりと予約','Programmes & booking'):join),'solid')}${isFair?'':buttons('visit',icontext('pin',direct),'clear')}</div>
+       <div class="tools">${isFair?fairTools():''}${isFair?'':buttons('events',icontext('cal',join),'solid')}${isFair?'':buttons('visit',icontext('pin',direct),'clear')}</div>
       </div>
     </section>
     <div class="artists" role="group" aria-label="${artistsTitle}">
@@ -76,8 +76,8 @@ function render(){
     <a class="benchLink" href="${workPath}">${l('책과 활동 보기','本と活動を見る','Explore books & activities')}　→</a></div>
     <a href="${workPath}" class="benchStory">
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
-      <div class="benchText"><b>${l('책을 만들고, 교육하고, 사람을 잇습니다.','本をつくり、学び、人をつなぐ。','Making books, learning and connecting people.')}</b>
-      <p>${l('화성·오산 열 학교의 시집, 원주 어린이 문집, 경기상상캠퍼스 숲의 문장들, 대림도서관 계절도감과 영등포 마을이야기. 글쓰기 수업부터 편집·디자인까지 함께합니다.','華城・烏山の十校の詩集、原州の児童文集、京畿想像キャンパスの森の記録、大林図書館の季節の本と永登浦の地域記録。文章講座から編集・デザインまで手がけます。','Poetry from ten schools, classroom anthologies in Wonju, forest writing at Gyeonggi Sangsang Campus, Daerim Library essays and Yeongdeungpo’s local stories. We work from writing education through editing and design.')}</p></div>
+      <div class="benchText"><b>${l('한 사람의 소설부터 한 교실의 문집까지','一人の小説から、クラスの文集まで','From one writer’s stories to a classroom anthology')}</b>
+      <p>${l('작가의 원고를 편집하고 표지와 본문을 디자인합니다. 학교와 도서관에서는 어린이와 시민이 직접 쓴 글과 그림을 모아 한 권의 책으로 엮습니다.','原稿を編集し、表紙と本文をデザインします。学校や図書館では、子どもたちや地域の人が書いた文章や絵を一冊の本にまとめます。','We edit manuscripts and design covers and interiors. At schools and libraries, we bring children’s drawings and local writers’ stories together in print.')}</p></div>
       <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('daerim5-front','감정을 쓰다, 나를 만나다')}</div>
     </a>
 

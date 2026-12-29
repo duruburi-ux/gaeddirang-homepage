@@ -111,3 +111,16 @@ a:focus-visible{outline:3px solid #0073bd;outline-offset:3px}
 .press .eventGroup .eventline{min-height:70px}
 .press .eventGroup .eventline b{overflow-wrap:anywhere}
 @media(max-width:790px){.press .eventGroup .eventline{min-height:62px;grid-template-columns:4.6em minmax(0,1fr) auto}.press .eventGroup .eventline small{font-size:13px}.press .eventGroup .eventline span{font-size:12px}.press .eventGroup h3{font-size:16px}}
+/* Keep the original Korean title visible when browsing related editions abroad. */
+#page .single .relatedReading{width:100%;display:grid;grid-template-columns:43px 1fr auto;gap:12px;align-items:center;margin-top:18px;padding:12px 0;text-align:left;color:#285c46;border-block:1px solid #dcc8a4}
+#page .single .relatedReading img{width:43px;height:56px;object-fit:contain;margin:0;box-shadow:none;filter:none;transform:none}
+#page .relatedReading small,#page .relatedReading b{display:block;line-height:1.5;overflow-wrap:anywhere}
+#page .relatedReading small{font:500 .83rem/1.6 var(--sans)}
+#page .relatedReading b{font:650 1rem/1.5 var(--sans);word-break:keep-all}
+#page .relatedReading i{font:24px/1 var(--sans)}
+#page .spec{line-height:1.65;overflow-wrap:anywhere}
+#page .spec span{display:inline-block;max-width:100%}
+#page .selectedSession,.tourBoard .sessionFacts{font:600 .94rem/1.6 var(--sans);color:#22533e;background:#f1f3e5;padding:10px 12px;border-left:3px solid #42745b;margin-block:14px;overflow-wrap:anywhere}
+.press .eventGroup .eventline>span[aria-hidden]{font:24px/1.2 var(--sans);align-self:center}
+.press .eventGroup .eventline b .eventSummary{display:block;text-align:left}
+.press .sign .placeName{white-space:nowrap}

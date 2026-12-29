@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380">
+ <defs>
+  <pattern id="check" width="88" height="82" patternUnits="userSpaceOnUse" patternTransform="rotate(7)">
+   <rect width="88" height="82" fill="#da7446"/>
+   <path stroke="#ffda96" opacity=".53" stroke-width="34" d="M20 0v82M0 20h88"/>
+   <path stroke="#a5482a" opacity=".5" stroke-width="4" d="M65 0v82M0 64h88"/>
+  </pattern>
+  <path id="lap" d="M132 42Q74 69 71 130C33 165 38 208 83 219Q104 259 193 259Q221 293 306 285Q351 331 452 318C504 363 610 363 664 336Q757 361 832 309Q945 317 984 266Q1083 260 1091 219C1163 205 1160 156 1125 130Q1126 83 1071 58Z"/>
+  <clipPath id="hem"><use href="#lap"/></clipPath>
+ </defs>
+ <use href="#lap" transform="translate(0 14)" fill="#683118" opacity=".38"/>
+ <use href="#lap" fill="url(#check)"/>
+ <g clip-path="url(#hem)">
+  <path fill="#963620" opacity=".38" d="M85 128Q135 262 546 294Q1020 293 1107 124L1044 60H120Z"/>
+  <path fill="#94331c" opacity=".5" d="M72 233Q85 188 155 146Q108 210 111 248M155 274Q251 237 267 179Q259 245 219 277M278 301Q369 269 380 215Q371 289 337 315M419 333Q482 300 483 247Q494 305 480 349M636 360Q668 318 637 248Q697 315 695 360M794 331Q810 297 748 233Q843 295 859 326M964 286Q958 238 888 201Q990 225 1010 276M1076 238Q1050 169 1002 159Q1080 166 1127 222"/>
+  <use href="#lap" fill="none" stroke="#ffe3a8" stroke-width="42"/>
+ </g>
+ <g fill="none" stroke="#391f13" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#lap" stroke-width="13"/>
+  <path stroke-width="8" d="M83 219q11-26 36-37m74 77q23-7 36-27m77 53q24-9 36-29m110 62q15-9 22-25m190 43q7-13 1-35m167 8q-4-24-21-33m173-10q-5-19-25-32m132-15q-5-18-29-28"/>
+ </g>
+</svg>

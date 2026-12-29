@@ -15,6 +15,9 @@ const catalog = {
         "What if you planned a trip around bakeries? In this comic travel diary, Gaeddirang follows the bread trail across Korea, from Jeju Island to Gangneung."
       ],
       "slug": "gaeddirang_baekbbang1",
+      "trim": "120 × 165 mm",
+      "pages": 192,
+      "isbn": "9791198016904",
       "kind": "book",
       "makers": [
         0
@@ -38,6 +41,9 @@ const catalog = {
         "What do you say when someone asks how you feel and the words won’t come? Dasom draws and writes about 32 emotions to help you find a word that fits."
       ],
       "slug": "dasom_all_emotions_atlas",
+      "trim": "128 × 190 mm",
+      "pages": 164,
+      "isbn": "9791198016928",
       "kind": "book",
       "makers": [
         1
@@ -61,6 +67,9 @@ const catalog = {
         "At bedtime, anxiety falls into step beside Duru. These essays follow the hours of a sleepless night into the next day."
       ],
       "slug": "duru_anxiety_night_walk",
+      "trim": "117 × 178 mm",
+      "pages": 272,
+      "isbn": "9791198016997",
       "kind": "book",
       "makers": [
         2
@@ -84,6 +93,9 @@ const catalog = {
         "Gaeddirang draws favourite things, Dasom explores feelings and Duru shares private thoughts. Three illustrated accounts show how different an ordinary day can look."
       ],
       "slug": "collective_breadful_day_needed",
+      "trim": "120 × 165 mm",
+      "pages": 164,
+      "isbn": "9791198016980",
       "kind": "book",
       "makers": [
         0,
@@ -109,6 +121,9 @@ const catalog = {
         "In the second year of bakery trips, the focus shifts to the people Gaeddirang meets. From Seoul to Jeju Island, a shared love of bread opens up conversations."
       ],
       "slug": "gaeddirang_baekbbang2",
+      "trim": "120 × 165 mm",
+      "pages": 232,
+      "isbn": "9791198016959",
       "kind": "book",
       "makers": [
         0
@@ -132,6 +147,9 @@ const catalog = {
         "What do we do with anxiety, regret, apathy or jealousy? Dasom asks each of 35 uncomfortable feelings, “How can we live together?”"
       ],
       "slug": "dasom_uncomfortable_is_uncomfortable",
+      "trim": "128 × 190 mm",
+      "pages": 224,
+      "isbn": "9791199271500",
       "kind": "book",
       "makers": [
         1
@@ -208,6 +226,9 @@ const catalog = {
         2
       ],
       "slug": "duru_toward_outside_of_depression",
+      "trim": "117 × 178 mm",
+      "pages": 192,
+      "isbn": "9791198016973",
       "kind": "book",
       "makers": [
         2,
@@ -232,6 +253,9 @@ const catalog = {
         "A first silver hair brings an unexpected companion, the “grey hair fairy.” Three writers find humour in learning to live with grey hair."
       ],
       "slug": "collective_gray_hair_so_what",
+      "trim": "120 × 165 mm",
+      "pages": 84,
+      "isbn": "9791198016935",
       "kind": "book",
       "makers": [
         0,
@@ -257,6 +281,7 @@ const catalog = {
         "Six stories trace the unease hidden in familiar objects and everyday relationships, accompanied by six original pieces of music created by Shin Taerim."
       ],
       "slug": "moongori",
+      "trim": "117 × 180 mm",
       "kind": "book",
       "makers": [],
       "genre": [
