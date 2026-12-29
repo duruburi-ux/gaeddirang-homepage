@@ -122,6 +122,7 @@ const workGallery=(()=>{
  const libraries=()=>[
   {id:'daerim6',year:2026,partner:l('영등포구립 대림도서관 · 기록공작소 6기','大林図書館・記録工房 第6期','Daerim Library · Writing workshop 6'),
    title:'나의 계절도감',ko:true,
+   photos:[['/assets/works/daerim6-cover.png',l('나의 계절도감 · 인쇄본 앞표지 발췌','나의 계절도감・表紙抜粋','나의 계절도감 · front cover excerpt'),figureLabel()]],
    body:l('일곱 작가가 저마다의 봄, 여름, 가을, 겨울을 꺼냈습니다. 대림도서관에서 여덟 번 만나 쓰고 다듬은 글과 이미지를 192쪽의 에세이집으로 엮었습니다.','七人の書き手が、それぞれの春夏秋冬を振り返りました。大林図書館で八回にわたって書き、推敲した文章とイメージを、192ページのエッセイ集にまとめました。','Seven writers revisited the four seasons through their own memories. Over eight meetings at Daerim Library they wrote and revised the essays, collected here with images in a 192-page volume.'),
    status:l('119 × 205 mm · 비매품 · 2026. 12. 17. 출간기념회','119 × 205 mm · 非売品 · 2026年12月17日 出版記念会','119 × 205 mm · Not for sale · Launch gathering: 17 December 2026'),
    links:[['https://www.nl.go.kr/seoji/contents/S80100000000.do?schM=intgr_detail_view_isbn&amp;cipId=230768461%2C&amp;schFld=ea_isbn&amp;isbn=9791199643055&amp;schStr=9791199643055&amp;schType=simple',l('국립중앙도서관 서지 보기','韓国国立中央図書館の書誌情報','National Library of Korea record')]],
@@ -362,7 +363,7 @@ const workGallery=(()=>{
    // Use the full mockup on the shelf, not the partial ISBN thumbnail.
    return ['forest','hojeo','daerim5','heungeop','daerim6','poems'].map(id=>{
      const x=items.find(item=>item.id===id)
-     return {...x,caption:captions[id]||x.partner,art:id==='hojeo'?'hojeo':x.photos?.[0][0],
+     return {...x,caption:captions[id]||x.partner,art:id==='daerim6'?'/assets/works/daerim6-cover.png':id==='hojeo'?'hojeo':x.photos?.[0][0],
        listing:id==='poems'?'내 마음의 날씨 · 아직 자라는 중입니다':x.title}
    })
  }
@@ -406,8 +407,15 @@ const workGallery=(()=>{
  const coverPair=x=>x.id==='forest'
  const displayArt=(x,mode='lazy')=>{
    const image=(key,description='')=>`<img src="${photoPath(key)}" loading="${mode}" decoding="async" alt="${description}">`
-   return coverPair(x)?image('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+image('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology')):image(x.art)
+   if(!['schools','joint','design','more'].includes(x.key)||x.id?.startsWith('wind-'))return image(x.art)
+   const mock=(key,desc='',hidden=false)=>`<span class="book34${key==='hojeo'?' real34':''}"${hidden?' hidden':''}>${key==='hojeo'?image(key):`<span class="edge34">${image(key)}</span><span class="face34">${image(key,desc)}</span>`}</span>`
+   return coverPair(x)?mock('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+mock('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology'),true):mock(x.art)
  }
+ function withSeasons(x,link){
+   if(!coverPair(x))return link
+   return `<div class="seasonBooks"><div class="switch38" role="group" aria-label="${l('숲의 문장들 표지','表紙を選ぶ','Choose a cover')}">${[l('봄','春','Spring'),l('가을','秋','Fall')].map((s,n)=>`<button type="button" data-season="${n}" aria-pressed="${!n}">${s}</button>`).join('')}</div>${link}</div>`
+ }
+
  const sourceCoverCount=x=>x.id==='forest'?2:x.id==='daerim5'?1:0
  const caseExhibition=x=>{
    const count=sourceCoverCount(x)
@@ -420,8 +428,8 @@ const workGallery=(()=>{
    const name=`<strong${x.ko||x.id==='poems'?' lang="ko"':''}>${x.listing||x.title}</strong>`
    const line=`<small>${x.year!=null?x.year+' · ':''}${x.caption}</small>`
    const art=x.art?`<span class="workArt${coverPair(x)?' coverPair':''}">${displayArt(x)}</span>`:''
-   return `<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
-      <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`
+   return withSeasons(x,`<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
+      <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`)
  }
  const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
  // Selected projects show real outcomes rather than a list of programme names.
@@ -438,12 +446,12 @@ const workGallery=(()=>{
        <h2 id="showroom-title">${l('함께 만든 책과 프로젝트','一緒につくった本とプロジェクト','Books and projects we’ve made')}</h2></div>
        <p>${l('작가의 원고, 어린이의 그림, 시민의 기록. 실제로 완성한 책과 제작 이야기를 만나보세요.','作家の原稿、子どもの絵、市民の記録。完成した本と、その制作の物語をご覧ください。','Manuscripts, children’s drawings and community stories. Explore the finished books and the work behind them.')}</p>
      </div>
-     <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
+     <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
        <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager')}</span>
        <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
          <span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
          <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
-       </span></a>`).join('')}</div></section>`
+       </span></a>`)).join('')}</div></section>`
  }
  function activityAreas(){
    return [
@@ -545,5 +553,5 @@ const workGallery=(()=>{
    </div>`
  }
 
- return {render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
+ return {binding:(art,alt="")=>displayArt({art,key:"design"}).replaceAll("<span","<i").replaceAll("</span>","</i>").replace('class="book34','role="img" aria-label="'+alt+'" class="book34'),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
 })()

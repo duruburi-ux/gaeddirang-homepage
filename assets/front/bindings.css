@@ -1,0 +1,21 @@
+.book34{display:block;position:relative;height:100%;aspect-ratio:.67;flex:none;isolation:isolate}
+.book34:before{content:'';position:absolute;inset:92% 6% -1% -24%;background:linear-gradient(95deg,#3b210b21,#3a241587 60%,#47250547);filter:blur(5px);border-radius:60%;transform:skewX(40deg)}
+.face34,.edge34{display:block;position:absolute;inset:0 0 0 6%;clip-path:polygon(0 0,100% 4%,100% 96%,0 100%);transform:none;background:#f2eddf}
+.edge34{inset:0 93% 0 0;clip-path:polygon(0 1%,100% 0,100% 100%,0 99%)}
+#front .book34 img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:fill;box-shadow:none;transform:none;border:0;border-radius:0;padding:0}
+#front .book34 .edge34 img,#page .book34 .edge34 img{object-fit:cover;object-position:left;filter:brightness(.8)}
+.face34:after,.edge34:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#41271642,transparent 2%,#fff4 3%,#21120016 4%,transparent 6%,transparent 97%,#20120612)}
+#front .real34 img,#page .real34 img{position:absolute;width:144.5%;height:117.3%;left:-24.5%;top:-9.7%;clip-path:polygon(17.1% 8.9%,21.5% 8.3%,86.15% 12.4%,86% 89.2%,21.5% 93.6%,16.9% 92.8%)}
+.face34{container-type:inline-size}
+@supports (width:1cqw){
+#front .book34 .face34 img,#page .book34 .face34 img{transform-origin:left center;transform:perspective(500cqw) rotateY(22deg) scaleX(1.176)}
+}
+
+#front .book34 img{filter:none;transition:none}
+#front .benchBooks{gap:7%;padding:12px}
+#front .benchBooks .book34{width:26%;max-width:135px;height:auto}
+#front .benchBooks .book34 img{position:static;margin:0}
+#front .benchBooks .real34 img{position:absolute}
+#front .realbooks .volume{width:21%;display:grid;place-items:center}
+#front .realbooks .book34{height:auto;width:94%;max-width:140px}
+#front .jacket .book34{height:96%;width:auto;max-width:100%}

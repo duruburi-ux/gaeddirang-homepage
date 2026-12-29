@@ -103,7 +103,7 @@ document.addEventListener('click',ev=>{
  }
  if(a==='eventList')return openView(preferredTab())
  if(a==='returnShelf')return openView(shelf)
- const sameTabs=page.open&&((caseIds.slice(1).includes(a)&&caseIds.slice(1).includes(activeView))||(isList(a)&&isList(activeView))||(eventTabs.includes(activeView)&&eventTabs.includes(a)))
+ const sameTabs=page.open&&((caseIds.slice(1,4).includes(a)&&caseIds.slice(1,4).includes(activeView))||(isList(a)&&isList(activeView))||(eventTabs.includes(activeView)&&eventTabs.includes(a)))
  openView(a,{replace:sameTabs,focus:sameTabs?a:null})
 })
 page.addEventListener('click',e=>{

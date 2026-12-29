@@ -485,3 +485,11 @@
  .galleryView .activityGuide{margin-bottom:38px}
  .galleryView .activityGuide nav .activityItem b{font-size:16px}
 }
+#front :is(.showroomPhoto,.workArt):has(.book34){aspect-ratio:4/5;grid-template-columns:100%;grid-template-rows:100%;padding:0;background:radial-gradient(ellipse,#faf6ee,#eee8de)}
+#front .galleryView .book34{height:auto;width:59%}
+#front .book34[hidden]{display:none}
+#front .book34 img{filter:none;transition:none}
+#front .seasonBooks{min-width:0;display:flex;flex-direction:column}
+#front .switch38{display:flex;gap:6px;order:2;margin-top:10px;flex-wrap:wrap}
+#front .switch38 button{font:600 .91rem/1.3 var(--sans);min-height:40px;min-width:44px;padding:6px 10px;border-radius:5px;border:1px solid #b9b2a5;color:#19573f;background:#fffaf4}
+#front .switch38 button[aria-pressed=true]{background:#20553e;color:white;border-color:#20553e}

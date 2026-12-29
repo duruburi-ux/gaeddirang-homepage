@@ -199,6 +199,13 @@ window.shopTour=(()=>{
    $('.tourList').scrollLeft=left
  }
  front.addEventListener('click',e=>{
+   const season=e.target.closest('[data-season]')
+   if(season){
+     const wrap=season.closest('.seasonBooks')
+     wrap.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(b===season)))
+     wrap.querySelectorAll('.book34').forEach((b,i)=>b.hidden=i!==Number(season.dataset.season))
+     return
+   }
    const link=e.target.closest('a[data-work],a[data-works],.workReturn')
    if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
      if(link.dataset.work)returnToWork={id:link.dataset.work,top:link.getBoundingClientRect().top}

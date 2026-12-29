@@ -79,7 +79,7 @@ function fairTables(){
    l('여행 만화','旅の漫画','Travel comics'), l('그림 에세이','絵とエッセイ','Illustrated essays'),l('산문집','エッセイ集','Personal essays')
  ]
  const three=catalog.books.slice(0,3).map((book,i)=>`<div class="spot">
-   ${buttons('book'+i,`<span class="jacket"><img alt="" src="${covers[i]}"></span>
+   ${buttons('book'+i,`<span class="jacket">${catalog.books[i].kind==='card'?`<img src="${covers[i]}" alt="">`:workGallery.binding(covers[i],catalog.books[i].title)}</span>
    <strong lang="ko">${book.title}</strong><small>${quick[i]}</small>`,'pick')}
    ${markButton(i,true)}
  </div>`).join('')

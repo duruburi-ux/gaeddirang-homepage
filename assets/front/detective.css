@@ -50,3 +50,29 @@
 @media(max-width:680px){.intro36{display:block}.intro36 summary{padding:9px 0;min-height:44px;cursor:pointer;color:#ffda84}}
 
 #front .door35 img{height:auto}#front .door35{font-family:var(--sans)}#page .case35 .copyblock small{color:#23604a}
+#page[data-mode=office]{width:min(740px,96vw)}
+.office38{margin:12px 0 0;padding:clamp(14px,4vw,34px);color:#fff6d8;background:linear-gradient(115deg,#132744,#27445c);border-radius:9px}
+#page .office38 [hidden]{display:none}
+#page .office38 .intro38 h3{margin:8px 0 20px;font-size:clamp(1.23rem,3vw,1.85rem)}
+.files38,.foot38{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#page .case35 .files38 button{border:0;background:#3c5266;color:#fff9e5;border-radius:6px 6px 0 0;padding:10px 16px}
+#page .case35 .files38 button[aria-pressed=true]{color:#3b2618;background:#fff4d9}
+.paper38{color:#3b2816;background:#fff4d9;padding:clamp(16px,4vw,30px);border-radius:0 6px 6px 6px;box-shadow:0 4px #ccae7b}
+#page .case35 .paper38 h3{margin:0;font-size:1.34rem}
+#page .case35 .paper38 strong{display:block;border-top:1px dashed #b78b5c;padding-top:14px;color:#853616}
+#page .paper38 small,#page .notes38 small{color:#674e38}
+#page .office38 a,#page .notes38 a{display:inline-block;color:#1a5940;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+#page .foot38{margin-top:24px;justify-content:space-between}
+#page .foot38 a{color:#ffdb97}
+.notes38 details{border-bottom:1px solid #ddceb3;padding:6px 2px}
+.notes38 summary{font-weight:700;cursor:pointer;padding:12px 0}
+.notes38 details[open]{padding-bottom:14px}
+#page .notes38 img{width:48px;height:68px;display:inline-block;vertical-align:middle;margin-right:9px;object-fit:contain}
+.notes38 button{margin:4px 8px 4px 0}
+.notes38 textarea{font:inherit;color:#302614;display:block;width:100%;margin:8px 0;padding:10px;background:white;border:1px solid #847358}
+.notes38 small{display:block}
+.quiet38 summary{font-size:.9rem;color:#654a3b}
+.award38{background:#20553f;color:#fff5c7;border:3px double #fbce80;padding:10px;text-align:center}
+#page .intro38{position:relative;padding-right:24%;min-height:94px}
+#page .intro38:after{content:"";position:absolute;right:1%;top:-3px;width:20%;height:88%;border:2px solid #fff3d4;transform:rotate(3deg);background:#242f41 url("/assets/front/detective/case0.webp") 50% 78%/cover no-repeat;box-shadow:2px 3px 4px #0a172a66}
+@media(max-width:540px){#page .intro38{padding-right:0;min-height:0}#page .intro38:after{display:none}}

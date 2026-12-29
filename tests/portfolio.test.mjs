@@ -81,8 +81,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=20261229activities/);
- assert.match(page,/works\.js\?v=20261229activities/);
+ assert.match(page,/gallery\.css\?v=office38/);
+ assert.match(page,/works\.js\?v=office38/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -135,3 +135,22 @@ test('Books and activities introduce three actual activity areas before the cove
   assert.equal((intro.match(/data-activity="/g)||[]).length,3);
  }
 });
+
+test('Standing books on the home shelf and in the commissioned collections, with both seasonal editions',()=>{
+ const shelf=workGallery.binding('/assets/moongori/cover.png','문고리')
+ assert.match(shelf,/class="edge34"/)
+ assert.match(shelf,/class="face34"/)
+ for(let lang=0;lang<3;lang++){
+   ctx.lang=lang
+   const main=index('all')
+   assert.equal((main.match(/class="book34(?: real34)?"/g)||[]).length,5)
+   assert.match(main,/data-season="1"/)
+   assert.match(main,/class="book34 real34"/)
+   for(const tab of ['design','schools']){
+     const page=index(tab)
+     assert.match(page,/daerim6-cover\.png/)
+     assert.match(page,/heungeop\.webp/)
+     assert.match(page,/forest-autumn-cover\.webp/)
+   }
+ }
+})
