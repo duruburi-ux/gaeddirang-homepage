@@ -98,13 +98,33 @@ function creatorDirectory(){
 function pastFairList(){
  const seoul=['서울국제도서전','ソウル国際図書展','Seoul International Book Fair']
  const cities=[
- ['서울','ソウル','Seoul'],['전주','全州','Jeonju'],['대구','大邱','Daegu'],['부산','釜山','Busan'],['평택','平沢','Pyeongtaek'],['수원','水原','Suwon'],['동탄','東灘','Dongtan'],['목포','木浦','Mokpo'],['일산','一山','Ilsan'],['제주','済州','Jeju']]
+ ['서울','ソウル','Seoul'],['전주','全州','Jeonju'],['대구','大邱','Daegu'],['부산','釜山','Busan'],['평택','平沢','Pyeongtaek'],['수원','水原','Suwon'],['동탄','東灘','Dongtan'],['목포','木浦','Mokpo'],['일산','一山','Ilsan'],['제주','済州','Jeju'],['군산','群山','Gunsan']]
+ const chaek=['책쾌','チェックェ','Chaekkwae']
+ const amado=['아마도마켓','アマドマーケット','Amado Market']
  const years=[
- [2025,[[6,0,seoul],[6,1,'책쾌']]],
- [2024,[[11,2,'아마도마켓'],[7,1,'책쾌'],[6,0,seoul]]],
- [2023,[[12,3,'마우스 북페어'],[11,4,'미니미'],[10,2,'아마도마켓'],[10,5,'북키즈콘'],[10,6,'아나바다마켓'],[9,7,'문학박람회'],[9,8,'독서대전'],[7,1,'책쾌'],[4,9,'책운동회']]]]
- return `<div class="fairs48"><p>${l('제주 책운동회부터 서울국제도서전까지, 개띠랑이 책을 들고 독자들을 만난 자리예요.','済州の「책운동회」からソウル国際図書展まで、本を手に読者の皆さんと出会った会場を振り返ります。','From 책운동회 in Jeju to the Seoul International Book Fair, here’s where we’ve met readers across Korea.')}</p>
- ${years.map(([year,entries])=>`<section><h3>${year}</h3><ul>${entries.map(([m,c,t])=>`<li><time datetime="${year}-${String(m).padStart(2,'0')}">${new Intl.DateTimeFormat(languages[lang],{month:'short',timeZone:'UTC'}).format(Date.UTC(year,m-1,1))}</time><strong ${typeof t==='string'?'lang="ko"':''}>${typeof t==='string'?t:txt(t)}</strong><span>${txt(cities[c])}</span></li>`).join('')}</ul></section>`).join('')}
+ [2026,[
+  [12,5,['쪽지 아트북마켓','チョクチ・<wbr>アートブックマーケット','JJOKJI Art Book Market']],
+  [5,0,['관악책빵축제','冠岳 本とパンの祭り','Gwanak Book & Bread Festival']],
+  [5,5,['경기상상캠퍼스 그루버 마켓','京畿想像キャンパス<wbr>グルーバーマーケット','Groover Market at Gyeonggi Sangsang Campus']]]],
+ [2025,[[8,10,['군산북페어','群山ブックフェア','Gunsan Book Fair']],[6,0,seoul],[6,1,chaek]]],
+ [2024,[[11,2,amado],[7,1,chaek],[6,0,seoul]]],
+ [2023,[
+  [12,3,['마우스 북페어','マウス・ブックフェア','Mouse Book Fair']],
+  [11,4,['미니미','ミニミ','Minimi']],
+  [10,2,amado],[10,5,['북키즈콘','ブックキッズコン','Book Kids Con']],
+  [10,6,['아나바다마켓','アナバダマーケット','Anabada Market']],
+  [9,7,['문학박람회','文学博覧会','Literature Expo']],
+  [9,8,['독서대전','読書の祭典','Reading Festival']],
+  [7,1,chaek],[4,9,['책운동회','本の運動会','Book Sports Day']]]]]
+ const formatMonth=new Intl.DateTimeFormat(languages[lang],{month:'short',timeZone:'UTC'})
+ function row(year,[m,c,t]){
+  const date=new Date(Date.UTC(year,m-1,1))
+  const original=lang?`<small lang="ko">${t[0]}</small>`:''
+  return `<li><time datetime="${date.toISOString().slice(0,7)}">${formatMonth.format(date)}</time><div><strong>${txt(t)}</strong>${original}</div><span>${txt(cities[c])}</span></li>`
+ }
+ return `<div class="fairs48"><p>${l('제주 책운동회에서 수원 쪽지 아트북마켓까지, 개띠랑이 책을 들고 독자들을 만난 자리예요.','済州の本の運動会から水原のアートブックマーケットまで、本を手に読者の皆さんと出会った場所です。','From Jeju to Suwon, these are the fairs and markets where we’ve met readers across Korea.')}</p>
+ ${lang?`<p class="translation49">${l('','イベント名には読み方や説明のための訳を含みます。韓国語の原名を併記しています。','Some event names are translated or romanized for clarity. Korean names appear below.')}</p>`:''}
+ ${years.map(([year,entries])=>`<section><h3>${year}</h3><ul>${entries.map(entry=>row(year,entry)).join('')}</ul></section>`).join('')}
  <div class="subgroup">${go('books',label('books'))}${go('contact',l('행사 초청 문의','出展のご相談','Invite us'),'key green')}</div></div>`
 }
 function team(){

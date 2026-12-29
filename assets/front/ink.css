@@ -90,3 +90,8 @@
 #page .fairs48 time{color:var(--oxide);font-weight:700}
 #page .fairs48 li span{color:var(--pencil);font-size:.9em}
 @media(max-width:460px){#page .fairs48 li{grid-template-columns:3em 1fr;row-gap:0}#page .fairs48 li span{grid-column:2}}
+#page .fairs48 li small{display:block;font-size:.91em;color:var(--pencil);margin-top:.2em;word-break:keep-all}
+#page .fairs48 .translation49{font-size:.91em;padding-left:.8em;border-left:3px solid #d7b077}
+#page .fairs48 li div{min-width:0;word-break:normal;text-wrap:pretty}
+#page .fairs48 li strong:lang(ko){word-break:keep-all}
+#page .fairs48 strong:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
