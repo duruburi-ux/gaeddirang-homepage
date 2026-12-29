@@ -35,7 +35,7 @@ function siteFooter(){
  ]
  return `<footer class="imprint">
  <div class="connections">
- ${buttons('calendar',calendarLabel())}<a href="/bookshop/#gallery/${languages[lang]}">${workGallery.worksLabel()}</a>
+ ${buttons('calendar',calendarLabel())}${buttons('pastFairs',pastFairTitle())}<a href="/bookshop/#gallery/${languages[lang]}">${workGallery.worksLabel()}</a>
  ${buttons('visit',label('visit'))}${buttons('contact',label('contact'))}
  <a href="mailto:${contactEmail}">${contactEmail}</a></div>
  <details><summary>${l('온라인 서점 · 프로젝트 · 사업자 정보','オンライン書店・プロジェクト・事業者情報（韓国語）','Shop, projects & business details · Korean')}</summary>
@@ -44,7 +44,7 @@ function siteFooter(){
  경기도 화성시 동탄구 동탄대로5길 21, 라크몽 B동 2층 W241호 · 고객센터 010-3343-0936</p></details>
  <small>© Gaeddirang · Dongtan, Korea</small></footer>`
 }
-const directModes=[...caseIds,'author0','author1','author2','books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
+const directModes=[...caseIds,'pastFairs','author0','author1','author2','books','cards','printed','people','visit','contact','write','calendar',...eventTabs]
 const aliases={library:'books',program:'events',programs:'events',authors:'people',publisher:'people',writing:'write',duru:'write',map:'visit'}
 function saveRoute(){
  if(window.shopTour)return shopTour.saveRoute()

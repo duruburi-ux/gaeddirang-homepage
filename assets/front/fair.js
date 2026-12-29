@@ -126,6 +126,7 @@ function fairContact(){
  ${copyline(l('출판사 인스타그램','出版社のInstagram','Instagram'),'@gaeddirangverse')}
  <div class="subgroup">${buttons('vcf',icontext('mail',l('연락처 저장','連絡先を保存','Save contact')),'key green')}${basketLink('key')}</div>
  ${contactLinks(id,true)}
+ ${creatorDirectory()}
  <div class="shopInfo">${go('visit',icontext('pin',label('visit')),'touch')}${go('people',icontext('paw',label('people')),'touch')}</div>`
 }
 function downloadContact(){

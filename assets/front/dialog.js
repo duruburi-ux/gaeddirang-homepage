@@ -47,7 +47,7 @@ function library(act){
  }
  const items=isAuthor?authorSections(n).map(g=>`<h3 class="creditLabel">${g.label}<span>${g.ids.length}</span></h3>`+g.ids.map(tile).join('')).join(''):ids.map(tile).join('')
  const archive=isAuthor?workGallery.byAuthor(n):''
- return `<div class="filterTools${isAuthor?' bioHead':''}">${basketLink('small')}${strip}</div>${isAuthor?creatorMeetings(n):''}<div class="shelfpage">${items}${archive}</div>
+ return `<div class="filterTools${isAuthor?' bioHead':''}">${basketLink('small')}${strip}</div>${isAuthor?'<div class="directory48">'+profileLink(n)+'</div>'+creatorMeetings(n):''}<div class="shelfpage">${items}${archive}</div>
    <div class="look">${go(isAuthor?'books':'people',icontext(isAuthor?'books':'paw',label(isAuthor?'books':'people')),'touch')}${navToContact()}</div><p class="demo">${langNotice()}</p>`
 }
 // Pair titles by subject. These links do not imply bundled products.
@@ -86,8 +86,30 @@ function bookDetail(num){
     ${buttons('prev','‹','key',l('이전','前へ','Previous'))}${seq.indexOf(num)+1} / ${seq.length}${buttons('next','›','key',l('다음','次へ','Next'))}</div></div>
     <p class="demo">${langNotice()}</p>`
 }
+const pastFairTitle=()=>l('행사·페어 기록','イベント出展記録','Past events & fairs')
+const publicHandles=['gaeddirang','dasom_unnie','from.duru']
+function profileLink(n){
+ const handle=publicHandles[n],name=txt(catalog.people[n].name)
+ return external('https://www.instagram.com/'+handle+'/',`<img src="${faces[n]}" alt=""><span><b>${name}</b><small>@${handle}</small></span><i aria-hidden="true">↗</i>`,'profile48')
+}
+function creatorDirectory(){
+ return `<section class="directory48"><h3>${l('작가별 인스타그램','作家のInstagram','Creators on Instagram')}</h3>${publicHandles.map((_,n)=>profileLink(n)).join('')}<p>${l('메일로 작가에게 전할 이야기는 제목에 작가 이름을 적어 출판사로 보내 주세요.','作家宛のメールは件名に作家名を入れ、出版社までお送りください。','To reach a creator by email, include their name in the subject and write to the publisher.')}</p></section>`
+}
+function pastFairList(){
+ const seoul=['서울국제도서전','ソウル国際図書展','Seoul International Book Fair']
+ const cities=[
+ ['서울','ソウル','Seoul'],['전주','全州','Jeonju'],['대구','大邱','Daegu'],['부산','釜山','Busan'],['평택','平沢','Pyeongtaek'],['수원','水原','Suwon'],['동탄','東灘','Dongtan'],['목포','木浦','Mokpo'],['일산','一山','Ilsan'],['제주','済州','Jeju']]
+ const years=[
+ [2025,[[6,0,seoul],[6,1,'책쾌']]],
+ [2024,[[11,2,'아마도마켓'],[7,1,'책쾌'],[6,0,seoul]]],
+ [2023,[[12,3,'마우스 북페어'],[11,4,'미니미'],[10,2,'아마도마켓'],[10,5,'북키즈콘'],[10,6,'아나바다마켓'],[9,7,'문학박람회'],[9,8,'독서대전'],[7,1,'책쾌'],[4,9,'책운동회']]]]
+ return `<div class="fairs48"><p>${l('제주 책운동회부터 서울국제도서전까지, 개띠랑이 책을 들고 독자들을 만난 자리예요.','済州の「책운동회」からソウル国際図書展まで、本を手に読者の皆さんと出会った会場を振り返ります。','From 책운동회 in Jeju to the Seoul International Book Fair, here’s where we’ve met readers across Korea.')}</p>
+ ${years.map(([year,entries])=>`<section><h3>${year}</h3><ul>${entries.map(([m,c,t])=>`<li><time datetime="${year}-${String(m).padStart(2,'0')}">${new Intl.DateTimeFormat(languages[lang],{month:'short',timeZone:'UTC'}).format(Date.UTC(year,m-1,1))}</time><strong ${typeof t==='string'?'lang="ko"':''}>${typeof t==='string'?t:txt(t)}</strong><span>${txt(cities[c])}</span></li>`).join('')}</ul></section>`).join('')}
+ <div class="subgroup">${go('books',label('books'))}${go('contact',l('행사 초청 문의','出展のご相談','Invite us'),'key green')}</div></div>`
+}
 function team(){
  return `<p class="teamline">${l('개띠랑, 이다솜, 장두루. 세 사람이 동탄호수공원 곁에서 책과 카드를 만들고, 함께 읽고 쓰는 모임을 열어요.','東灘湖公園のそばで、三人で本やカードを作り、読んだり書いたりする会を開いています。','We’re a team of three by Dongtan Lake Park, Korea. We make books and cards and host reading and writing groups.')}</p>
+ ${go('pastFairs',pastFairTitle()+' →','archive48')}
  <div class="teamlist">${catalog.people.map((v,n)=>go('author'+n,`<img src="${faces[n]}" alt=""><div><b>${txt(v.name)}</b><p>${txt(v.desc)}</p><em>${l('책과 카드 보기','作品を見る','See their work')}　›</em></div>`,'person')).join('')}</div>
  <div class="subgroup">${go('books',icontext('books',label('books')))}${navToContact()}</div>`
 }
@@ -169,6 +191,8 @@ function contact(){
    ${copyline(l('출판사 인스타그램','出版社のInstagram','Publisher on Instagram'),'@gaeddirangverse')}
    ${copyline(l('책공방 방문·모임 안내','ご来店・集まりのお問い合わせ','Bookshop visits & events'),'@gaeddirang0bbang')}
    ${contactLinks(id,false)}
+   ${external(publisherIG,l('출판사 인스타그램 열기','出版社のInstagram','Publisher on Instagram')+' ↗','touch')}
+   ${creatorDirectory()}
    <div class="subgroup">${go('visit',icontext('pin',label('visit')))}${go('books',icontext('books',label('books')),'key green')}</div>`
 }
 function show(act){
@@ -177,6 +201,7 @@ function show(act){
  if(isList(act)){shelf=act;title=shelfName(act);ico='books';body=library(act)}
  else if(/^book\d+$/.test(act)){title=label('books');ico='books';body=bookDetail(num)}
  else if(caseIds.includes(act)){title=caseName();ico='books';body=casePage(act)}
+ else if(act==='pastFairs'){title=pastFairTitle();ico='books';body=pastFairList()}
  else if(act==='people'){title=label(act);ico='paw';body=team()}
  else if(eventTabs.includes(act)){title=meetingLabel();ico='cal';body=eventsList(act)}
  else if(act==='calendar'){title=calendarLabel();ico='cal';body=calendarView()+go('eventList',meetingLabel()+'　›','touch')}

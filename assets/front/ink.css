@@ -77,3 +77,16 @@
 @media(max-width:790px){
  .press .room .artists,.press:not(.fair) .room .artists{top:calc(var(--depth)*.515)}
 }
+#page .archive48,#page .profile48{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;background:var(--stock);color:var(--pine);border:0;border-radius:8px;text-decoration:none;text-align:left;width:100%;margin:6px 0}
+#page .profile48 img{width:46px;height:46px;object-fit:contain}
+#page .profile48 small{display:block;color:var(--pencil);font-size:15px;overflow-wrap:anywhere}
+#page .profile48 i{margin-left:auto;font-style:normal}
+#page .profile48:hover,#page .archive48:hover{background:#f9dfad;text-decoration:underline}
+#page .directory48{margin:1em 0}
+#page .directory48 h3,#page .fairs48 h3{color:var(--pine);font-size:1.13em;margin:1.15em 0 .38em}
+#page .directory48 p,#page .fairs48 p{line-height:1.7;color:var(--pencil);margin:10px 0}
+#page .fairs48 ul{padding:0;margin:0;list-style:none;border-top:2px solid var(--pine)}
+#page .fairs48 li{display:grid;grid-template-columns:3em 1fr auto;gap:.4em;align-items:baseline;padding:.7em 0;line-height:1.45;border-bottom:1px solid var(--rule-ink);overflow-wrap:anywhere}
+#page .fairs48 time{color:var(--oxide);font-weight:700}
+#page .fairs48 li span{color:var(--pencil);font-size:.9em}
+@media(max-width:460px){#page .fairs48 li{grid-template-columns:3em 1fr;row-gap:0}#page .fairs48 li span{grid-column:2}}
