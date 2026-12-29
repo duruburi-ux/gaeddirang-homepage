@@ -81,8 +81,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=paper39/);
- assert.match(page,/works\.js\?v=flat42/);
+ assert.match(page,/gallery\.css\?v=browse43/);
+ assert.match(page,/works\.js\?v=browse43/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -195,5 +195,24 @@ test('Home and selected works show front covers without the fair spine',async()=
    const main=index('all')
    assert.equal((main.match(/data-flat/g)||[]).length,5)
    assert.doesNotMatch(main,/edge34/)
+ }
+})
+
+test('The selected works pager follows the four displayed projects in each language',()=>{
+ for(let lang=0;lang<3;lang++){
+   ctx.lang=lang
+   const list=[...index('all').matchAll(/href="(#gallery\/[^"]+)" data-showcase="([^"]+)"/g)]
+   assert.equal(list.length,4)
+   list.forEach(([,href,id],n)=>{
+     const tab=href.split('/')[2]
+     assert.equal(workGallery.select(tab,id),id)
+     const html=workGallery.render(id,true)
+     for(const neighbor of [(n+3)%4,(n+1)%4]){
+       const [,path,key]=list[neighbor]
+       assert.ok(html.includes('href="'+path+'" data-step="'+key+'"'))
+     }
+     assert.equal(html.split('class="toProjects"').length-1,2)
+     assert.match(workGallery.render(id),/workBreadcrumb/)
+   })
  }
 })

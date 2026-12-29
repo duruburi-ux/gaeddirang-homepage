@@ -489,14 +489,17 @@ const workGallery=(()=>{
  }
  const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
  // Selected projects show real outcomes rather than a list of programme names.
- function showroom(){
+ function selectedProjects(){
    const book=ourBooks().find(x=>x.id==='moongori'), cases=institutions();
-   const selection=[
+   return [
     [book,l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
     [cases.find(x=>x.id==='forest'),l('문화기관 · 프로젝트 교육','文化施設・プロジェクト学習','Cultural institution · Project-based education'),l('두 계절 20회, 개인 책 15종과 공동문집 2권','二つの季節・全20回、個人作品15種と共同文集2冊','20 workshops, 15 individual books and 2 anthologies'),l('경기문화재단 · 기획·글쓰기·편집디자인','京畿文化財団・企画・執筆・編集デザイン','Gyeonggi Cultural Foundation · Planning, writing & editorial design')],
     [cases.find(x=>x.id==='hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [cases.find(x=>x.id==='daerim5'),l('도서관 · 시민 기록','図書館・市民の記録','Libraries · Community writing'),l('시민의 글을 에세이집으로, 저자의 낭독까지','市民の文章をエッセイ集に、書き手による朗読も','Community writing becomes an essay collection, with readings by its authors'),l('영등포구립 대림도서관 · 글쓰기·편집디자인·출판제작','永登浦区立大林図書館・執筆・編集デザイン・出版制作','Daerim Library · Writing, editorial design & production')]
    ];
+ }
+ function showroom(){
+   const selection=selectedProjects()
    return `<section class="showroom" aria-labelledby="showroom-title">
      <div class="showroomHeader"><div><span class="folioEyebrow">SELECTED WORKS <span>·</span> 2025–2026</span>
        <h2 id="showroom-title">${l('함께 만든 책과 프로젝트','一緒につくった本とプロジェクト','Books and projects we’ve made')}</h2></div>
@@ -589,7 +592,24 @@ const workGallery=(()=>{
    return itemsFor(category).some(x=>x.id===id&&x.key===category)?id:''
  }
  const current=()=>category
- function render(project){
+ function projectPager(project){
+   const list=selectedProjects().map(([item])=>item)
+   const i=list.findIndex(x=>x.id===project)
+   if(i<0)return ''
+   const step=(offset,label)=>{
+     const item=list[(i+offset+list.length)%list.length]
+     return `<a href="${path(item.key,item.id)}" data-step="${item.id}" aria-label="${label} · ${item.title}" title="${item.title}"><span aria-hidden="true">${offset<0?'←':'→'}</span></a>`
+   }
+   return `<nav class="projectPager" aria-label="${l('함께 만든 책 둘러보기','制作した本を巡る','Browse selected works')}">
+     <a class="toProjects" href="${path('all')}"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 0h7v7H0zM9 0h7v7H9zM0 9h7v7H0zM9 9h7v7H9z"/></svg>${l('함께 만든 책','制作した本','Selected works')}</a>
+     ${step(-1,l('이전 책','前の本','Previous book'))}
+     <span class="projectCount"><b>${i+1}</b> / ${list.length}</span>
+     ${step(1,l('다음 책','次の本','Next book'))}
+   </nav>`
+ }
+ function render(project,fromShowroom=false){
+   const pager=project&&fromShowroom?projectPager(project):''
+
    const items=itemsFor(category)
    const overview=category==='all'
    const tab=overview?'all':group(category)
@@ -602,10 +622,10 @@ const workGallery=(()=>{
    const nav=`<nav class="folioNav" aria-label="${worksLabel()}"><a class="folioOverview" href="${path('all')}"${overview?' aria-current="page"':''}>${l('전체 소개','全体紹介','Overview')}</a>${tabs().map(([key,label])=>
      `<a href="${path(key)}" data-works="${key}"${key===tab?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`
    return `<div class="galleryView">
-     ${showroomPortal()}
-     <div class="galleryHead">${heading}${inquiry}</div>
+     ${pager||showroomPortal()+`<div class="galleryHead">${heading}${inquiry}</div>`}
      ${work?'':nav}
      <div class="collections" data-collection="${tab}">${work?detail(work):overview?activityGuide()+showroom()+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
+     ${pager?`<div class="projectEnd">${inquiry}${pager}${showroomPortal()}</div>`:''}
    </div>`
  }
 

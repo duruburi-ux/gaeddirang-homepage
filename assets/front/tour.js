@@ -7,7 +7,11 @@ window.shopTour=(()=>{
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
- let project='',returnToWork=null
+ let project='',returnToWork=null,seasonIndex=0
+ function setSeason(wrap){
+   wrap.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.season)===seasonIndex)))
+   wrap.querySelectorAll('.book34').forEach((b,i)=>b.hidden=i!==seasonIndex)
+ }
  let zone='board',current=-1,chosenDay='',practice=0,revision=''
  function next(i){
    const e=catalog.events[i]
@@ -51,7 +55,7 @@ window.shopTour=(()=>{
      const origin=returnToWork
      document.fonts.ready.then(()=>{
        if(!display.isConnected)return
-       const tile=!project&&origin&&[...display.querySelectorAll('[data-work]')].find(a=>a.dataset.work===origin.id)
+       const tile=!project&&origin&&display.querySelector(origin.showroom?`[data-showcase="${origin.id}"]`:`[data-work="${origin.id}"]`)
        if(tile){
          window.scrollBy({top:tile.getBoundingClientRect().top-origin.top,behavior:'instant'})
          tile.focus({preventScroll:true})
@@ -100,7 +104,11 @@ window.shopTour=(()=>{
     if(b.dataset.zone===zone)b.setAttribute('aria-current','location')
     else b.removeAttribute('aria-current')
    })
-   $('#display').innerHTML=zone==='gallery'?workGallery.render(project):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   $('#display').innerHTML=zone==='gallery'?workGallery.render(project,returnToWork?.showroom):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   if(zone==='gallery'){
+     front.querySelectorAll('.seasonBooks').forEach(setSeason)
+     if(returnToWork) $('.caseEntry[data-project="forest"] .coverShelf')?.querySelectorAll('button')[seasonIndex]?.classList.add('pickedEdition')
+   }
    const galleryTitle=$('.caseTitle h2')||$('.folioNav [aria-current]')
    document.title=(galleryTitle?galleryTitle.textContent+' · '+zoneNames()[1]:intro())+' | Gaeddirang'
    if(zone==='board'){
@@ -201,14 +209,13 @@ window.shopTour=(()=>{
  front.addEventListener('click',e=>{
    const season=e.target.closest('[data-season]')
    if(season){
-     const wrap=season.closest('.seasonBooks')
-     wrap.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(b===season)))
-     wrap.querySelectorAll('.book34').forEach((b,i)=>b.hidden=i!==Number(season.dataset.season))
+     seasonIndex=Number(season.dataset.season)
+     setSeason(season.closest('.seasonBooks'))
      return
    }
-   const link=e.target.closest('a[data-work],a[data-works],.workReturn')
+   const link=e.target.closest('a[data-work],a[data-showcase],a[data-works],.workReturn')
    if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
-     if(link.dataset.work)returnToWork={id:link.dataset.work,top:link.getBoundingClientRect().top}
+     if(link.dataset.work||link.dataset.showcase)returnToWork={showroom:!!link.dataset.showcase,id:link.dataset.work||link.dataset.showcase,top:link.getBoundingClientRect().top}
      if(link.dataset.works)returnToWork=null
      return
    }
