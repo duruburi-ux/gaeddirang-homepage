@@ -1455,7 +1455,19 @@ background: rgba(0, 0, 0, 0.5);
 if(new URLSearchParams(location.search).get('mode')==='order')document.documentElement.classList.add('orderPage')
 </script>
 <link rel="stylesheet" href="/assets/front/order.css?v=20261216read">
-</head>
+<style>
+.daerimProject{cursor:pointer}
+.project-card.daerimProject h3,#projectDetailTitle{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.project-card.daerimProject h3{font-size:clamp(21px,2vw,26px)}
+.daerimProject .project-no{display:none}
+.daerimProject button.project-result{background:none;text-align:left;cursor:pointer;min-height:44px}
+.libraryPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.libraryPair a{display:block;color:var(--brown);text-decoration:none;font-size:16px;line-height:1.45;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.libraryPair small{display:block;color:#34593d;margin:12px 0 4px}
+.libraryPair img{display:block;height:clamp(126px,12vw,176px);width:100%;object-fit:contain;filter:drop-shadow(2px 4px 4px #42271124)}
+.libraryPair a:hover{text-decoration:underline}
+#projectEditions .libraryPair{margin:0 auto 24px;max-width:500px;text-align:center}
+</style></head>
 <body class="interior-view">
 <a class="skip-link" href="#page-main">본문으로 바로 가기</a>
 <div id="uxStatus" class="ux-toast" role="status" aria-live="polite"></div>
@@ -1724,13 +1736,16 @@ if(new URLSearchParams(location.search).get('mode')==='order')document.documentE
 <p>감정을 정답처럼 설명하지 않고, 참여자가 자기 경험에서 장면과 문장을 발견하도록 돕는 프로그램입니다. 도서관·학교·평생학습·복지 현장에서 연령과 목적에 맞게 이어가고 있습니다.</p>
 <div class="project-result">병점 9월 과정 · 향남·둥지나래·노을빛 9–11월 운영 일정<br>감정카드 · 글쓰기 · 숲 관찰 · 생성형 AI 활용</div>
 </article>
-<article class="project-card" role="button" tabindex="0" aria-label="대림도서관 기록공작소 자세히 보기" onclick="openProjectDetail('daerim',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('daerim',this)}" data-team="duru" data-project="대림도서관 기록공작소 마음기록공작소 나의 계절 도감">
+<article class="project-card daerimProject" onclick="if(!event.target.closest('a,button'))openProjectDetail('daerim',this.querySelector('button'))" data-team="duru" data-project="대림도서관 기록공작소 마음기록공작소 나의 계절 도감 나의 계절도감 감정을 쓰다, 나를 만나다 기록공작소 6기 기록공작소 5기">
 <span class="project-no" aria-hidden="true">03</span>
-<div class="project-visual" aria-hidden="true"><span class="project-symbol">🍂✍️</span></div>
-<div class="project-meta"><span class="project-tag">도서관 · 시민기록</span><span class="project-status">2025–2026 · 연속 기록 과정</span></div>
+<div class="project-meta"><span class="project-tag">도서관 · 시민 기록</span><span class="project-status">2025–2026</span></div>
 <h3>대림도서관 기록공작소</h3>
-<p>마음과 계절을 관찰하고 글과 이미지로 엮어보는 시민 기록 과정입니다. 5기 〈마음기록공작소〉에 이어 6기 〈나의 계절 도감〉을 두루가 진행합니다.</p>
-<div class="project-result">6기 2026.08.20–10.15 · 8회 과정<br>5기 문집 《감정을 쓰다, 나를 만나다》 편집·디자인</div>
+<p>두루와 함께 쓴 시민 작가들의 에세이를 개띠랑이 편집하고 디자인했습니다.</p>
+<div class="libraryPair">
+<a href="/bookshop/#gallery/ko/joint/daerim6"><img loading="lazy" src="/assets/works/daerim6-cover.png" alt=""><small>6기 · 2026</small>나의 계절도감</a>
+<a href="/bookshop/#gallery/ko/joint/daerim5"><img loading="lazy" src="/assets/works/daerim5-front.webp" alt=""><small>5기 · 2025</small>감정을 쓰다, 나를 만나다</a>
+</div>
+<button type="button" class="project-result" onclick="openProjectDetail('daerim',this)">기록공작소 자세히 보기 →</button>
 </article>
 <article class="project-card" role="button" tabindex="0" aria-label="개띠랑 빵탐정 프로젝트 자세히 보기" onclick="openProjectDetail('detective',this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectDetail('detective',this)}" data-team="gaeddit" data-project="개띠랑 빵탐정 오리지널 IP 미스터리 코미디 연재">
 <span class="project-no" aria-hidden="true">04</span>
@@ -1888,6 +1903,7 @@ Copyright © 2022 Gaeddirang. All rights reserved. &nbsp;|&nbsp; <button type="b
 <h2 class="project-detail-title" id="projectDetailTitle"></h2>
 <div class="project-detail-period" id="projectDetailPeriod"></div>
 </div>
+<div id="projectEditions"></div>
 <div class="project-detail-grid">
 <div class="project-detail-box"><h4>프로젝트 소개</h4><p id="projectDetailIntro"></p></div>
 <div class="project-detail-box"><h4>진행 과정</h4><p id="projectDetailProcess"></p></div>
@@ -2310,7 +2326,7 @@ prompt('이 링크를 복사해 공유하세요:', url);
 const PROJECT_DETAILS = {
 forest:{type:'공공문화 · 출판교육',title:'숲숲학교 〈숲의 문장들〉',period:'2026.05–11 · 경기상상캠퍼스',intro:'숲을 읽고 걷고 쓰며 각자의 기록을 한 권의 책으로 완성하는 봄·가을 각 10회 과정입니다.',process:'숲 관찰과 인문 활동\n개인 글쓰기와 원고 발전\n편집과 책 만들기\n완성한 책 함께 나누기',role:'다솜(이다솜): 숲해설가·감정기록가\n개띠랑(이진이): 디자이너·편집자\n두루(장진호): 기획자·인문학 강사\n아홉프레스 박지현: 책 만들기 강사',result:'봄학기 10회 운영 · 아홉 권의 개인 책 완성\n가을학기 운영 일정: 2026.09.20–11.22, 일요일 10:00–12:00\n교육1964 교육랩1·2와 야외 숲: 회차별 장소 공지 확인\n가을학기 결과와 추가 참여 여부는 별도 확인'},
 'dasom-programs':{type:'감정 기록 · AI 글쓰기',title:'이다솜의 감정·AI 기록 프로그램',period:'2024–2026 · 도서관·학교·평생학습·복지기관',intro:'감정을 정답으로 가르치거나 AI가 글을 대신 쓰게 하지 않고, 참여자가 자기 경험을 발견해 자기 말로 기록하도록 돕는 이다솜의 프로그램군입니다.',process:'감정카드로 현재 마음 발견\n경험 속 구체적인 장면 찾기\n글·그림·숲 관찰 기록으로 표현\n필요한 과정에서 생성형 AI를 보조 도구로 활용',role:'이다솜 프로그램 기획·진행\n대상과 기관에 맞춘 커리큘럼 구성\n참여자의 언어를 지키는 질문과 피드백\n감정 기록 도구와 책 만들기 연결',result:'2026년 확인된 운영 일정 (전체 횟수는 완료 실적이 아닙니다)\n병점도서관 감정기록: 9/3·10·17, 3회 일정\n향남 도서관 초등 감정 과정: 9/11–11/27, 10회 일정\n둥지나래도서관 AI 과정: 9/16–11/18, 10회 일정\n노을빛도서관 AI 과정: 9/18–11/20, 8회 일정\n삼괴도서관×장안여중 숲 관찰: 9/15·10/6·13, 3회 일정\n그 밖의 기존 활동: 동탄중앙·다원이음터·오산장애인복지관 등'},
-daerim:{type:'도서관 · 시민기록',title:'대림도서관 기록공작소',period:'2025–2026 · 영등포구립 대림도서관',intro:'시민이 자신의 마음과 계절을 관찰하고 글과 이미지로 엮어보는 연속 기록 과정입니다.',process:'5기 〈마음기록공작소〉\n6기 〈나의 계절 도감〉\n관찰·글쓰기·이미지 기록\n완성 기록 함께 나누기',role:'두루 진행\n회차별 기록 활동 구성\n개인의 기록이 한 권의 도감으로 이어지도록 지원',result:'6기 2026.08.20–10.15\n8회 과정 운영\n5기 문집 《감정을 쓰다, 나를 만나다》 편집·디자인'},
+daerim:{type:'도서관 · 시민 기록',title:'대림도서관 기록공작소',period:'2025–2026 · 영등포구립 대림도서관',intro:'5기에는 아홉 명의 시민 작가가 마음을 기록했습니다. 6기에는 일곱 작가가 사계절의 기억을 글과 이미지로 남겼습니다.',process:'5기 〈마음기록공작소〉 글쓰기와 낭독\n6기 〈나의 계절 도감〉 2026.08.20–10.15 · 8회\n2026.12.17 6기 출간기념회',role:'두루 · 글쓰기 수업 진행\n개띠랑 · 두 문집의 편집·디자인, 6기 질문 기록장 제작',result:'6기 《나의 계절도감》 · 192쪽\n5기 《감정을 쓰다, 나를 만나다》'},
 detective:{type:'오리지널 IP · 연재',title:'개띠랑 빵!탐정',period:'개띠랑 오리지널 콘텐츠 · 제작·연재 프로젝트',intro:'빵과 재료가 살아 움직이는 세계에서 벌어지는 가볍고 조금 이상한 미스터리 코미디입니다.',process:'세계관과 캐릭터 기획\n파일럿 에피소드 제작\n티저 제작\n연재 이야기 확장',role:'오리지널 IP 기획\n스토리·캐릭터 개발\n연재 콘텐츠 제작과 채널 운영',result:'파일럿·티저 제작 기록\n최신 공개 여부와 연재 일정은 공식 채널에서 확인'},
 'moongori-project':{type:'출판 · 음악',title:'《문고리》 출간과 북OST',period:'2026.07 · 개띠랑 출판',intro:'신태림 작가의 첫 단편소설집을 여섯 곡의 음악과 함께 경험하는 ‘읽고 듣는 소설’로 선보인 출판 프로젝트입니다.',process:'단편 원고 편집·제작\n도서 디자인과 출간\n이야기별 북OST 연결\n출간 북토크 진행',role:'신태림 · 글과 북OST\n출판사 개띠랑 · 기획, 편집, 디자인과 제작\n두루 · 출간 북토크 진행',result:'단편소설 6편 수록\n북OST 6곡 제작\n2026.07.28 출간\n출간 북토크 진행'},
 schools:{type:'학교 · 출판교육',title:'흥업초·호저초 책 만들기',period:'2026.04–07 · 문막교육도서관',intro:'〈한 학기 한 권 읽기: 출판 과정〉으로 두 학교 학생들의 감정 기록을 학교별 공동문집으로 완성한 프로젝트입니다.',process:'다섯 감정 탐색\n글쓰기와 2컷 만화\n원고 편집·디자인·인쇄\n학교별 출간기념회',role:'학교별 기록 수업 진행\n학생 원고 편집\n공동문집 디자인·제작\n출간기념회까지 과정 운영',result:'흥업초·호저초 각 수업 6회\n학교별 출간기념회 1회\n학교별 공동문집 1종\n총 두 권 출간'},
@@ -2322,6 +2338,10 @@ function openProjectDetail(id, trigger, fromUrl = false){
 const p=PROJECT_DETAILS[id]; if(!p)return;
 if(!fromUrl)lastProjectTrigger=trigger||document.activeElement;
 currentProjectId=id;
+const editions=document.getElementById('projectEditions');
+editions.replaceChildren();
+if(id==='daerim')editions.append(document.querySelector('.daerimProject .libraryPair').cloneNode(true));
+document.querySelector('#projectModal .project-detail-wrap').scrollTop=0;
 document.getElementById('projectDetailType').textContent=p.type;
 document.getElementById('projectDetailTitle').textContent=p.title;
 document.getElementById('projectDetailPeriod').textContent=p.period;

@@ -51,7 +51,7 @@ function render(){
       ${catalog.people.map((person,n)=>buttons('author'+n,'<span>'+names[n]+'<i aria-hidden="true">›</i></span>','meet m'+n,txt(person.name)+' · '+l('작가 책장','作家の本棚','Creator shelf'))).join('')}
     </div>
   </div>
-  ${isFair?fairTables()+caseEntry():`
+  ${isFair?fairTables()+caseEntry()+daerimShelf(workPath):`
   <section class="welcome">
    ${buttons('visit',icontext('pin',location)+'<span class="hours">'+hours+'</span>','place')}
    ${closed?'<span class="closed">'+closed+'</span>':''}
@@ -64,6 +64,7 @@ function render(){
    <span class="playInviteArrow" aria-hidden="true">→</span>
   </a>
   ${workGallery.activityGuide(true)}
+  ${daerimShelf(workPath)}
   <div class="tables activityTables">
    ${frontMeetings()}
    <section class="ourbooks">
@@ -78,7 +79,7 @@ function render(){
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
       <div class="benchText"><b>${l('한 사람의 소설부터 한 교실의 문집까지','一人の小説から、クラスの文集まで','From one writer’s stories to a classroom anthology')}</b>
       <p>${l('작가의 원고를 편집하고 표지와 본문을 디자인합니다. 학교와 도서관에서는 어린이와 시민이 직접 쓴 글과 그림을 모아 한 권의 책으로 엮습니다.','原稿を編集し、表紙と本文をデザインします。学校や図書館では、子どもたちや地域の人が書いた文章や絵を一冊の本にまとめます。','We edit manuscripts and design covers and interiors. At schools and libraries, we bring children’s drawings and local writers’ stories together in print.')}</p></div>
-      <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('/assets/works/daerim6-cover.png','나의 계절도감')}</div>
+      <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('forest-spring-cover','숲의 문장들')}</div>
     </a>
 
   </section>
@@ -91,3 +92,20 @@ function render(){
   ${siteFooter()}
  </main>`
 }
+
+function daerimShelf(workPath){return `  <section class="atBench libraryBooks">
+    <div class="sectionhead"><h2>${icontext('books',l('함께 만든 책','一緒につくった本','Books made together'))}</h2>
+    <a class="benchLink" href="${workPath}">${l('전체 보기','すべて見る','View all')} →</a></div>
+    <div class="librarySpread">
+      <div class="libraryIntro">
+       <b>${l('대림도서관 기록공작소','大林図書館の記録工房','Daerim Library writing workshops')}</b>
+       <p>${l('5기에는 마음을, 6기에는 계절을 기록했습니다. 두루와 함께 쓰고 다듬은 시민 작가들의 글을 개띠랑이 두 권의 책으로 엮었습니다.','心の動きを綴った一年、その翌年は四季の記憶を。市民の皆さんがドゥルと書き、推敲した文章を、Gaeddirangが二冊にまとめました。','One year, local writers explored their feelings. The next, they wrote about the seasons. Duru led the workshops and Gaeddirang edited and designed both collections.')}</p>
+       <a href="${workPath}/design">${l('출판·편집디자인 보기','出版・編集デザインを見る','Explore publishing & design')} →</a>
+      </div>
+      ${[[6,'나의 계절도감','daerim6-cover.png'],[5,'감정을 쓰다, 나를 만나다','daerim5-front.webp']].map(([n,title,image])=>`<a class="libraryBook" href="${workPath}/joint/daerim${n}">
+       <img loading="lazy" src="/assets/works/${image}" alt="">
+       <small>${l('기록공작소 '+n+'기','記録工房 第'+n+'期','Workshop '+n)} · ${2020+n}</small>
+       <strong lang="ko">${title}</strong></a>`).join('')}
+    </div>
+  </section>
+`}

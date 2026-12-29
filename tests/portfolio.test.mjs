@@ -235,3 +235,19 @@ test('Showroom filters cover every entry exactly once and constrain both pager d
   assert.deepEqual(seen.sort(),ids('all').sort())
  }
 })
+
+test('Daerim 6 and 5 have direct links on the homepage and in the searchable project entry',async()=>{
+ const press=await read('assets/front/press.js')
+ const store=await read('store.html')
+ const card=store.split('<article class="project-card daerimProject"')[1].split('</article>')[0]
+ for(const lang of ['ko','ja','en']){
+   const html=vm.runInNewContext(press+';daerimShelf("/bookshop/#gallery/'+lang+'")',{icontext:(i,t)=>t,l:(...t)=>t[['ko','ja','en'].indexOf(lang)]})
+   for(const [n,title,art] of [[6,'나의 계절도감','daerim6-cover.png'],[5,'감정을 쓰다, 나를 만나다','daerim5-front.webp']]){
+     for(const [section,locale] of [[html,lang],[card,'ko']]){
+       const link=section.split('href="/bookshop/#gallery/'+locale+'/joint/daerim'+n+'"')[1].split('</a>')[0]
+       assert.ok(link.includes(title)&&link.includes(art))
+     }
+     assert.ok(card.split('data-project="')[1].split('"')[0].includes(title))
+   }
+ }
+})
