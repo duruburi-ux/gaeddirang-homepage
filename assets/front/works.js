@@ -432,13 +432,19 @@ const workGallery=(()=>{
    dasom_snapshot_emotion:[135,190,9],
    duru_family_cant_tell:[126,190,9]
  }
- const paperStyle=key=>{
+ // Source aspect ratios keep the actual cover edges on the same baseline.
+ const coverRatios={cover:602/900,'forest-spring-cover':931/1377,'forest-autumn-cover':931/1378,'daerim5-front':931/1389,heungeop:952/1350,'daerim6-cover':347/587}
+ const paperStyle=(key,flat)=>{
    const id=key.split('/').pop().replace(/\.(jpg|webp|png)$/,'')
    const size=paperSizes[id]
    if(!size)return ''
    const [width,height,depth]=size
    const edge=depth*.44, projected=width*.90+edge
    const pct=n=>n.toFixed(2)+'%'
+   if(flat){
+     const ratio=coverRatios[id]||width/height
+     return `--shape:${ratio};--shelf-width:${pct(Math.min(80,92*ratio))};--mini:84%;--bench:${pct(36*ratio)}`
+   }
    return `--shape:${(projected/height).toFixed(5)};--spine:${pct(100*edge/projected)};--shelf-width:${pct(Math.min(88,100*projected/190))};--mini:${pct(100*projected/123)};--bench:${pct(projected/5)};--fair:${pct(height/2.35)}`
  }
 
@@ -448,12 +454,13 @@ const workGallery=(()=>{
    ['heungeop','/assets/works/heungeop-spine.png'],
    ['/assets/books/gaeddirang_korea_bread_odyssey.jpg','/assets/works/bread-odyssey-spine.png']
  ])
- const displayArt=(x,mode='lazy')=>{
+ const displayArt=(x,mode='lazy',flat=['joint','schools'].includes(x.key))=>{
    const image=(key,description='')=>`<img src="${photoPath(key)}" loading="${mode}" decoding="async" alt="${description}">`
    if(!['schools','joint','design','more'].includes(x.key)||x.id?.startsWith('wind-'))return image(x.art)
    const mock=(key,desc='',hidden=false)=>{
-     const style=paperStyle(key)
+     const style=paperStyle(key,flat)
      if(!style)return image(key,desc)
+     if(flat)return `<span class="book34${key==='hojeo'?' real34':''}" data-flat style="${style}"${hidden?' hidden':''}>${image(key,desc)}</span>`
      const spine=spineFiles.get(key)
      const edge=spine?image(spine):image(key)
      return `<span class="book34${key==='hojeo'?' real34':''}" style="${style}"${hidden?' hidden':''}><span class="edge34"${spine?' data-spine="art"':''}>${edge}</span><span class="face34">${image(key,desc)}</span></span>`
@@ -496,7 +503,7 @@ const workGallery=(()=>{
        <p>${l('작가의 원고, 어린이의 그림, 시민의 기록. 실제로 완성한 책과 제작 이야기를 만나보세요.','作家の原稿、子どもの絵、市民の記録。完成した本と、その制作の物語をご覧ください。','Manuscripts, children’s drawings and community stories. Explore the finished books and the work behind them.')}</p>
      </div>
      <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
-       <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager')}</span>
+       <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager',true)}</span>
        <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
          <span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
          <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
@@ -602,5 +609,6 @@ const workGallery=(()=>{
    </div>`
  }
 
- return {binding:(art,alt="")=>displayArt({art,key:"design"}).replaceAll("<span","<i").replaceAll("</span>","</i>").replace('class="book34','role="img" aria-label="'+alt+'" class="book34'),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
+ const binding=(art,alt="",flat=false)=>displayArt({art,key:"design"},"lazy",flat).replaceAll("<span","<i").replaceAll("</span>","</i>").replace('class="book34','role="img" aria-label="'+alt+'" class="book34')
+ return {binding,frontCover:(art,alt)=>binding(art,alt,true),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
 })()

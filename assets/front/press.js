@@ -68,7 +68,7 @@ function render(){
    ${frontMeetings()}
    <section class="ourbooks">
     <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('전체 '+catalog.books.length+'종 보기','全'+catalog.books.length+'点','All '+catalog.books.length+' titles')+'　→')}</div>
-    <div class="realbooks">${catalog.books.slice(0,4).map((book,n)=>buttons('book'+n,workGallery.binding(covers[n],book.title)+'<span aria-hidden="true">'+book.title+'</span>','volume')).join('')}</div>
+    <div class="realbooks">${catalog.books.slice(0,4).map((book,n)=>buttons('book'+n,workGallery.frontCover(covers[n],book.title)+'<span aria-hidden="true">'+book.title+'</span>','volume')).join('')}</div>
    </section>
   </div>
   <section class="atBench">
@@ -78,7 +78,7 @@ function render(){
       <img class="benchPhoto" loading="lazy" src="${workshop}" alt="">
       <div class="benchText"><b>${l('책을 만들고, 교육하고, 사람을 잇습니다.','本をつくり、学び、人をつなぐ。','Making books, learning and connecting people.')}</b>
       <p>${l('화성·오산 열 학교의 시집, 원주 어린이 문집, 경기상상캠퍼스 숲의 문장들, 대림도서관 계절도감과 영등포 마을이야기. 글쓰기 수업부터 편집·디자인까지 함께합니다.','華城・烏山の十校の詩集、原州の児童文集、京畿想像キャンパスの森の記録、大林図書館の季節の本と永登浦の地域記録。文章講座から編集・デザインまで手がけます。','Poetry from ten schools, classroom anthologies in Wonju, forest writing at Gyeonggi Sangsang Campus, Daerim Library essays and Yeongdeungpo’s local stories. We work from writing education through editing and design.')}</p></div>
-      <div class="benchBooks">${workGallery.binding('/assets/moongori/cover.png','문고리')}${workGallery.binding('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.binding('daerim5-front','감정을 쓰다, 나를 만나다')}</div>
+      <div class="benchBooks">${workGallery.frontCover('/assets/moongori/cover.png','문고리')}${workGallery.frontCover('hojeo','우당탕탕 호저초 마음탐험대!')}${workGallery.frontCover('daerim5-front','감정을 쓰다, 나를 만나다')}</div>
     </a>
 
   </section>

@@ -82,7 +82,7 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
  assert.match(page,/gallery\.css\?v=paper39/);
- assert.match(page,/works\.js\?v=spine41/);
+ assert.match(page,/works\.js\?v=flat42/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -181,4 +181,19 @@ test('Only matched editions use the supplied spine artwork',()=>{
  }
  for(const other of ['hojeo','forest-spring-cover','forest-autumn-cover','daerim5-front','duru-revised'])
    assert.doesNotMatch(workGallery.binding(other),/data-spine=/)
+})
+
+test('Home and selected works show front covers without the fair spine',async()=>{
+ const src=await read('assets/front/press.js')
+ assert.doesNotMatch(src,/workGallery\.binding\(/)
+ assert.match(src,/workGallery\.frontCover\(/)
+ const home=workGallery.frontCover('/assets/moongori/cover.png','문고리')
+ assert.match(home,/data-flat/)
+ assert.doesNotMatch(home,/edge34|spine.png/)
+ for(let lang=0;lang<3;lang++){
+   ctx.lang=lang
+   const main=index('all')
+   assert.equal((main.match(/data-flat/g)||[]).length,5)
+   assert.doesNotMatch(main,/edge34/)
+ }
 })

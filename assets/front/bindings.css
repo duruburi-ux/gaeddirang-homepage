@@ -22,3 +22,14 @@
 /* A printed spine must be compressed in perspective, never center-cropped. */
 :is(#front,#page) .book34 .edge34[data-spine] img{object-fit:fill}
 .edge34[data-spine]:after{background:linear-gradient(90deg,#24110035,#24110012 75%,#24110028)}
+
+/* Front covers share the same baseline and keep clear space on every side. */
+#front .book34[data-flat]{overflow:hidden;box-shadow:0 4px 9px #432a1217,0 1px 2px #432a1212}
+#front .book34[data-flat]::before{content:none}
+#front .book34[data-flat] img{object-fit:contain;object-position:center bottom}
+#front .galleryView .book34[data-flat]{margin-bottom:16.5%}
+#front .realbooks .book34[data-flat]{max-width:130px}
+#front .benchBooks .book34[data-flat]{max-width:130px}
+/* Use the complete front panel from the yellow Hojeo photo. */
+#front .real34[data-flat]{container-type:inline-size}
+#front .real34[data-flat] img{position:absolute;object-fit:fill;width:156%;height:119%;left:-34%;top:-10.3%;transform-origin:21.8% 50%;transform:perspective(500cqw) rotateY(-26deg) scaleX(1.016)}
