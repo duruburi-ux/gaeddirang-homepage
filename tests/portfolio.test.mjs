@@ -78,10 +78,41 @@ test('Home offers direct links to the four areas, and backing site resources are
  for(const key of ['design','schools','programs','more'])assert.match(src,new RegExp("\\['"+key+"'"));
  assert.match(src,/class="portfolioLinks"/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=20261229showroom/);
- assert.match(page,/works\.js\?v=20261229showroom/);
+ assert.match(page,/gallery\.css\?v=20261229showroom2/);
+ assert.match(page,/works\.js\?v=20261229showroom2/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
- for(let lang=0;lang<3;lang++){ctx.lang=lang; for(const key of ['all','design','schools','programs','more','collabs']){const html=index(key);assert.doesNotMatch(html,/마음빵|maeumbbang/);if(key==='all'||key==='design'){for(const id of ['moongori','forest','hojeo','daerim5'])assert.match(html,new RegExp('data-showcase="'+id+'"'));assert.match(html,/showroomRole/);assert.match(html,/showroomInvite/);}}assert.equal(workGallery.select('collabs','maeumbbang'),'');assert.doesNotMatch(index('collabs'),/마음빵/);}
+ for(let lang=0;lang<3;lang++){ctx.lang=lang; for(const key of ['all','design','schools','programs','more','collabs']){const html=index(key);assert.doesNotMatch(html,/마음빵|maeumbbang/);if(key==='all'){for(const id of ['moongori','forest','hojeo','daerim5'])assert.match(html,new RegExp('data-showcase="'+id+'"'));assert.match(html,/showroomRole/);assert.match(html,/showroomInvite/);assert.match(html,/showroomDirectory/);assert.doesNotMatch(html,/class="bookSet"/);}else{assert.doesNotMatch(html,/data-showcase=/);}}assert.equal(workGallery.select('collabs','maeumbbang'),'');assert.doesNotMatch(index('collabs'),/마음빵/);}
+});
+
+test('Exact edition covers are used for the forest pair and Daerim, with original record photographs in details',async()=>{
+  for(let lang=0;lang<3;lang++){
+    ctx.lang=lang;
+    const home=index('all');
+    for(const name of ['forest-spring-cover','forest-autumn-cover','daerim5-front'])assert.match(home,new RegExp('/assets/works/'+name+'\\.webp'));
+    assert.match(home,/showroomPhoto coverPair/);
+    assert.doesNotMatch(home,/forest-spring\.webp|daerim5-cover\.webp/);
+    const forest=detail('joint','forest');
+    assert.match(forest,/coverShelf/);
+    assert.match(forest,/recordShelf/);
+    for(const name of ['forest-spring-cover','forest-autumn-cover','forest-spring','forest-fall','forest-anthologies'])assert.match(forest,new RegExp('data-case-image="'+name+'"'));
+    const daerim=detail('joint','daerim5');
+    assert.match(daerim,/data-case-image="daerim5-front"/);
+    assert.match(daerim,/data-case-image="daerim5-cover"/);
+    for(const name of ['forest-spring-cover','forest-autumn-cover','daerim5-front']){
+      const bytes=await readFile(new URL('assets/works/'+name+'.webp',root));
+      assert.equal(bytes.toString('ascii',0,4),'RIFF');
+      assert.equal(bytes.toString('ascii',8,12),'WEBP');
+    }
+  }
+});
+
+test('The detective comic opens the confirmed official episode, not the unrelated bookshop diary',()=>{
+  for(const lang of [0,1,2]){
+    ctx.lang=lang;
+    const html=detail('collabs','bread-detective');
+    assert.match(html,/https:\/\/www\.instagram\.com\/p\/DewQ6cUoIFH\/\?img_index=1/);
+    assert.doesNotMatch(html,/224452940960/);
+  }
 });

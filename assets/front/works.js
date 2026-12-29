@@ -135,6 +135,8 @@ const workGallery=(()=>{
   {id:'forest',year:2026,partner:l('경기문화재단 · 경기상상캠퍼스 숲숲학교','京畿文化財団・京畿想像キャンパス 森の学校','Gyeonggi Cultural Foundation · Gyeonggi Sangsang Campus Forest School'),
    title:'숲의 문장들',ko:true,
    photos:[
+    ['forest-spring-cover',l('2026 숲숲학교 봄 문집 숲의 문장들 원본 앞표지','2026年 春の文集『숲의 문장들』の表紙','Spring anthology original front cover'),l('봄, 문장을 심는 숲','春の文集','Spring anthology')],
+    ['forest-autumn-cover',l('2026 숲숲학교 가을 문집 숲의 문장들 원본 앞표지','2026年 秋の文集『숲의 문장들』の表紙','Autumn anthology original front cover'),l('가을, 문장을 거두는 숲','秋の文集','Autumn anthology')],
     ['forest-spring',l('나무 테이블에 나란히 놓인 나의 감사 108 문장집과 봄 문집 숲의 문장들','木の机に並んだ記録帳と春の文集『숲의 문장들』','Spring writing journal and the anthology 숲의 문장들 on a wooden table'),l('봄 문집과 기록장','春の文集と記録帳','Spring anthology and journal')],
     ['forest-anthologies',l('성과공유회 발표 자료의 봄·가을 공동문집 두 권','発表資料に掲載された春と秋の文集の表紙','Spring and autumn anthology covers in the project slides'),l('봄·가을 문집 표지','春と秋の表紙','Anthology covers')],
     ['forest-fall',l('쓰는 손을 표지에 담은 가을학기 나의 감사 108 문장집','書く手を表紙にした秋の記録帳','Autumn writing journal with a hand holding a pen on its cover'),l('가을 기록장','秋の記録帳','Autumn journal')]
@@ -152,6 +154,7 @@ const workGallery=(()=>{
   {id:'daerim5',year:2025,partner:l('영등포구립 대림도서관 · 기록공작소 5기','大林図書館・記録工房 第5期','Daerim Library · Writing workshop 5'),
    title:'감정을 쓰다, 나를 만나다',ko:true,
    photos:[
+    ['daerim5-front',l('감정을 쓰다, 나를 만나다 인쇄 원본 앞표지','『감정을 쓰다, 나를 만나다』の印刷用原本表紙','Original print front cover of 감정을 쓰다, 나를 만나다'),l('원본 앞표지','原本表紙','Original front cover')],
     ['daerim5-cover',
      l('분홍색과 연보라색이 어우러진 《감정을 쓰다, 나를 만나다》 실물 앞표지. 오른쪽에 아홉 작가의 이름이 적혀 있습니다.',
        '『감정을 쓰다, 나를 만나다』の実物の表紙。淡いピンクと紫の右側に九人の書き手の名前が並びます。',
@@ -329,7 +332,7 @@ const workGallery=(()=>{
     category:l('추리툰 연재','連載ミステリー漫画','Mystery comic series'),
     body:l('빵을 좋아하는 개띠랑이 탐정으로 나섰어요. 7화에서는 똑같이 생긴 빵과 떡을 둘러싼 사건을 쫓습니다.','パンが大好きなGaeddirangが探偵に。第7話では、そっくりなパンとお餅をめぐる事件を追います。','Bread lover Gaeddirang turns detective. In episode seven, the mystery hinges on a piece of bread and a rice cake that look just alike.'),
     by:l('글　신태림 · 그림　개띠랑','文　シン・テリム · 絵　Gaeddirang','Written by Shin Taerim · Illustrated by Gaeddirang'),
-    extra:story('224452940960',l('추리툰 이야기','漫画の紹介','About the comic'))}
+    extra:external('https://www.instagram.com/p/DewQ6cUoIFH/?img_index=1',l('추리툰 7화 보기 · 한국어','第7話を読む・韓国語','Read episode 7 · Korean')+' ↗','textLink')}
   ]
  }
  // A route identifies one work, while several older route groups share the same shelf.
@@ -400,11 +403,23 @@ const workGallery=(()=>{
     case 'more':return writing()
    }
  }
+ const coverPair=x=>x.id==='forest'
+ const displayArt=(x,mode='lazy')=>{
+   const image=(key,description='')=>`<img src="${photoPath(key)}" loading="${mode}" decoding="async" alt="${description}">`
+   return coverPair(x)?image('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+image('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology')):image(x.art)
+ }
+ const sourceCoverCount=x=>x.id==='forest'?2:x.id==='daerim5'?1:0
+ const caseExhibition=x=>{
+   const count=sourceCoverCount(x)
+   return count?`<div class="caseExhibition"><section class="coverShelf" aria-label="${l('책 표지','本の表紙','Book covers')}">${casePhotos(x.photos.slice(0,count))}</section></div>`:casePhotos(x.photos)
+ }
+ const caseRecords=x=>sourceCoverCount(x)?`<section class="recordShelf"><h3>${l('실물·제작 기록','実物・制作記録','Books & production archive')}</h3>${casePhotos(x.photos.slice(sourceCoverCount(x)))}</section>`:''
+
  const labelFor=x=>x.year!=null?`<span>${x.year}</span> · ${x.partner}`:x.partner
  const itemLink=x=>{
    const name=`<strong${x.ko||x.id==='poems'?' lang="ko"':''}>${x.listing||x.title}</strong>`
    const line=`<small>${x.year!=null?x.year+' · ':''}${x.caption}</small>`
-   const art=x.art?`<span class="workArt"><img src="${photoPath(x.art)}" loading="lazy" decoding="async" alt=""></span>`:''
+   const art=x.art?`<span class="workArt${coverPair(x)?' coverPair':''}">${displayArt(x)}</span>`:''
    return `<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
       <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`
  }
@@ -418,8 +433,32 @@ const workGallery=(()=>{
     [cases.find(x=>x.id==='hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [cases.find(x=>x.id==='daerim5'),l('도서관 · 시민 기록','図書館・市民の記録','Libraries · Community writing'),l('시민의 글을 에세이집으로, 저자의 낭독까지','市民の文章をエッセイ集に、書き手による朗読も','Community writing becomes an essay collection, with readings by its authors'),l('영등포구립 대림도서관 · 글쓰기·편집디자인·출판제작','永登浦区立大林図書館・執筆・編集デザイン・出版制作','Daerim Library · Writing, editorial design & production')]
    ];
-   return `<section class="showroom" aria-labelledby="showroom-title"><div class="showroomHeader"><span>${l('SELECTED WORKS · 2025–2026','SELECTED WORKS · 2025–2026','SELECTED WORKS · 2025–2026')}</span><h2 id="showroom-title">${l('한 사람의 이야기에서 한 권의 책까지','一人の物語から、一冊の本へ','From a person’s story to a real book')}</h2><p>${l('작가의 원고, 어린이의 그림, 시민의 기록을 어떻게 책으로 만드는지 결과물로 만나보세요.','作家の原稿、子どもの絵、市民の記録が本になるまでを、実際の制作物でご覧ください。','See how manuscripts, children’s drawings and community stories become books, through the work itself.')}</p></div><div class="showroomGrid">${selection.map(([x,kind,result,role])=>`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}"><span class="showroomPhoto"><img src="${photoPath(x.art)}" alt="${x.title}" loading="lazy" decoding="async"></span><span class="showroomCopy"><small>${kind}</small><strong lang="ko">${x.title}</strong><span class="showroomResult">${result}</span><span class="showroomRole">${role}</span><span class="showroomMore">${l('제작 이야기 보기','制作を見る','Explore the project')} →</span></span></a>`).join('')}</div><div class="showroomInvite"><div><strong>${l('기관의 이야기도 한 권의 책이 될 수 있습니다.','あなたの施設の物語も一冊の本に。','Your institution’s story can become a book, too.')}</strong><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</div></section>`
+   return `<section class="showroom" aria-labelledby="showroom-title">
+     <div class="showroomHeader"><div><span class="folioEyebrow">SELECTED WORKS <span>·</span> 2025–2026</span>
+       <h2 id="showroom-title">${l('한 사람의 이야기에서 한 권의 책까지','一人の物語から、一冊の本へ','From one story to one book')}</h2></div>
+       <p>${l('작가의 원고, 어린이의 그림, 시민의 기록. 실제로 완성한 책과 제작 이야기를 만나보세요.','作家の原稿、子どもの絵、市民の記録。完成した本と、その制作の物語をご覧ください。','Manuscripts, children’s drawings and community stories. Explore the finished books and the work behind them.')}</p>
+     </div>
+     <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
+       <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager')}</span>
+       <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
+         <span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
+         <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
+       </span></a>`).join('')}</div></section>`
  }
+ function showroomDirectory(){
+   const subtitles=[
+    l('직접 펴낸 책과 기관의 의뢰로 함께 만든 책','自社刊行物と施設のためにつくった本','Our publications and commissioned books'),
+    l('학교·도서관·문화기관과 함께한 교육 프로젝트','学校・図書館・文化施設との教育プロジェクト','Projects with schools, libraries and cultural institutions'),
+    l('읽고 쓰고 만드는 책공방의 만남','読み、書き、つくる工房の集まり','Gatherings for reading, writing and making'),
+    l('작가들이 참여한 다른 책과 글, 강연','作家が参加した本・文章・講演','Books, essays and talks by our creators'),
+    l('다른 창작자와 함께한 기획과 전시','他のクリエイターとの企画・展示','Projects and exhibitions with fellow creators')
+   ]
+   return `<section class="showroomDirectory" aria-labelledby="directory-title"><h2 id="directory-title">${l('작업 아카이브','制作アーカイブ','Work archive')}</h2>
+     <div class="directoryList">${tabs().map(([key,label],i)=>`<a href="${path(key)}" class="directoryLink"><span class="directoryIndex">0${i+1}</span><span class="directoryCaption"><strong>${label}</strong><span>${subtitles[i]}</span></span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`
+ }
+ const showroomInvite=()=>`<section class="showroomInvite"><div><span class="folioEyebrow">WORK WITH US</span><h2>${l('함께 만들고 싶은 책이 있나요?','一緒につくりたい本はありますか？','Have a book you’d like to make?')}</h2><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</section>`
+ const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 게시판','集まり','Meetings')}</a><a href="#desk/${languages[lang]}">${l('연습 노트','練習帳','Scratchpad')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} ↗</a></nav>`
+
  function collection(items){
    const tab=group(category)
    const art=items.filter(x=>x.art)
@@ -452,7 +491,7 @@ const workGallery=(()=>{
    return `<article class="caseEntry${x.photos?'':' typeOnly'}" data-project="${x.id}">
      <div class="caseTitle"><div class="casePartner">${labelFor(x)}</div>
        <h2${x.ko?' lang="ko"':''}>${x.title}</h2></div>
-     ${x.photos?casePhotos(x.photos):''}
+     ${x.photos?caseExhibition(x):''}
      <div class="caseText">
       <p>${x.body}</p>
       ${x.by?`<p class="workBy">${x.by}</p>`:''}
@@ -463,6 +502,7 @@ const workGallery=(()=>{
       ${x.extra||''}${x.photos?makers:''}${bookInfo}
      </div>
      ${!x.photos?makers:''}
+     ${caseRecords(x)}
    </article>${x.id==='forest'?seasons():''}`
  }
  function select(key,id){
@@ -473,18 +513,23 @@ const workGallery=(()=>{
  const current=()=>category
  function render(project){
    const items=itemsFor(category)
-   const tab=group(category)
+   const overview=category==='all'
+   const tab=overview?'all':group(category)
    const work=items.find(x=>x.id===project)
    const inquiry=buttons('contact',l('제작 문의','制作のご相談','Work with us')+' ↗','textLink')
+   const title=l('작업 쇼룸','制作ショールーム','Work showroom')
    const lead=l('책을 만들고, 교육하고, 사람을 잇는 일','本をつくり、学び、人をつなぐ','Making books, learning and connecting people')
-   const heading=work?`<a class="workReturn" href="${path(tab)}">← ${tabName(tab)}</a>`:`<h1>${icontext('books',worksLabel())}</h1>`
-   const nav=`<nav class="folioNav" aria-label="${worksLabel()}">${tabs().map(([key,label])=>
+   const heading=work?`<div class="workBreadcrumb"><a href="${path('all')}">${title}</a><span aria-hidden="true">/</span><a class="workReturn" href="${path(tab)}">${tabName(tab)}</a></div>`:
+     `<div class="galleryMasthead"><span class="folioEyebrow">GAEDDIRANG <span> / </span> PORTFOLIO</span><h1><a href="${path('all')}">${title}</a></h1><p class="portfolioIntro">${lead}</p></div>`
+   const nav=`<nav class="folioNav" aria-label="${worksLabel()}"><a class="folioOverview" href="${path('all')}"${overview?' aria-current="page"':''}>${l('쇼룸 전체','ショールーム','Overview')}</a>${tabs().map(([key,label])=>
      `<a href="${path(key)}" data-works="${key}"${key===tab?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`
    return `<div class="galleryView">
+     ${showroomPortal()}
      <div class="galleryHead">${heading}${inquiry}</div>
-     ${work?'':`<p class="portfolioIntro">${lead}</p>${nav}`}
-     <div class="collections" data-collection="${tab}">${work?detail(work):((category==='all'||tab==='design'?showroom():'')+collection(items))}</div>
+     ${work?'':nav}
+     <div class="collections" data-collection="${tab}">${work?detail(work):overview?showroom()+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
    </div>`
  }
+
  return {render,entrance,byAuthor,credit,enlarge,select,current}
 })()
