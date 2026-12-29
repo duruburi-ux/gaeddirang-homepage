@@ -60,7 +60,7 @@ function render(){
   ${caseEntry()}
   <a class="playInvite" href="/play/#${locale}">
    <span class="playInviteBadge" aria-hidden="true">PLAY</span>
-   <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('매일 새로운 책방 탐정 퀴즈와 책 표지 짝 맞추기!','毎日の本のクイズと表紙のペア合わせ！','Daily bookshop quiz and cover matching!')}</small></span>
+   <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('사라진 한 권을 찾고, 세 가지 놀이로 도장을 모아요.','消えた一冊を探して、3つのゲームでスタンプを集めよう。','Find the missing book and collect three game stamps!')}</small></span>
    <span class="playInviteArrow" aria-hidden="true">→</span>
   </a>
   ${workGallery.activityGuide(true)}
