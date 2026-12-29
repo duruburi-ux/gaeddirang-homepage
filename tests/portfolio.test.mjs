@@ -81,8 +81,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=office38/);
- assert.match(page,/works\.js\?v=office38/);
+ assert.match(page,/gallery\.css\?v=paper39/);
+ assert.match(page,/works\.js\?v=spine41/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -153,4 +153,32 @@ test('Standing books on the home shelf and in the commissioned collections, with
      assert.match(page,/forest-autumn-cover\.webp/)
    }
  }
+})
+
+test('Paperback projections preserve trim and distinguish spine widths without wrapping documentary photos',()=>{
+ const metrics=key=>{
+   const markup=workGallery.binding(key)
+   return ['shape','spine'].map(k=>Number(markup.match(new RegExp('--'+k+':([0-9.]+)'))[1]))
+ }
+ const [square,thin]=metrics('/assets/books/dasom_caught_my_emotion.jpg')
+ const [portrait,thick]=metrics('/assets/moongori/cover.png')
+ assert.ok(square>.90 && square<.92 && portrait>.61 && portrait<.62)
+ assert.ok(thin<1 && thick>4 && thick<6)
+ assert.ok(metrics('duru-revised')[1]<metrics('/assets/books/duru_someday_want_live_well.jpg')[1])
+ assert.deepEqual(metrics('forest-spring-cover'),metrics('forest-autumn-cover'))
+ const projectedEdge=key=>{const [,spine]=metrics(key);return spine/(100-spine)}
+ const ratio=projectedEdge("daerim5-front")*128/(projectedEdge("/assets/moongori/cover.png")*117)
+ assert.ok(ratio>1.85 && ratio<2)
+ assert.ok(metrics("forest-spring-cover")[1]>2.5)
+ assert.doesNotMatch(workGallery.binding('/assets/books/duru_you_should_write_too.jpg'),/book34/)
+})
+
+test('Only matched editions use the supplied spine artwork',()=>{
+ for(const [cover,file] of [['/assets/moongori/cover.png','/assets/moongori/spine.png'],['heungeop','/assets/works/heungeop-spine.png'],['/assets/books/gaeddirang_korea_bread_odyssey.jpg','/assets/works/bread-odyssey-spine.png']]){
+   const html=workGallery.binding(cover)
+   assert.ok(html.includes('data-spine="art"><img src="'+file+'"'))
+   assert.equal(html.split(file).length,2)
+ }
+ for(const other of ['hojeo','forest-spring-cover','forest-autumn-cover','daerim5-front','duru-revised'])
+   assert.doesNotMatch(workGallery.binding(other),/data-spine=/)
 })

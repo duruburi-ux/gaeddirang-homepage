@@ -405,10 +405,59 @@ const workGallery=(()=>{
    }
  }
  const coverPair=x=>x.id==='forest'
+ // Rendering dimensions only. Trim (mm), height, spine. Estimates are
+ // visual proxies, never catalog metadata or manufacturing instructions.
+ const paperSizes={
+   gaeddirang_baekbbang1:[120,165,10], // second printing
+   dasom_all_emotions_atlas:[128,190,13.5], // second printing
+   duru_anxiety_night_walk:[117,178,13.1], // inferred flap width
+   collective_breadful_day_needed:[120,165,8.5],
+   gaeddirang_baekbbang2:[120,165,12],
+   dasom_uncomfortable_is_uncomfortable:[128,190,11.7],
+   dasom_caught_my_emotion:[230,230,4.5],
+   'duru-revised':[117,178,9.7], // revised print order
+   duru_someday_want_live_well:[117,178,12.7], // second printing
+   duru_toward_outside_of_depression:[117,178,9.5],
+   collective_gray_hair_so_what:[120,165,4.5],
+   cover:[117,180,12.53], // moongori spine PDF
+   hojeo:[150,210,8], // estimated trim, design spread spine
+   heungeop:[148,210,12.5], // inferred from spread
+   'daerim5-front':[128,188,24],
+   'daerim6-cover':[119,205,9.8],
+   gaeddirang_korea_bread_odyssey:[135,200,15.5],
+   // Normalized from front artwork where trim is unavailable
+   'forest-spring-cover':[128,189.3,7],
+   'forest-autumn-cover':[128,189.3,7],
+   gaeddirang_quit_company_bakery_parttimer:[132.5,190,9],
+   dasom_snapshot_emotion:[135,190,9],
+   duru_family_cant_tell:[126,190,9]
+ }
+ const paperStyle=key=>{
+   const id=key.split('/').pop().replace(/\.(jpg|webp|png)$/,'')
+   const size=paperSizes[id]
+   if(!size)return ''
+   const [width,height,depth]=size
+   const edge=depth*.44, projected=width*.90+edge
+   const pct=n=>n.toFixed(2)+'%'
+   return `--shape:${(projected/height).toFixed(5)};--spine:${pct(100*edge/projected)};--shelf-width:${pct(Math.min(88,100*projected/190))};--mini:${pct(100*projected/123)};--bench:${pct(projected/5)};--fair:${pct(height/2.35)}`
+ }
+
+ // Match only these editions. Hojeo already includes a photographed spine.
+ const spineFiles=new Map([
+   ['/assets/moongori/cover.png','/assets/moongori/spine.png'],
+   ['heungeop','/assets/works/heungeop-spine.png'],
+   ['/assets/books/gaeddirang_korea_bread_odyssey.jpg','/assets/works/bread-odyssey-spine.png']
+ ])
  const displayArt=(x,mode='lazy')=>{
    const image=(key,description='')=>`<img src="${photoPath(key)}" loading="${mode}" decoding="async" alt="${description}">`
    if(!['schools','joint','design','more'].includes(x.key)||x.id?.startsWith('wind-'))return image(x.art)
-   const mock=(key,desc='',hidden=false)=>`<span class="book34${key==='hojeo'?' real34':''}"${hidden?' hidden':''}>${key==='hojeo'?image(key):`<span class="edge34">${image(key)}</span><span class="face34">${image(key,desc)}</span>`}</span>`
+   const mock=(key,desc='',hidden=false)=>{
+     const style=paperStyle(key)
+     if(!style)return image(key,desc)
+     const spine=spineFiles.get(key)
+     const edge=spine?image(spine):image(key)
+     return `<span class="book34${key==='hojeo'?' real34':''}" style="${style}"${hidden?' hidden':''}><span class="edge34"${spine?' data-spine="art"':''}>${edge}</span><span class="face34">${image(key,desc)}</span></span>`
+   }
    return coverPair(x)?mock('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+mock('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology'),true):mock(x.art)
  }
  function withSeasons(x,link){
