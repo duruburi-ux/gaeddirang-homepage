@@ -75,11 +75,14 @@ test('Institution and creator filters share the same verified talks; no unverifi
 });
 test('Home offers direct links to the four areas, and backing site resources are cache versioned',async()=>{
  const src=await read('assets/front/press.js');
- for(const key of ['design','schools','programs','more'])assert.match(src,new RegExp("\\['"+key+"'"));
- assert.match(src,/class="portfolioLinks"/);
+ assert.match(src,/workGallery\.activityGuide\(true\)/);
+ const work=await read('assets/front/works.js');
+ for(const key of ['design','schools','programs'])assert.ok(work.includes("['"+key+"'"));
+ assert.ok(work.includes('/more'));
+ assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=20261229showroom2/);
- assert.match(page,/works\.js\?v=20261229showroom2/);
+ assert.match(page,/gallery\.css\?v=20261229activities/);
+ assert.match(page,/works\.js\?v=20261229activities/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -115,4 +118,20 @@ test('The detective comic opens the confirmed official episode, not the unrelate
     assert.match(html,/https:\/\/www\.instagram\.com\/p\/DewQ6cUoIFH\/\?img_index=1/);
     assert.doesNotMatch(html,/224452940960/);
   }
+});
+
+
+test('Books and activities introduce three actual activity areas before the covers, with no public scratchpad entry',()=>{
+ for(const lang of [0,1,2]){
+  ctx.lang=lang;
+  const all=index('all');
+  assert.match(all,/class="activityGuide"/);
+  assert.equal((all.match(/data-activity="/g)||[]).length,3);
+  assert.ok(all.indexOf('activityGuide')<all.indexOf('class="showroom"'));
+  assert.doesNotMatch(all,/#desk\/|작업 쇼룸|制作ショールーム|Work showroom/);
+  assert.match(all,new RegExp('#board/'+['ko','ja','en'][lang]));
+  const intro=workGallery.activityGuide(true);
+  assert.match(intro,/class="portfolioLinks"/);
+  assert.equal((intro.match(/data-activity="/g)||[]).length,3);
+ }
 });

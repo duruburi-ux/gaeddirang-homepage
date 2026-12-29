@@ -15,7 +15,7 @@ const workGallery=(()=>{
   {person:2,cover:'duru_you_should_write_too',title:'당신도 썼으면 좋겠다.',year:'2025',
    role:l('두루 글 · 그런의미에서 9월의 작가 기획전 에세이','ドゥル 文・9月の作家展のエッセイ','Exhibition essay by Duru · September featured writer')}
  ]
- const worksLabel=()=>l('작업 쇼룸','制作ショールーム','Work showroom')
+ const worksLabel=()=>l('책과 활동','本と活動','Books & activities')
  const notes=n=>features().filter(b=>b.person===n).map(b=>`<p class="workNote">${issue(b)} · <span lang="ko">〈${b.title}〉</span> · ${b.by}</p>`).join('')
  const byAuthor=n=>{
   const list=previous().filter(b=>b.person===n)
@@ -435,7 +435,7 @@ const workGallery=(()=>{
    ];
    return `<section class="showroom" aria-labelledby="showroom-title">
      <div class="showroomHeader"><div><span class="folioEyebrow">SELECTED WORKS <span>·</span> 2025–2026</span>
-       <h2 id="showroom-title">${l('한 사람의 이야기에서 한 권의 책까지','一人の物語から、一冊の本へ','From one story to one book')}</h2></div>
+       <h2 id="showroom-title">${l('함께 만든 책과 프로젝트','一緒につくった本とプロジェクト','Books and projects we’ve made')}</h2></div>
        <p>${l('작가의 원고, 어린이의 그림, 시민의 기록. 실제로 완성한 책과 제작 이야기를 만나보세요.','作家の原稿、子どもの絵、市民の記録。完成した本と、その制作の物語をご覧ください。','Manuscripts, children’s drawings and community stories. Explore the finished books and the work behind them.')}</p>
      </div>
      <div class="showroomGrid">${selection.map(([x,kind,result,role],i)=>`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
@@ -445,6 +445,20 @@ const workGallery=(()=>{
          <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
        </span></a>`).join('')}</div></section>`
  }
+ function activityAreas(){
+   return [
+    ['design',l('출판·편집디자인','出版・編集デザイン','Publishing & design'),l('작가의 원고를 다듬고, 글과 그림을 편집·디자인해 실제 책으로 만듭니다.','作家の原稿を整え、文章と絵を編集・デザインして本にします。','We edit manuscripts and turn writing and artwork into real books.')],
+    ['schools',l('기관 교육·강연','教育・講演','Education & talks'),l('학교·도서관·문화기관에서 시 창작과 감정 글쓰기, 기록·책 만들기 활동을 진행합니다.','学校・図書館・文化施設で詩作、感情を綴る文章、記録と本づくりを行います。','We lead poetry, emotional writing, documentation and bookmaking with schools, libraries and cultural institutions.')],
+    ['programs',l('책공방 모임','工房の集まり','Studio programmes'),l('함께 읽고 쓰고 걸으며, 나만의 이야기를 책으로 만드는 다양한 모임을 엽니다.','一緒に読み、書き、歩き、自分の物語を本にする集まりを開きます。','Join gatherings to read, write, walk and make your own book.')]
+   ]
+ }
+ function activityGuide(home=false){
+   const locale=languages[lang]
+   const prefix=home?'/bookshop/':''
+   return `<section class="activityGuide" aria-labelledby="activity-guide-title"><div class="activityGuideHead"><div><span class="folioEyebrow">WHAT WE DO</span><h2 id="activity-guide-title">${l('개띠랑이 하는 일','私たちの活動','What we do')}</h2></div>${home?'<a class="activityAll" href="/bookshop/#gallery/'+locale+'">'+worksLabel()+' ↗</a>':''}</div>
+    <nav class="${home?'portfolioLinks':'activityLinks'}" aria-label="${l('세 가지 활동','三つの活動','Three areas of activity')}">${activityAreas().map(([key,title,summary],i)=>`<a class="activityItem" data-activity="${key}" href="${prefix}${key==='programs'?'#board/'+locale:path(key)}"><span class="activityNumber">0${i+1}</span><span><b>${title}</b><small>${summary}</small></span><i aria-hidden="true">↗</i></a>`).join('')}</nav>
+    <div class="activitySecondary"><a href="${prefix}#gallery/${locale}/more">${l('작가별 이력','作家別の実績','Creator credits')} ↗</a><a href="${prefix}#gallery/${locale}/programs">${l('지난 모임 기록','開催記録','Past programmes')} ↗</a></div></section>`
+ }
  function showroomDirectory(){
    const subtitles=[
     l('직접 펴낸 책과 기관의 의뢰로 함께 만든 책','自社刊行物と施設のためにつくった本','Our publications and commissioned books'),
@@ -453,11 +467,11 @@ const workGallery=(()=>{
     l('작가들이 참여한 다른 책과 글, 강연','作家が参加した本・文章・講演','Books, essays and talks by our creators'),
     l('다른 창작자와 함께한 기획과 전시','他のクリエイターとの企画・展示','Projects and exhibitions with fellow creators')
    ]
-   return `<section class="showroomDirectory" aria-labelledby="directory-title"><h2 id="directory-title">${l('작업 아카이브','制作アーカイブ','Work archive')}</h2>
+   return `<section class="showroomDirectory" aria-labelledby="directory-title"><h2 id="directory-title">${l('활동과 제작 기록','活動と制作の記録','Activities & project archive')}</h2>
      <div class="directoryList">${tabs().map(([key,label],i)=>`<a href="${path(key)}" class="directoryLink"><span class="directoryIndex">0${i+1}</span><span class="directoryCaption"><strong>${label}</strong><span>${subtitles[i]}</span></span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`
  }
  const showroomInvite=()=>`<section class="showroomInvite"><div><span class="folioEyebrow">WORK WITH US</span><h2>${l('함께 만들고 싶은 책이 있나요?','一緒につくりたい本はありますか？','Have a book you’d like to make?')}</h2><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</section>`
- const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 게시판','集まり','Meetings')}</a><a href="#desk/${languages[lang]}">${l('연습 노트','練習帳','Scratchpad')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} ↗</a></nav>`
+ const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 안내','集まりの案内','Programmes')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} ↗</a></nav>`
 
  function collection(items){
    const tab=group(category)
@@ -517,19 +531,19 @@ const workGallery=(()=>{
    const tab=overview?'all':group(category)
    const work=items.find(x=>x.id===project)
    const inquiry=buttons('contact',l('제작 문의','制作のご相談','Work with us')+' ↗','textLink')
-   const title=l('작업 쇼룸','制作ショールーム','Work showroom')
-   const lead=l('책을 만들고, 교육하고, 사람을 잇는 일','本をつくり、学び、人をつなぐ','Making books, learning and connecting people')
+   const title=l('개띠랑의 책과 활동','Gaeddirang の本と活動','Gaeddirang’s books & activities')
+   const lead=l('책을 읽고 쓰고 만드는 작은 문화공간','本を読み、書き、つくる小さな文化の場','A small cultural space to read, write and make books')
    const heading=work?`<div class="workBreadcrumb"><a href="${path('all')}">${title}</a><span aria-hidden="true">/</span><a class="workReturn" href="${path(tab)}">${tabName(tab)}</a></div>`:
-     `<div class="galleryMasthead"><span class="folioEyebrow">GAEDDIRANG <span> / </span> PORTFOLIO</span><h1><a href="${path('all')}">${title}</a></h1><p class="portfolioIntro">${lead}</p></div>`
-   const nav=`<nav class="folioNav" aria-label="${worksLabel()}"><a class="folioOverview" href="${path('all')}"${overview?' aria-current="page"':''}>${l('쇼룸 전체','ショールーム','Overview')}</a>${tabs().map(([key,label])=>
+     `<div class="galleryMasthead"><span class="folioEyebrow">GAEDDIRANG <span> / </span> BOOKS & ACTIVITIES</span><h1><a href="${path('all')}">${title}</a></h1><p class="portfolioIntro">${lead}</p></div>`
+   const nav=`<nav class="folioNav" aria-label="${worksLabel()}"><a class="folioOverview" href="${path('all')}"${overview?' aria-current="page"':''}>${l('전체 소개','全体紹介','Overview')}</a>${tabs().map(([key,label])=>
      `<a href="${path(key)}" data-works="${key}"${key===tab?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`
    return `<div class="galleryView">
      ${showroomPortal()}
      <div class="galleryHead">${heading}${inquiry}</div>
      ${work?'':nav}
-     <div class="collections" data-collection="${tab}">${work?detail(work):overview?showroom()+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
+     <div class="collections" data-collection="${tab}">${work?detail(work):overview?activityGuide()+showroom()+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
    </div>`
  }
 
- return {render,entrance,byAuthor,credit,enlarge,select,current}
+ return {render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
 })()

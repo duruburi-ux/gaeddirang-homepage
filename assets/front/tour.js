@@ -3,7 +3,7 @@
 window.shopTour=(()=>{
  const $=q=>front.querySelector(q)
  const zones=['shelf','gallery','board','desk']
- const zoneNames=()=>[l('책장','本棚','Books'),l('작업 전시','制作実績','Our work'),l('모임 게시판','集まり','Meetings'),l('연습 노트','練習帳','Scratchpad')]
+ const zoneNames=()=>[l('책장','本棚','Books'),l('책과 활동','本と活動','Books & activities'),l('모임 안내','集まり','Programmes'),l('연습 노트','練習帳','Scratchpad')]
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
@@ -70,12 +70,12 @@ window.shopTour=(()=>{
    const name=zoneNames()
    front.innerHTML=`<header class="tourBar">
     <a class="brand" href="/#home/${languages[lang]}" aria-label="${l('개띠랑 홈','ホーム','Home')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"><span>${intro()}</span></a>
-    <nav aria-label="${intro()}">${buttons('books',label('books'))}${buttons('calendar',calendarLabel())}${buttons('visit',label('visit'))}${buttons('write',label('write'))}</nav>
+    <nav aria-label="${intro()}">${buttons('books',label('books'))}${buttons('calendar',calendarLabel())}${buttons('visit',label('visit'))}<a href="#gallery/${languages[lang]}">${workGallery.worksLabel()}</a></nav>
     ${languageMenu()}</header>
     <main class="tour" id="main">
      <section class="stage" aria-label="${intro()}">
       <img class="art" src="/assets/front/shop.webp" width="1921" height="819" alt="" fetchpriority="high">
-      ${zones.map((key,n)=>`<button type="button" class="spot spot-${key}" data-zone="${key}" aria-controls="display"><span>0${n+1}</span>${name[n]}</button>`).join('')}
+      ${zones.filter(key=>key!=='desk').map((key,n)=>`<button type="button" class="spot spot-${key}" data-zone="${key}" aria-controls="display"><span>0${n+1}</span>${name[n]}</button>`).join('')}
       <div id="walker" class="walker" aria-hidden="true"></div>
      </section>
      <div class="tourStrip"><button type="button" data-tour="friend">${icon('paw')}<span id="friend-label"></span><b>${friendLabel()}　›</b></button>
@@ -175,15 +175,11 @@ window.shopTour=(()=>{
     </div>
     <div class="sessionTime"><time datetime="${s.date}">${dateShort(s.date)}</time> · ${dateTime(s)} KST · ${txt(s.place)}</div>
     ${isDuru?`<strong class="tourStep">${writingStepNames()[n]}</strong>`:''}
-    <p class="tourQuestion">${sessionPrompt(selected())}</p>
+    <p class="tourQuestion">${txt(e.intro)}</p><div class="programmeAbout"><h3>${l('함께 하는 일','当日の活動','What we’ll do')}</h3><p>${txt(e.detail)}</p></div>
     <div class="joinOptions">
-     ${isDuru?buttons('write',l('개인 기록실 열기','個人執筆室へ','Open writing room')+'　›','key green'):
-       action('practice',l('연습 노트에 쓰기','練習帳に書く','Try the scratchpad')+'　›','key green')}
-     ${action('info',eventState(i)==='events'?l('신청 안내','参加申込','Booking'):l('모임 안내','詳細','Details'))}
+     ${action('info',eventState(i)==='events'?l('모임 상세·신청 안내','詳細・参加申込','Programme & booking'):l('모임 상세 안내','集まりの詳細','Programme details')+'　›','key green')}
     </div>
-    <small>${isDuru?l('직접 저장한 글은 이 브라우저에만 남아요. 모임에 공유되지 않아요.','保存した原稿はこのブラウザだけに残ります。共有されません。','Save drafts in this browser only. They are never shared with the group.'):
-       l('연습 글은 저장되지 않아요. 자리를 옮기면 사라져요.','練習帳の文章は保存されず、移動すると消えます。','Practice notes are not saved. Leaving the desk clears them.')}</small>
-    ${isDuru&&location.hostname!=='gaeddirang.com'?`<div class="priorRoom">${external('https://gaeddirang.com/#home/'+languages[lang]+'/write',l('기존 글은 운영 기록실에서 열기','以前の原稿は本サイトへ','Earlier drafts on the live site')+' ↗','textLink')}</div>`:''}
+    <small>${l('신청 가능 여부와 회차별 안내는 모임 상세에서 확인해 주세요.','受付状況と各回のご案内は詳細でご確認ください。','See programme details for booking information and session dates.')}</small>
    </article>`
  }
  function choose(i,day,selector){

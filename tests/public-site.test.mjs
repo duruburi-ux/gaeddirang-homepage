@@ -97,13 +97,14 @@ test('December booking confirmation expires independently of the event dates',()
   const walk=content.programs.find(p=>p.slug==='walk-and-write-dec-2026');
   assert.match(api.programForDisplay(walk,'2026-12-21').apply_url,/2026-12-26/);
 });
-test('The three editions retain all four original book titles, writing and location links',async()=>{
+test('The three editions retain original books, activities, booking and location links without public writing-room prompts',async()=>{
   for (const lang of ['ko','ja','en']){
     const html=await readFile(new URL('../'+(lang==='ko'?'':lang+'/')+'index.html',import.meta.url),'utf8');
     for(const name of ['백빵기행 1','불안과 밤 산책','모든 감정 도감','나에게도 빵빵한 하루가 필요해!'])
       assert.ok(html.includes(name));
-    for(const id of ['books','people','programs','writing','visit']) assert.ok(html.includes('id="'+id+'"'));
-    for(const link of ['https://duru-writing-room.duruburi.chatgpt.site/', 'https://map.naver.com/p/entry/place/2052456243','https://booking.naver.com/booking/6/bizes/1609502','mailto:gaeddirang085@naver.com']) assert.ok(html.includes(link));
+    for(const id of ['books','people','programs','activities','visit']) assert.ok(html.includes('id="'+id+'"'));
+    for(const link of ['https://map.naver.com/p/entry/place/2052456243','https://booking.naver.com/booking/6/bizes/1609502','mailto:gaeddirang085@naver.com']) assert.ok(html.includes(link));
+    assert.doesNotMatch(html,/duru-writing-room\.duruburi\.chatgpt\.site|id="writing"/);
     assert.doesNotMatch(html,/href="[^"]*(?:partner\.booking|app\.notion|\/admin\/|chatgpt\.com\/space)/);
   }
 });

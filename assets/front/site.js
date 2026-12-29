@@ -35,7 +35,7 @@ function siteFooter(){
  ]
  return `<footer class="imprint">
  <div class="connections">
- ${buttons('calendar',calendarLabel())}${buttons('write',label('write'))}
+ ${buttons('calendar',calendarLabel())}<a href="/bookshop/#gallery/${languages[lang]}">${workGallery.worksLabel()}</a>
  ${buttons('visit',label('visit'))}${buttons('contact',label('contact'))}
  <a href="mailto:${contactEmail}">${contactEmail}</a></div>
  <details><summary>${l('온라인 서점 · 프로젝트 · 사업자 정보','オンライン書店・プロジェクト・事業者情報（韓国語）','Shop, projects & business details · Korean')}</summary>

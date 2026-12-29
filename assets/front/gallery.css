@@ -471,3 +471,17 @@
  .galleryView [data-project=forest]>.recordShelf .casePhotos button:first-child img{height:auto;max-height:260px}
  .galleryView .caseEntry>.recordShelf .casePhotos img{height:clamp(135px,35vw,220px)}
 }
+
+/* Activities lead the editorial display. Books, detailed credits and the archive remain intact. */
+.tour:has(.galleryView) .galleryView .activityGuide{margin:0 0 clamp(38px,6vw,75px);padding:0}
+.galleryView .activityGuideHead{margin-bottom:17px}
+.galleryView .activityGuideHead h2{font-size:clamp(25px,3vw,36px);line-height:1.25;letter-spacing:-.04em;color:var(--ink)}
+.tour .galleryView .activityGuide nav .activityItem{background:#f3f1ed;border-color:var(--rule);color:var(--ink)}
+.tour .galleryView .galleryMasthead h1{font-size:clamp(34px,4.7vw,64px);letter-spacing:-.055em}
+@media(max-width:540px){
+ .tour .galleryView .galleryMasthead h1{font-size:clamp(29px,7.7vw,35px);line-height:1.18;word-break:keep-all}
+ .galleryView .galleryHead{align-items:flex-start}
+ .galleryView .galleryHead>.textLink{margin-top:18px}
+ .galleryView .activityGuide{margin-bottom:38px}
+ .galleryView .activityGuide nav .activityItem b{font-size:16px}
+}

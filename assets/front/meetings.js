@@ -57,7 +57,7 @@ function frontMeetings(){
   const price=e.sessions.length>1?feeText(i):money(e)
   const start=s.date.slice(5).replace('-','.')
   return buttons('event'+i,`<time datetime="${s.date}">${start} <i>${day}</i></time>
-   <b>${txt(e.title)}<small>${s.start} · ${shortPlace} · ${price}</small></b>
+   <b>${txt(e.title)}<span class="eventSummary">${txt(e.intro)}</span><small>${s.start} · ${shortPlace} · ${price}</small></b>
    <span>${eventTabName(eventState(i))}<i>›</i></span>`,'eventline')
  }
  const groups=['events','running','upcoming'].map(state=>{
@@ -124,7 +124,6 @@ function eventDetail(i){
    ${href?external(href,allowLate?l('네이버 상세 안내 · 한국어','NAVER詳細・韓国語','Naver details · Korean'):bookingLabel(),'key green reserve'):''}
    ${external(catalog.visit.dm,dmLabel(),'key ask')}
  </div>`
- const isDuru=e.slug==='duru-writing-7'||e.slug==='duru-writing-8'
  const how=e.slug==='duru-writing-7'?`<blockquote>“${txt(prompts[0])}”</blockquote>
    <p>${txt(e.detail)}</p>${writingSteps()}
    <p>${l('숙제도, 첨삭도, 원고 공개도 모두 선택이에요.','宿題、添削、作品の共有はすべて自由です。','Homework, feedback and sharing are optional.')}</p>`:'<p>'+txt(e.detail)+'</p>'
@@ -134,13 +133,13 @@ function eventDetail(i){
    <h3>${txt(e.title)}</h3>${lang?'<small lang="ko">'+e.title[0]+'</small>':''}<p class="intro">${txt(e.intro)}</p>
    <div class="eventFacts"><strong>${feeText(i)}</strong><p>${txt(e.date)}</p></div>
    ${dates}${call}<p class="compact">${status}</p>
-   ${last?'':`<a class="touch tour-session" href="/bookshop/#board/${languages[lang]}/${e.slug}/${presentDate}">${icontext('paw',l('온라인 책방에서 회차 보기','集まりの掲示板へ','See session prompts'))}　›</a>`}
+   ${last?'':`<a class="touch tour-session" href="/bookshop/#board/${languages[lang]}/${e.slug}/${presentDate}">${icontext('paw',l('책공방 모임 상세 보기','工房の集まりの詳細','View programme details'))}　›</a>`}
    <h4>${l('이런 분과 함께해요','こんな方に','Who it’s for')}</h4><p>${txt(e.forWhom)}</p>
    <h4>${l('함께 하는 일','当日の流れ','What we’ll do')}</h4>${how}
    <h4>${l('일정과 장소','日程と会場','Dates & places')} · KST</h4><ul class="sessionList">${dayRows}</ul>
    ${!last&&!pickedStarted?go('ics',icontext('cal',l('내 캘린더에 저장','予定を保存','Save to calendar'))+' (.ics)','touch saveMeeting'):''}
    <div class="shopInfo">${go('calendar',icontext('cal',calendarLabel()),'touch')}${location}
-   ${isDuru?go('write',icontext('pencil',label('write')),'touch'):''}${go('eventList',meetingLabel()+'　›','touch')}</div>
+   ${go('eventList',meetingLabel()+'　›','touch')}</div>
  </article>`
 }
 
