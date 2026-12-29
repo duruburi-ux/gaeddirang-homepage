@@ -126,3 +126,17 @@
  .press:not(.fair) header nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:stretch}
  .press:not(.fair) header nav :is(a,button){justify-content:center;text-align:center;font-size:clamp(11px,3.4vw,14px);line-height:1.4;min-width:0;white-space:normal;word-break:keep-all;min-height:44px}
 }
+
+/* The two games share the public bookshop navigation without altering programmes. */
+.press:not(.fair) header nav a.playNav{color:#1e5e41;font-weight:800}
+.press .playInvite{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,24px);margin:22px var(--marg) 0;padding:clamp(13px,1.6vw,21px);background:#e8edce;color:#234e38;border:1px solid #48714d;border-radius:7px;text-decoration:none;box-shadow:0 3px #c5b790;min-width:0}
+.playInviteBadge{font:800 12px/1 var(--sans);letter-spacing:.08em;color:#f9edc5;background:#315e45;border:1px solid #294c38;border-radius:4px;padding:10px 7px}
+.playInvite b{display:block;font:800 clamp(18px,1.7vw,25px)/1.3 var(--sans)}
+.playInvite small{display:block;font:500 clamp(13px,1vw,17px)/1.5 var(--sans);margin-top:4px}
+.playInviteArrow{font-size:24px;font-weight:750}
+.playInvite:hover,.playInvite:focus-visible{outline:2px solid #315e45;outline-offset:3px}
+@media(max-width:790px){
+ .press:not(.fair) header nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
+ .press:not(.fair) header nav a.playNav{grid-column:span 2;background:#e9edcf;border-radius:4px;margin-bottom:5px}
+ .press .playInvite{margin-top:15px}
+}

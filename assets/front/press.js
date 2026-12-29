@@ -16,7 +16,8 @@ function render(){
    buttons('events',l('모임 안내','集まり','Programmes')),
    `<a href="${workPath}">${workGallery.worksLabel()}</a>`,
    buttons('books',l('책과 카드','本とカード','Books & cards')),
-   `<a href="${tourPath}">${l('책방 둘러보기','本の工房を巡る','Explore')}</a>`
+   `<a href="${tourPath}">${l('책방 둘러보기','本の工房を巡る','Explore')}</a>`,
+   `<a class="playNav" href="/play/#${locale}">${l('책방 놀이터','本の遊び場','Playroom')}</a>`
  ].join('')
  const direct=l('오시는 길','アクセス','Directions'), join=l('모임 보기','集まりと予約','Events')
  const artistsTitle=l('세 작가의 캐릭터를 누르면 작가별 책장이 열려요.','三人をタップすると、それぞれの本棚が開きます。','Choose a creator to open their bookshelf.')
@@ -56,6 +57,11 @@ function render(){
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
+  <a class="playInvite" href="/play/#${locale}">
+   <span class="playInviteBadge" aria-hidden="true">PLAY</span>
+   <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('매일 새로운 책방 탐정 퀴즈와 책 표지 짝 맞추기!','毎日の本のクイズと表紙のペア合わせ！','Daily bookshop quiz and cover matching!')}</small></span>
+   <span class="playInviteArrow" aria-hidden="true">→</span>
+  </a>
   ${workGallery.activityGuide(true)}
   <div class="tables activityTables">
    ${frontMeetings()}

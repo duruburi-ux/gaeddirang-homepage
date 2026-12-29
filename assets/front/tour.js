@@ -70,7 +70,7 @@ window.shopTour=(()=>{
    const name=zoneNames()
    front.innerHTML=`<header class="tourBar">
     <a class="brand" href="/#home/${languages[lang]}" aria-label="${l('개띠랑 홈','ホーム','Home')}"><img src="/assets/images/brand/gd-universe-logo.png" alt="개띠랑"><span>${intro()}</span></a>
-    <nav aria-label="${intro()}">${buttons('books',label('books'))}${buttons('calendar',calendarLabel())}${buttons('visit',label('visit'))}<a href="#gallery/${languages[lang]}">${workGallery.worksLabel()}</a></nav>
+    <nav aria-label="${intro()}">${buttons('books',label('books'))}${buttons('calendar',calendarLabel())}${buttons('visit',label('visit'))}<a href="#gallery/${languages[lang]}">${workGallery.worksLabel()}</a><a class="playNav" href="/play/#${languages[lang]}">${l('책방 놀이터','本の遊び場','Playroom')}</a></nav>
     ${languageMenu()}</header>
     <main class="tour" id="main">
      <section class="stage" aria-label="${intro()}">
