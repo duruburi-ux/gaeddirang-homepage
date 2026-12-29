@@ -81,8 +81,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=shelf52/);
- assert.match(page,/works\.js\?v=shelf52/);
+ assert.match(page,/gallery\.css\?v=program54/);
+ assert.match(page,/works\.js\?v=program54/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -249,5 +249,27 @@ test('Daerim 6 and 5 have direct links on the homepage and in the searchable pro
      }
      assert.ok(card.split('data-project="')[1].split('"')[0].includes(title))
    }
+ }
+})
+
+test('Program archive keeps all eleven listings, excludes unapproved art and supplies local art in all languages',async()=>{
+ for(let lang=0;lang<3;lang++){
+  ctx.lang=lang
+  const wall=index('programs')
+  for(const title of catalog.past)assert.ok(wall.includes(title[lang]),title[lang])
+  const links=[...wall.matchAll(/data-work="([^"]+)"/g)]
+  assert.equal(links.length,9)
+  assert.doesNotMatch(wall,/october-draft|program-archive\/forest/)
+  assert.match(wall,/joint\/forest/)
+  const approved=new Set(['after','ai','books','drama','feel','fruit','heart','lake','read','walk2','walk3'])
+  const seen=new Set()
+  for(const [,id] of links){
+   const page=detail('programs',id)
+   assert.match(page,/archiveWarning/)
+   assert.doesNotMatch(page,/booking.naver.com/)
+   assert.match(page,/blog.naver.com\/gaeddirang085/)
+   for(const [,img] of page.matchAll(/src="(\/assets\/program-archive\/[^"]+)"/g)){seen.add(img.split("/").pop().split(".")[0]);assert.ok((await readFile(new URL(img.slice(1),root))).length>1000)}
+  }
+  assert.deepEqual(seen,approved)
  }
 })

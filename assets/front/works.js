@@ -219,7 +219,7 @@ const workGallery=(()=>{
    const key=button.dataset.caseImage
    const img=button.querySelector('img').cloneNode()
    const isSmall=key.startsWith('spring-')&&key!=='spring-06'&&key!=='spring-05-hd'
-   const caption=project.matches('.seasonTitles')?img.alt:project.querySelector('h2').textContent+' · '+button.querySelector('span').textContent.trim()
+   const caption=project.closest('[data-collection=programs]')?l('지난 모임','過去の集まり','Past programme')+' · '+img.alt:project.matches('.seasonTitles')?img.alt:project.querySelector('h2').textContent+' · '+button.querySelector('span').textContent.trim()
    modal.querySelector('h2').textContent=caption
    // A print-quality file may have a small shelf thumbnail. Size the viewer from the actual image.
    img.removeAttribute('width')
@@ -402,7 +402,7 @@ const workGallery=(()=>{
    switch(group(key)){
     case 'schools':return institutions().concat(educationLectures())
     case 'design':return ourBooks().concat(commissionedBooks())
-    case 'programs':return completedPrograms()
+    case 'programs':return studioArchive()
     case 'collabs':return collaborations().map(x=>({...x,key:'collabs',art:x.photos?.[0][0],ko:!x.translated,
      partner:x.category,caption:x.category}))
     case 'more':return writing()
@@ -585,6 +585,45 @@ const workGallery=(()=>{
  const showroomInvite=()=>`<section class="showroomInvite"><div><span class="folioEyebrow">WORK WITH US</span><h2>${l('함께 만들고 싶은 책이 있나요?','一緒につくりたい本はありますか？','Have a book you’d like to make?')}</h2><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</section>`
  const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 안내','集まりの案内','Programmes')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} ↗</a></nav>`
 
+ const archiveImage=id=>'/assets/program-archive/'+id+'.webp'
+ function studioArchive(){
+   const feed=l('당시 홍보물','当時の告知','Original announcement')
+   const walk=completedPrograms()[0]
+   const rows=[
+    ['walk-and-write-3-review',-1,'walk3','224502728459',12,l('회양목 열매가 벌어지면 작은 부엉이를 닮습니다. 이다솜과 겨울 호숫가를 걸으며 열매와 겨울눈을 살펴보고, 길에서 만난 자연의 조각을 작은 책에 담았습니다.','ツゲの実が開くと、小さなフクロウのよう。イ・ダソムと冬の湖畔を歩き、木の実や冬芽を観察して、小さな本にまとめました。','An open boxwood pod looks like a tiny owl. On a winter walk with Dasom Lee, the group studied seed pods and winter buds, then made little books from the things they found.'),'224532564730',[
+      ['lake',l('겨울 호숫가의 산책길','冬の湖畔の道','Winter lakeside path')],
+      ['fruit',l('손바닥 위의 회양목 열매','手のひらのツゲの実','Boxwood pods in a palm')]]],
+    ['make-my-book-1',5,'books','224450593424',10,l('아홉프레스 박지현 작가와 여섯 주 동안 원고를 다듬고 본문과 표지를 만들었습니다. 12월 4일, 책공방에 모여 인쇄를 마친 책을 처음 펼쳐 봤습니다.','アホププレスのパク・ジヒョンと6週間かけて原稿を整え、本文と表紙をデザイン。12月4日、工房で印刷を終えた本を開きました。','Over six weeks with Park Jihyun of Ahhope Press, writers worked on manuscripts, page layouts and covers. On December 4 they gathered at the studio to open their printed books.'),'224519022780'],
+    ['read-dec',0,'read','224502728459',12,l('각자 가져온 책을 45분 동안 읽고 마음에 남은 대목을 나누는 모임입니다.','持ち寄った本を45分間読み、心に残った一節を分かち合う読書会。','Readers brought a book, read for 45 minutes and shared a passage that stayed with them.')],
+    ['walk-2',1,'walk2','224466396206',11,l('이다솜과 동탄호수공원을 걸으며 눈에 들어온 풍경과 떠오른 생각을 글로 남기는 시간입니다.','イ・ダソムと東灘湖公園を歩き、目に留まった景色や思いを文章にします。','A walk through Dongtan Lake Park with Dasom Lee, writing down the sights and thoughts that surfaced.')],
+    ['heart-1',2,'heart','224466396206',11,l('감정 카드와 질문을 따라 지난 하루를 돌아보고, 그때의 마음을 자신의 말로 적습니다.','感情カードと問いを手がかりに一日を振り返り、気持ちを自分の言葉で綴ります。','Emotion cards and questions help writers revisit a day and describe how it felt in their own words.')],
+    ['drama-2',3,'drama','224466396206',11,l('일상의 한 장면을 짧은 극본으로 쓰고, 인물과 대사를 바탕으로 AI를 활용해 영상을 만드는 과정입니다.','日常の一場面を短い脚本にし、登場人物と台詞をもとにAIを活用して映像を作ります。','Writers turn an everyday scene into a short script, then use AI to bring their characters and dialogue to the screen.')],
+    ['after-work',8,'after','224402708939',9,l('두루가 고른 문장과 질문을 따라 퇴근 후 90분 동안 일하며 미뤄 둔 이야기를 씁니다.','ドゥルが選んだ文章と問いを手がかりに、仕事帰りの90分間、自分の物語を綴ります。','A 90-minute writing session after work, guided by passages and questions selected by Duru.')],
+    ['accordion',9,'feel','224401746381',9,l('감정 단어를 고르고 그날의 마음을 적어, 손으로 접은 작은 책에 담습니다.','感情を表す言葉を選び、その日の気持ちを書いて、手で折った小さな本に収めます。','Choose a word for a feeling, write about it and fold the pages into a small book.')],
+    ['ai-writing',7,'ai','224401746381',9,l('기쁨과 화, 슬픔과 즐거움에 대해 직접 쓴 글을 AI와 함께 다듬는 모임입니다.','喜怒哀楽について自分で書いた文章を、AIとともに推敲します。','Writers draft their own stories of joy, anger, sorrow and delight, then use AI to help revise them.')],
+   ]
+   return rows.map(([id,i,art,source,m,body,review,photos=[]])=>{
+    const title=i<0?walk.title:txt(catalog.past[i])
+    const date=art==='books'?l('2026년 10–12월','2026年10〜12月','Oct–Dec 2026'):l('2026년 '+m+'월','2026年'+m+'月',({9:'Sep',11:'Nov',12:'Dec'})[m]+' 2026')
+    const url=n=>'https://blog.naver.com/gaeddirang085/'+n
+    return {...(i<0?walk:{}),id,key:'programs',title,ko:i<0,year:2026,art:archiveImage(art),review,date,body,
+     partner:i<0?walk.partner:l('개띠랑 프로그램 기록','Gaeddirangのプログラム記録','Gaeddirang programme archive'),
+     photos:[[archiveImage(art),title+' · '+feed,feed]],records:photos.map(([k,t])=>[archiveImage(k),t,t]),
+     links:[...(review?[[url(review),l('모임 후기 읽기','開催レポート','Read the report')]]:[]),[url(source),l('당시 공지 원문','当時のお知らせ','Original post')]],
+    }
+   })
+ }
+ const pastNote=()=>l('종료된 모임입니다. 홍보물의 날짜·금액·신청 안내는 당시 기준입니다.','終了したプログラムです。画像内の日程・料金・申込情報は当時のものです。','These programmes have ended. Dates, fees and registration details on the posters are historical.')
+ function studioWall(items){
+   const tile=x=>`<a class="archiveTile" data-work="${x.id}" href="${path('programs',x.id)}"><img src="${x.art}" alt="" width="800" height="1000" loading="lazy"><small>${x.date} · ${x.review?l('후기와 사진','開催記録と写真','Report & photos'):l('당시 홍보물','当時の告知','Original poster')}</small><strong${x.ko?' lang="ko"':''}>${x.title}</strong></a>`
+   return `<div class="studioWall"><div class="archiveNote"><span>${pastNote()}</span><a href="#board/${languages[lang]}">${l('현재 일정 보기','今の予定を見る','Current schedule')} →</a></div>
+    <h2>${l('모임 후기','開催レポート','Studio stories')}</h2>
+    <div class="recentReports">${items.filter(x=>x.review).map(x=>`<a class="reportLink" data-work="${x.id}" href="${path('programs',x.id)}"><img src="${x.art}" alt=""><small>${x.date} · ${x.records.length?l('후기와 사진','開催記録と写真','Report & photos'):l('모임 후기','開催記録','Report')}</small><strong${x.ko?' lang="ko"':''}>${x.title} ↗</strong><p>${x.body}</p></a>`).join('')}</div>
+    <h2>${l('책공방 홍보물','プログラムの告知','Programme posters')}</h2><div class="archiveGrid">${items.filter(x=>!x.review).map(tile).join('')}</div>
+    <h2>${l('그 밖의 모임','その他の集まり','Other gatherings')}</h2>
+    <ul class="portfolioPast">${[4,6].map(i=>`<li>${txt(catalog.past[i])}</li>`).join('')}<li><a href="${path('joint','forest')}">${txt(catalog.past[10])} →</a></li></ul></div>`
+ }
+
  function collection(items){
    const tab=group(category)
    const art=items.filter(x=>x.art)
@@ -601,9 +640,7 @@ const workGallery=(()=>{
    if(tab==='schools')return `<p class="shelfLead">${l('학교·도서관·문화기관에서 진행한 글쓰기, 감정기록, 책 만들기의 실제 작업을 모았습니다.','学校・図書館・文化機関で行った執筆、感情記録、本づくりの実績です。','Writing, emotional reflection and bookmaking with schools, libraries and cultural institutions.')}</p>`+
      section(l('글이 책이 된 교육 프로젝트','本になった教育プロジェクト','Educational book projects'),institutions())+
      section(l('작가의 기관 강연·워크숍','作家の講演・ワークショップ','Guest talks and workshops'),educationLectures())+workshopCases()
-   if(tab==='programs')return `<p class="shelfLead">${l('책공방에서 읽고 쓰고 걸으며 함께한 모임의 기록입니다.','工房で一緒に読んで書いて歩いた集まりの記録です。','A record of studio gatherings for reading, writing and walking.')}</p>`+
-     section(l('모임 후기','開催記録','Gathering reports'),items)+
-     `<section class="bookSet"><h2>${l('이전에 소개한 프로그램','過去に紹介したプログラム','Previously listed programs')}</h2><ul class="portfolioPast">${catalog.past.map(t=>`<li>${txt(t)}</li>`).join('')}</ul><a class="workSource" href="#board/${languages[lang]}">${l('현재 모집·진행 일정 보기','募集中・開催中の予定を見る','See current programs and registration')} →</a></section>`
+   if(tab==='programs')return studioWall(items)
    if(tab==='more')return creators().map((name,n)=>section(name,items.filter(x=>x.person===n).concat(educationLectures().filter(x=>x.person===n)))).join('')
    return groupBlock(art,'workGrid')+groupBlock(textOnly,'workLines')
  }
@@ -616,7 +653,7 @@ const workGallery=(()=>{
    const makers=x.people?`<div class="caseTeam"><h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>${creditRows(x.people,'makers')}</div>`:''
    return `<article class="caseEntry${x.photos?'':' typeOnly'}" data-project="${x.id}">
      <div class="caseTitle"><div class="casePartner">${labelFor(x)}</div>
-       <h2${x.ko?' lang="ko"':''}>${x.title}</h2></div>
+       <h2${x.ko?' lang="ko"':''}>${x.title}</h2>${x.key==='programs'?`<p class="archiveWarning">${pastNote()}</p>`:''}</div>
      ${x.photos?caseExhibition(x):''}
      <div class="caseText">
       <p>${x.body}</p>
@@ -628,7 +665,7 @@ const workGallery=(()=>{
       ${x.extra||''}${x.photos?makers:''}${bookInfo}
      </div>
      ${!x.photos?makers:''}
-     ${caseRecords(x)}
+     ${x.records?.length?`<section class="recordShelf"><h3>${l('모임에서 남긴 장면','活動の記録','From the workshop')}</h3>${casePhotos(x.records)}</section>`:caseRecords(x)}
    </article>${x.id==='forest'?seasons():''}`
  }
  function select(key,id){

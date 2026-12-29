@@ -558,3 +558,34 @@
 #showroom-title .jpUnit{display:inline-block;max-width:100%;line-break:strict}
 #showroom-title{text-wrap:balance}
 .showroomHeader p:lang(ko){word-break:keep-all;text-wrap:pretty}
+.studioWall .archiveNote{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 20px;border-block:1px solid var(--rule);padding-block:12px;line-height:1.65;font-size:15px;color:#574f45}
+.archiveNote a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:650}
+.galleryView .studioWall h2{font-size:clamp(22px,2vw,29px);margin:48px 0 22px;line-height:1.35}
+.studioWall .archiveGrid,.recentReports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:35px clamp(16px,3vw,44px)}
+.studioWall .archiveGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.studioWall :is(.reportLink,.archiveTile){text-decoration:none;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.studioWall .reportLink{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:5%;align-items:start}
+.studioWall .reportLink img{grid-row:1/4}
+.studioWall .reportLink small{margin-top:0}
+.studioWall img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;display:block;background:#eeeae2}
+.studioWall small{display:block;font-size:14px;color:var(--accent);font-weight:650;margin:17px 0 7px;line-height:1.55}
+.studioWall strong{font:700 clamp(17px,1.5vw,22px)/1.42 var(--sans);letter-spacing:-.025em}
+.studioWall .reportLink strong{font-size:clamp(21px,1.8vw,27px)}
+.studioWall .reportLink p{font-size:16px;color:#504e45;line-height:1.75;margin:9px 0 0}
+.studioWall a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
+.galleryView .caseTitle .archiveWarning{font-size:15px;line-height:1.65;color:#785130;margin:16px 0 0}
+.galleryView [data-collection=programs] .caseEntry>.recordShelf .casePhotos{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:780px){
+.studioWall .archiveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.recentReports{grid-template-columns:1fr}
+.galleryView .studioWall h2{margin:30px 0 16px}
+.studioWall small{font-size:13px;margin:12px 0 5px}
+.galleryView [data-collection=programs] .caseEntry>.recordShelf .casePhotos{grid-template-columns:1fr}
+.galleryView [data-collection=programs] .caseEntry>.recordShelf .casePhotos img{height:auto;max-height:360px}
+}
+@media(max-width:1080px){
+ .studioWall .reportLink{display:block}
+ .studioWall .reportLink img{margin-bottom:14px}
+ .studioWall .reportLink small{display:block}
+}
+@media(min-width:600px) and (max-width:780px){.studioWall .recentReports{grid-template-columns:1fr 1fr}}
