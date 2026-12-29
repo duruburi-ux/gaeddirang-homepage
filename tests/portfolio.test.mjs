@@ -78,6 +78,10 @@ test('Home offers direct links to the four areas, and backing site resources are
  for(const key of ['design','schools','programs','more'])assert.match(src,new RegExp("\\['"+key+"'"));
  assert.match(src,/class="portfolioLinks"/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=20261228portfolio/);
- assert.match(page,/works\.js\?v=20261228portfolio/);
+ assert.match(page,/gallery\.css\?v=20261229showroom/);
+ assert.match(page,/works\.js\?v=20261229showroom/);
+});
+
+test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
+ for(let lang=0;lang<3;lang++){ctx.lang=lang; for(const key of ['all','design','schools','programs','more','collabs']){const html=index(key);assert.doesNotMatch(html,/마음빵|maeumbbang/);if(key==='all'||key==='design'){for(const id of ['moongori','forest','hojeo','daerim5'])assert.match(html,new RegExp('data-showcase="'+id+'"'));assert.match(html,/showroomRole/);assert.match(html,/showroomInvite/);}}assert.equal(workGallery.select('collabs','maeumbbang'),'');assert.doesNotMatch(index('collabs'),/마음빵/);}
 });

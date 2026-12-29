@@ -15,7 +15,7 @@ const workGallery=(()=>{
   {person:2,cover:'duru_you_should_write_too',title:'당신도 썼으면 좋겠다.',year:'2025',
    role:l('두루 글 · 그런의미에서 9월의 작가 기획전 에세이','ドゥル 文・9月の作家展のエッセイ','Exhibition essay by Duru · September featured writer')}
  ]
- const worksLabel=()=>l('작업 전시','制作実績','Our work')
+ const worksLabel=()=>l('작업 쇼룸','制作ショールーム','Work showroom')
  const notes=n=>features().filter(b=>b.person===n).map(b=>`<p class="workNote">${issue(b)} · <span lang="ko">〈${b.title}〉</span> · ${b.by}</p>`).join('')
  const byAuthor=n=>{
   const list=previous().filter(b=>b.person===n)
@@ -172,7 +172,6 @@ const workGallery=(()=>{
  const workshopCases=()=>`<details class="alsoMade"><summary>${l('수업에서 만든 작은 책','講座で作った小さな本','Small books made in class')}</summary>
  <ul>${[
   [l('여의샛강도서관','여의샛강도서관','Yeoui Saetgang Library'),l('초등 3·4학년 어린이들이 이다솜과 함께 색과 카드로 만든 나만의 감정도감','小学3・4年生がイ・ダソムと色やカードを使って作った感情図鑑','Children in grades 3 and 4 used colours and cards to make personal emotion guides with Dasom Lee')],
-  [l('책빵소 × 개띠랑','책빵소 × Gaeddirang','책빵소 × Gaeddirang'),l('마음빵 기록 워크숍에서 한 해의 기억을 접어 만든 아코디언북','一年の記憶を折り込む「마음빵」の蛇腹本ワークショップ','An accordion book of memories from the year, made at the 마음빵 workshop')],
   [l('양감초등학교 × 양감작은도서관','양감초등학교 × 양감작은도서관','Yanggam Elementary School × Yanggam Small Library'),l('사진과 글을 함께 엮는 포토북 수업','写真と文章でフォトブックを作る講座','Photo books combining images and writing')],
   [l('삼괴도서관 × 장안여자중학교','삼괴도서관 × 장안여자중학교','Samgoe Library × Jangan Girls’ Middle School'),l('식물 관찰 기록으로 만드는 작은 도감','植物の観察記録をまとめた小さな図鑑','A small field guide based on plant observations')],
   [l('대림도서관 여름 독서교실','大林図書館・夏の読書教室','Daerim Library summer reading group'),l('작가 개띠랑과 어린이들이 함께 만든 감정 진(ZINE)과 키링','作家Gaeddirangと子どもたちが作る感情のZINEとキーホルダー','Emotion zines and key rings made by children with Gaeddirang')],
@@ -317,10 +316,6 @@ const workGallery=(()=>{
     ],
     body:l('“오늘도 빵빵!” “나는 나를 믿어” “지금도 충분해!” 세 작가가 자신에게 건네고 싶은 한마디를 각자의 얼굴과 함께 담았어요.','「今日もパンで元気に！」「自分を信じる」「今のままで十分！」。3人の作家が自分に贈る言葉を、それぞれの似顔絵に添えました。','Each writer paired a character portrait with a little encouragement. A bread-filled day, a vote of confidence and a reminder that you’re already enough.'),
     by:l('문장','言葉','Messages by')+'　'+trio},
-   {id:'maeumbbang',year:'2025–2026',title:'마음빵',
-    category:l('책빵소와 고른 책','책빵소と選んだ本','Books selected with 책빵소'),
-    body:l('원주 책빵소와 함께 표지와 제목을 감쌌어요. 그날 마음에 닿는 문장 하나를 고르고 포장을 풀면 책을 만납니다.','原州の書店「책빵소」と一緒に、表紙と題名を隠して本を包みました。心に響く一文を選び、包みを開いて本と出会います。','With the Wonju bookshop 책빵소, we wrapped books to hide their covers and titles. Readers chose a line that spoke to them before unwrapping the book.'),
-    by:l('책을 고른 사람들　책빵지기·개띠랑·이다솜·두루','選書　책빵지기、Gaeddirang、イ・ダソム、ドゥル','Selected by 책빵지기, Gaeddirang, Dasom Lee and Duru')},
    {id:'blindbook',year:2026,title:'마음으로 고른 블라인드북',
     category:l('책공방의 책 고르기','本の工房での選書','Book matching at the studio'),
     body:l('이다솜의 감정카드나 두루의 키워드카드에서 끌리는 말 하나를 고르세요. 책공방에서 그 말과 어울리는 책을 골라 드립니다.','イ・ダソムの感情カードかドゥルのキーワードカードから、気になる言葉をひとつ。工房のスタッフがその言葉に合う本を選びます。','Pick a word from Dasom Lee’s emotion cards or Duru’s keyword cards. At the studio, we choose a book to match it.'),
@@ -414,6 +409,17 @@ const workGallery=(()=>{
       <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`
  }
  const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
+ // Selected projects show real outcomes rather than a list of programme names.
+ function showroom(){
+   const book=ourBooks().find(x=>x.id==='moongori'), cases=institutions();
+   const selection=[
+    [book,l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
+    [cases.find(x=>x.id==='forest'),l('문화기관 · 프로젝트 교육','文化施設・プロジェクト学習','Cultural institution · Project-based education'),l('두 계절 20회, 개인 책 15종과 공동문집 2권','二つの季節・全20回、個人作品15種と共同文集2冊','20 workshops, 15 individual books and 2 anthologies'),l('경기문화재단 · 기획·글쓰기·편집디자인','京畿文化財団・企画・執筆・編集デザイン','Gyeonggi Cultural Foundation · Planning, writing & editorial design')],
+    [cases.find(x=>x.id==='hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
+    [cases.find(x=>x.id==='daerim5'),l('도서관 · 시민 기록','図書館・市民の記録','Libraries · Community writing'),l('시민의 글을 에세이집으로, 저자의 낭독까지','市民の文章をエッセイ集に、書き手による朗読も','Community writing becomes an essay collection, with readings by its authors'),l('영등포구립 대림도서관 · 글쓰기·편집디자인·출판제작','永登浦区立大林図書館・執筆・編集デザイン・出版制作','Daerim Library · Writing, editorial design & production')]
+   ];
+   return `<section class="showroom" aria-labelledby="showroom-title"><div class="showroomHeader"><span>${l('SELECTED WORKS · 2025–2026','SELECTED WORKS · 2025–2026','SELECTED WORKS · 2025–2026')}</span><h2 id="showroom-title">${l('한 사람의 이야기에서 한 권의 책까지','一人の物語から、一冊の本へ','From a person’s story to a real book')}</h2><p>${l('작가의 원고, 어린이의 그림, 시민의 기록을 어떻게 책으로 만드는지 결과물로 만나보세요.','作家の原稿、子どもの絵、市民の記録が本になるまでを、実際の制作物でご覧ください。','See how manuscripts, children’s drawings and community stories become books, through the work itself.')}</p></div><div class="showroomGrid">${selection.map(([x,kind,result,role])=>`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}"><span class="showroomPhoto"><img src="${photoPath(x.art)}" alt="${x.title}" loading="lazy" decoding="async"></span><span class="showroomCopy"><small>${kind}</small><strong lang="ko">${x.title}</strong><span class="showroomResult">${result}</span><span class="showroomRole">${role}</span><span class="showroomMore">${l('제작 이야기 보기','制作を見る','Explore the project')} →</span></span></a>`).join('')}</div><div class="showroomInvite"><div><strong>${l('기관의 이야기도 한 권의 책이 될 수 있습니다.','あなたの施設の物語も一冊の本に。','Your institution’s story can become a book, too.')}</strong><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</div></section>`
+ }
  function collection(items){
    const tab=group(category)
    const art=items.filter(x=>x.art)
@@ -477,7 +483,7 @@ const workGallery=(()=>{
    return `<div class="galleryView">
      <div class="galleryHead">${heading}${inquiry}</div>
      ${work?'':`<p class="portfolioIntro">${lead}</p>${nav}`}
-     <div class="collections" data-collection="${tab}">${work?detail(work):collection(items)}</div>
+     <div class="collections" data-collection="${tab}">${work?detail(work):((category==='all'||tab==='design'?showroom():'')+collection(items))}</div>
    </div>`
  }
  return {render,entrance,byAuthor,credit,enlarge,select,current}
