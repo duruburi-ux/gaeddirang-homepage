@@ -102,7 +102,10 @@ const workGallery=(()=>{
   {id:'poems',year:2026,partner:l('경기도화성오산교육지원청','京畿道華城烏山教育支援庁','Hwaseong Osan Office of Education'),
    title:l('열 학교의 시가 두 권의 책으로','十校の詩から生まれた二冊','Ten schools, two poetry collections'),
    body:l('좋아하는 노래에서 마음에 남은 한 줄을 골랐습니다. 그 한 줄에서 시작한 이야기가 초등학생 123명과 중학생 145명의 시가 됐습니다.','好きな歌から心に残る一行を選ぶことから始めました。小学生123人と中学生145人が、その一行から自分の詩を書きました。','Each writer chose a line from a favourite song. From that starting point, 123 elementary and 145 middle school students wrote poems of their own.'),
-   photos:[['/assets/works/weather-print.png',l('《내 마음의 날씨》 초등편 종이책 앞표지','『내 마음의 날씨』小学生編の表紙（紙版）','내 마음의 날씨 · elementary print cover'),l('초등편 종이책 표지 · 화성오산교육지원청','小学生編の表紙 · 華城烏山教育支援庁','Elementary print cover · Hwaseong Osan Office of Education')]],
+   photos:[
+    ['/assets/works/weather-print.png',l('《내 마음의 날씨》 초등편 종이책 앞표지','『내 마음의 날씨』小学生編の表紙（紙版）','내 마음의 날씨 · elementary print cover'),l('초등편','小学生編','Elementary')],
+    ['/assets/works/growing-print.png',l('《아직 자라는 중입니다》 중등편 종이책 앞표지','『아직 자라는 중입니다』中学生編の表紙（紙版）','아직 자라는 중입니다 · middle school print cover'),l('중등편','中学生編','Middle school')]
+   ],
    volumes:[
     ['elementary',l('초등편','小学生編','Elementary'),'내 마음의 날씨','마루초 · 서경초 · 양감초 · 청연초 · 치동초',272,'979-11-992715-3-1'],
     ['middle',l('중등편','中学生編','Middle school'),'아직 자라는 중입니다','동탄목동중 · 신백중 · 예당중 · 치동중 · 화성중',212,'979-11-992715-4-8']
@@ -441,7 +444,7 @@ const workGallery=(()=>{
  const coverRatios={cover:602/900,'forest-spring-cover':931/1377,'forest-autumn-cover':931/1378,'daerim5-front':931/1389,heungeop:952/1350,'daerim6-cover':347/587}
  const paperStyle=(key,flat)=>{
    const id=key.split('/').pop().replace(/\.(jpg|webp|png)$/,'')
-   const size=paperSizes[id]
+   const size=paperSizes[id] || (flat && ['weather-print','growing-print'].includes(id) ? [329,474,0] : null)
    if(!size)return ''
    const [width,height,depth]=size
    const edge=depth*.44, projected=width*.90+edge
@@ -470,15 +473,17 @@ const workGallery=(()=>{
      const edge=spine?image(spine):image(key)
      return `<span class="book34${key==='hojeo'?' real34':''}" style="${style}"${hidden?' hidden':''}><span class="edge34"${spine?' data-spine="art"':''}>${edge}</span><span class="face34">${image(key,desc)}</span></span>`
    }
-   return coverPair(x)?mock('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+mock('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology'),true):mock(x.art)
+   return coverPair(x)?mock('forest-spring-cover',l('봄 문집','春の文集','Spring anthology'))+mock('forest-autumn-cover',l('가을 문집','秋の文集','Autumn anthology'),true):mock(x.art,x.printAlt)
  }
  function withSeasons(x,link){
    if(!coverPair(x))return link
    return `<div class="seasonBooks"><div class="switch38" role="group" aria-label="${l('숲의 문장들 표지','表紙を選ぶ','Choose a cover')}">${[l('봄','春','Spring'),l('가을','秋','Fall')].map((s,n)=>`<button type="button" data-season="${n}" aria-pressed="${!n}">${s}</button>`).join('')}</div>${link}</div>`
  }
 
+ const printPair=(x,cls,mode)=>`<span class="poemPair">${x.photos.map(([art,alt])=>`<span class="${cls}">${displayArt({...x,art,printAlt:alt},mode,true)}</span>`).join('')}</span>`
  const sourceCoverCount=x=>x.id==='forest'?2:x.id==='daerim5'?1:0
  const caseExhibition=x=>{
+   if(x.id==='poems')return `<div class="caseExhibition"><section class="coverShelf">${casePhotos(x.photos)}</section></div>`
    const count=sourceCoverCount(x)
    return count?`<div class="caseExhibition"><section class="coverShelf" aria-label="${l('책 표지','本の表紙','Book covers')}">${casePhotos(x.photos.slice(0,count))}</section></div>`:casePhotos(x.photos)
  }
@@ -488,7 +493,7 @@ const workGallery=(()=>{
  const itemLink=x=>{
    const name=`<strong${x.ko||x.id==='poems'?' lang="ko"':''}>${x.listing||x.title}</strong>`
    const line=`<small>${x.year!=null?x.year+' · ':''}${x.caption}</small>`
-   const art=x.art?`<span class="workArt${coverPair(x)?' coverPair':''}">${displayArt(x)}</span>`:''
+   const art=x.id==='poems'?printPair(x,'workArt','lazy'):x.art?`<span class="workArt${coverPair(x)?' coverPair':''}">${displayArt(x)}</span>`:''
    return withSeasons(x,`<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
       <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`)
  }
@@ -505,7 +510,7 @@ const workGallery=(()=>{
     [find('hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [find('heungeop'),l('흥업초등학교 · 학급 문집','흥업초등학교・学級文集','Heungeop Elementary · Class anthology'),l('다섯 가지 마음을 글과 두 컷 만화로','五つの気持ちを文章と二コマ漫画で','Five emotions in words and two-panel comics'),l('문막교육도서관 · 수업·편집·디자인·인쇄','文幕教育図書館・授業・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [ourBooks().find(x=>x.id==='moongori'),l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
-    [{...find('poems'),title:'내 마음의 날씨'},l('화성오산교육지원청','華城烏山教育支援庁','Hwaseong Osan Office of Education'),l('초등학생 123명이 쓴 동시집과 중등편 《아직 자라는 중입니다》','小学生123人の詩集と中学生編『아직 자라는 중입니다』','Poems by 123 elementary students and the companion middle school collection'),l('개띠랑 · 편집·표지 디자인','Gaeddirang · 編集・装丁','Gaeddirang · Editing & cover design')],
+    [find('poems'),l('화성오산교육지원청','華城烏山教育支援庁','Hwaseong Osan Office of Education'),l('초등학생 123명과 중학생 145명이 쓴 두 권의 시집','小学生123人と中学生145人による二冊の詩集','Two collections by 123 elementary and 145 middle school students'),l('개띠랑 · 편집·표지 디자인','Gaeddirang · 編集・装丁','Gaeddirang · Editing & cover design')],
    ]
    const records=[
     ...commissionedBooks().map(x=>[x,x.caption,l('편집·디자인','編集・デザイン','Editing & design')]),
@@ -541,9 +546,9 @@ const workGallery=(()=>{
      </div>
      <div class="workFilters" role="group" aria-label="${l('작업별로 보기','分野で絞り込む','Filter projects')}">${groups.map(g=>`<button type="button" data-filter-work="${g.id}" aria-pressed="${selected.id===g.id}">${g.label} <small>${g.items.length}</small></button>`).join('')}</div>
      ${covers.length?`     <div class="showroomGrid">${covers.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
-       <span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager',true)}</span>
+       ${x.id==='poems'?printPair(x,'showroomPhoto','eager'):`<span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager',true)}</span>`}
        <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
-         <span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
+         <span class="showroomTitle"><strong lang="ko">${x.id==='poems'?x.listing:x.title}</strong><span aria-hidden="true">↗</span></span>
          <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
        </span></a>`)).join('')}</div>`:''}
      ${records.length?`<h3 class="creditsTitle51">${l("시집과 기록집, 수업과 협업","詩集と記録集、講座とコラボ","Poetry, local histories and collaborations")}</h3><div class="projectIndex51">${records.map(([x,kind,role])=>`<a href="${path(x.key,x.id)}" data-showcase="${x.id}">

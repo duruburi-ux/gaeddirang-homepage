@@ -82,8 +82,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=program54/);
- assert.match(page,/works\.js\?v=weather55/);
+ assert.match(page,/gallery\.css\?v=poems56/);
+ assert.match(page,/works\.js\?v=poems56/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -144,7 +144,9 @@ test('Standing books on the home shelf and in the commissioned collections, with
  for(let lang=0;lang<3;lang++){
    ctx.lang=lang
    const main=index('all')
-   assert.equal((main.match(/class="book34(?: real34)?"/g)||[]).length,7)
+   assert.equal((main.match(/class="book34(?: real34)?"/g)||[]).length,9)
+   assert.match(main,/weather-print\.png.*growing-print\.png/s)
+   assert.match(detail("schools","poems"),/weather-print\.png.*growing-print\.png/s)
    assert.match(main,/data-season="1"/)
    assert.match(main,/class="book34 real34"/)
    for(const tab of ['design','schools']){
@@ -194,7 +196,7 @@ test('Home and selected works show front covers without the fair spine',async()=
  for(let lang=0;lang<3;lang++){
    ctx.lang=lang
    const main=index('all')
-   assert.equal((main.match(/data-flat/g)||[]).length,7)
+   assert.equal((main.match(/data-flat/g)||[]).length,9)
    assert.doesNotMatch(main,/edge34/)
  }
 })

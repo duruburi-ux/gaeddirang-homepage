@@ -589,3 +589,11 @@
  .studioWall .reportLink small{display:block}
 }
 @media(min-width:600px) and (max-width:780px){.studioWall .recentReports{grid-template-columns:1fr 1fr}}
+
+/* A shared entry with one full shelf position per printed volume. */
+.galleryView :is([data-showcase="poems"],[data-work="poems"]){grid-column:span 2}
+.galleryView .poemPair{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2.4vw,32px)}
+.galleryView .poemPair :is(.showroomPhoto,.workArt){grid-column:auto}
+.galleryView [data-project="poems"] .coverShelf .casePhotos button{justify-content:flex-start;background:#efede8}
+.galleryView [data-project="poems"] .coverShelf .casePhotos img{max-width:290px}
+@media(max-width:540px){.galleryView .poemPair{gap:12px}}
