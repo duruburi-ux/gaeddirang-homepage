@@ -548,8 +548,12 @@ const workGallery=(()=>{
      ${covers.length?`     <div class="showroomGrid">${covers.map(([x,kind,result,role],i)=>withSeasons(x,`<a class="showroomCard" href="${path(x.key,x.id)}" data-showcase="${x.id}">
        ${x.id==='poems'?printPair(x,'showroomPhoto','eager'):`<span class="showroomPhoto${coverPair(x)?' coverPair':''}">${displayArt(x,'eager',true)}</span>`}
        <span class="showroomCopy"><span class="showroomMeta"><small>${kind}</small><span aria-hidden="true">0${i+1}</span></span>
-         <span class="showroomTitle"><strong lang="ko">${x.id==='poems'?x.listing:x.title}</strong><span aria-hidden="true">↗</span></span>
-         <span class="showroomResult">${result}</span><span class="showroomRole">${role}</span>
+         ${x.id==='poems'?x.volumes.map(([,name,title],n)=>`<span class="volumeLine">
+           <span>${name} · ${l('학생 작가 '+[123,145][n]+'명','児童・生徒'+[123,145][n]+'人',[123,145][n]+' student poets')}</span>
+           <strong lang="ko">${title}</strong></span>`).join(''):`<span class="showroomTitle"><strong lang="ko">${x.title}</strong><span aria-hidden="true">↗</span></span>
+         <span class="showroomResult">${result}</span>`}
+         <span class="showroomRole">${role}</span>
+         ${x.id==='poems'?`<span class="poemOpen">${l('두 권 살펴보기','二冊を見る','Explore both books')} <span aria-hidden="true">→</span></span>`:''}
        </span></a>`)).join('')}</div>`:''}
      ${records.length?`<h3 class="creditsTitle51">${l("시집과 기록집, 수업과 협업","詩集と記録集、講座とコラボ","Poetry, local histories and collaborations")}</h3><div class="projectIndex51">${records.map(([x,kind,role])=>`<a href="${path(x.key,x.id)}" data-showcase="${x.id}">
        <small>${x.year} · ${kind}</small>

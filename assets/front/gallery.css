@@ -597,3 +597,23 @@
 .galleryView [data-project="poems"] .coverShelf .casePhotos button{justify-content:flex-start;background:#efede8}
 .galleryView [data-project="poems"] .coverShelf .casePhotos img{max-width:290px}
 @media(max-width:540px){.galleryView .poemPair{gap:12px}}
+
+.galleryView .showroomMeta small,.galleryView .projectIndex51 small{font-size:.9375rem;line-height:1.5}
+.galleryView .showroomResult,.galleryView .projectIndex51 span{font-size:1rem;color:#353c33}
+.galleryView .showroomRole{font-size:.9375rem;color:#394236}
+.galleryView .showroomMeta>span{font-size:.875rem;color:#51584d}
+.galleryView [data-showcase=poems] .showroomCopy{gap:0;overflow-wrap:anywhere}
+.galleryView .volumeLine{display:grid;gap:3px;border-bottom:1px solid #d6d4c9;padding:clamp(12px,1.25vw,20px) 0;color:#394236;font-size:1rem;line-height:1.5}
+.galleryView .volumeLine strong{font:700 clamp(1.375rem,2vw,1.875rem)/1.35 var(--sans-ko);color:#242920;letter-spacing:-.025em;word-break:keep-all}
+.galleryView [data-showcase=poems] .showroomRole{padding-top:14px;font-size:1rem}
+.galleryView .poemOpen{font-weight:700;color:#23523d;font-size:1rem;line-height:1.5;margin-top:12px}
+@media(min-width:930px){
+ .galleryView .showroomGrid [data-showcase=poems]{display:grid;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(15px,2.4vw,32px);align-items:center}
+ .galleryView [data-showcase=poems] .poemPair{grid-column:span 2}
+ .galleryView [data-showcase=poems] .showroomCopy{padding:0}
+}
+@media(max-width:540px){
+ .galleryView .showroomMeta small,.galleryView .showroomRole{font-size:.875rem}
+ .galleryView .showroomResult{font-size:.9375rem}
+ .galleryView [data-showcase=poems] .showroomMeta small{font-size:1rem}
+}
