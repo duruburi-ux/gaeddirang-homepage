@@ -462,7 +462,7 @@ const workGallery=(()=>{
    ['heungeop','/assets/works/heungeop-spine.png'],
    ['/assets/books/gaeddirang_korea_bread_odyssey.jpg','/assets/works/bread-odyssey-spine.png']
  ])
- const displayArt=(x,mode='lazy',flat=['joint','schools'].includes(x.key))=>{
+ const displayArt=(x,mode='lazy',flat=['design','joint','schools'].includes(x.key))=>{
    const image=(key,description='')=>`<img src="${photoPath(key)}" loading="${mode}" decoding="async" alt="${description}">`
    if(!['schools','joint','design','more'].includes(x.key)||x.id?.startsWith('wind-'))return image(x.art)
    const mock=(key,desc='',hidden=false)=>{

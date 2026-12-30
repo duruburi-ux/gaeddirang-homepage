@@ -83,7 +83,7 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
  assert.match(page,/gallery\.css\?v=read57/);
- assert.match(page,/works\.js\?v=read57/);
+ assert.match(page,/works\.js\?v=flat58/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -198,6 +198,9 @@ test('Home and selected works show front covers without the fair spine',async()=
    const main=index('all')
    assert.equal((main.match(/data-flat/g)||[]).length,9)
    assert.doesNotMatch(main,/edge34/)
+   const design=index("design")
+   assert.doesNotMatch(design,/edge34|face34|data-spine|spine\.png/)
+   assert.match(design,/data-flat[^>]*><img src="\/assets\/moongori\/cover.png"/)
  }
 })
 
