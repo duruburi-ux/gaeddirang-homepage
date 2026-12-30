@@ -617,3 +617,20 @@
  .galleryView .showroomResult{font-size:.9375rem}
  .galleryView [data-showcase=poems] .showroomMeta small{font-size:1rem}
 }
+
+/* Use the visible cover's intrinsic width so the shadow hugs the artwork. */
+#front [data-collection="design"] .workArt .book34[data-flat] {
+  place-self:center;
+  height:70%;
+  width:max-content;
+  aspect-ratio:auto;
+  margin:0;
+}
+#front [data-collection="design"] .workArt .book34[data-flat]:not(.real34) img {
+  width:auto;
+  height:100%;
+}
+#front [data-collection="design"] .workArt .book34.real34[data-flat] {
+  width:auto;
+  aspect-ratio:var(--shape);
+}

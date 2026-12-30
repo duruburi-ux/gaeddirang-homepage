@@ -82,7 +82,7 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=read57/);
+ assert.match(page,/gallery\.css\?v=height59/);
  assert.match(page,/works\.js\?v=flat58/);
 });
 
