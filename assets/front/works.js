@@ -102,6 +102,7 @@ const workGallery=(()=>{
   {id:'poems',year:2026,partner:l('경기도화성오산교육지원청','京畿道華城烏山教育支援庁','Hwaseong Osan Office of Education'),
    title:l('열 학교의 시가 두 권의 책으로','十校の詩から生まれた二冊','Ten schools, two poetry collections'),
    body:l('좋아하는 노래에서 마음에 남은 한 줄을 골랐습니다. 그 한 줄에서 시작한 이야기가 초등학생 123명과 중학생 145명의 시가 됐습니다.','好きな歌から心に残る一行を選ぶことから始めました。小学生123人と中学生145人が、その一行から自分の詩を書きました。','Each writer chose a line from a favourite song. From that starting point, 123 elementary and 145 middle school students wrote poems of their own.'),
+   photos:[['/assets/works/weather-print.png',l('《내 마음의 날씨》 초등편 종이책 앞표지','『내 마음의 날씨』小学生編の表紙（紙版）','내 마음의 날씨 · elementary print cover'),l('초등편 종이책 표지 · 화성오산교육지원청','小学生編の表紙 · 華城烏山教育支援庁','Elementary print cover · Hwaseong Osan Office of Education')]],
    volumes:[
     ['elementary',l('초등편','小学生編','Elementary'),'내 마음의 날씨','마루초 · 서경초 · 양감초 · 청연초 · 치동초',272,'979-11-992715-3-1'],
     ['middle',l('중등편','中学生編','Middle school'),'아직 자라는 중입니다','동탄목동중 · 신백중 · 예당중 · 치동중 · 화성중',212,'979-11-992715-4-8']
@@ -504,9 +505,9 @@ const workGallery=(()=>{
     [find('hojeo'),l('학교 · 어린이 출판','学校・子どもの出版','Schools · Children’s publishing'),l('어린이들의 글과 그림이 한 권의 문집으로','子どもたちの文と絵が一冊の文集に','Children’s words and drawings become a class book'),l('원주 문막교육도서관 · 수업·편집·디자인·인쇄','原州 文幕教育図書館・講座・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [find('heungeop'),l('흥업초등학교 · 학급 문집','흥업초등학교・学級文集','Heungeop Elementary · Class anthology'),l('다섯 가지 마음을 글과 두 컷 만화로','五つの気持ちを文章と二コマ漫画で','Five emotions in words and two-panel comics'),l('문막교육도서관 · 수업·편집·디자인·인쇄','文幕教育図書館・授業・編集・デザイン・印刷','Munmak Education Library · Workshops, editing, design & print')],
     [ourBooks().find(x=>x.id==='moongori'),l('독립출판 · 소설과 음악','独立出版・小説と音楽','Independent publishing · Fiction & music'),l('여섯 편의 소설과 여섯 곡의 음악을 한 권에','六編の小説と六曲の音楽を一冊に','Six stories and six original tracks in one book'),l('기획·편집·북디자인 | 개띠랑','企画・編集・装丁 | Gaeddirang','Planning, editing & design | Gaeddirang')],
+    [{...find('poems'),title:'내 마음의 날씨'},l('화성오산교육지원청','華城烏山教育支援庁','Hwaseong Osan Office of Education'),l('초등학생 123명이 쓴 동시집과 중등편 《아직 자라는 중입니다》','小学生123人の詩集と中学生編『아직 자라는 중입니다』','Poems by 123 elementary students and the companion middle school collection'),l('개띠랑 · 편집·표지 디자인','Gaeddirang · 編集・装丁','Gaeddirang · Editing & cover design')],
    ]
    const records=[
-    [find('poems'),l('화성오산교육지원청','華城烏山教育支援庁','Hwaseong Osan Office of Education'),l('초등·중등 시집','小・中学生の詩集','Student poetry')],
     ...commissionedBooks().map(x=>[x,x.caption,l('편집·디자인','編集・デザイン','Editing & design')]),
     ...['mundeuk','writers-study','bread-detective','pencils','memez'].map(id=>{
       const x=collabs.find(c=>c.id===id)

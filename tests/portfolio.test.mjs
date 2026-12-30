@@ -28,6 +28,7 @@ test('Known legacy school and published-book routes are preserved and nine annua
  const design=index('design');
  for(const id of ['poems','hojeo','heungeop','forest','daerim6','daerim5','moongori','village-stories-2026'])assert.match(design,new RegExp('data-work="'+id+'"'));
  assert.match(detail('schools','poems'),/내 마음의 날씨/);
+ assert.match(detail("schools","poems"),/weather-print\.png/);
  assert.match(detail('schools','poems'),/아직 자라는 중입니다/);
  for(const [key,id] of [['schools','hojeo'],['schools','heungeop'],['joint','forest'],['joint','daerim6'],['joint','daerim5']])assert.match(detail(key,id),new RegExp('data-project="'+id+'"'));
  const village=detail('design','village-stories-2026');
@@ -82,7 +83,7 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
  assert.match(page,/gallery\.css\?v=program54/);
- assert.match(page,/works\.js\?v=program54/);
+ assert.match(page,/works\.js\?v=weather55/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
