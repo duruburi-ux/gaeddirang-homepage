@@ -195,7 +195,7 @@ const workGallery=(()=>{
  }[slug]||'')
  const designNotes=()=>[
   l('장두루가 밤마다 산책하듯 불안을 들여다본 산문집입니다. 원고를 다듬고 책의 모양을 정하는 일을 개띠랑과 두루가 함께했습니다.','ドゥルが不安を見つめたエッセイ集。原稿を整えるところから本のデザインまで、二人で手がけました。','Duru’s essays explore what it feels like to live with anxiety. Gaeddirang and Duru worked together on the manuscript and the design.'),
-  l('신태림 작가가 쓴 단편 여섯 편과 직접 만든 북OST 여섯 곡을 한 권에 담았습니다. 읽다가 QR로 음악을 들을 수 있는 소설집입니다.','シン・テリムの短編六編と本人が制作した六曲のブックOSTを一冊に収めました。QRコードから音楽を聴けます。','Six short stories and six original pieces of music by Shin Taerim are gathered in one volume. Readers can listen to the music via QR codes.'),
+  l('늘 손을 뻗던 문고리가 낯설게 느껴진 적 있나요? 신태림은 익숙한 물건과 가까운 사람 사이에 스미는 불안을 여섯 편의 소설로 썼습니다. QR로 작가가 직접 만든 여섯 곡을 들으며 방금 읽은 장면을 다시 떠올려 보세요.','いつものドアノブが、ふと見慣れないものに思えたことはありませんか。シン・テリムは身近な物や人との間に忍び込む不安を六つの短編に描きました。QRコードから作者自身が作った六曲を聴き、読み終えた場面を思い浮かべてみてください。','Has a familiar doorknob ever felt strange in your hand? In six stories, Shin Taerim follows the unease that creeps into everyday objects and close relationships. Scan the QR code for six original pieces by the author and picture the scene you just read.'),
   l('두루가 우울의 바깥으로 한 걸음씩 나아가며 쓴 글입니다. 작가 개띠랑이 그린 그림이 본문에서 표지까지 이어집니다.','ドゥルが一歩ずつ歩み出す日々を綴りました。作家Gaeddirangが挿絵と表紙デザインを手がけました。','Duru writes about taking small steps through depression. Gaeddirang illustrated the book and designed its cover.')
  ]
  const creditRows=(pairs,cls)=>`<dl class="${cls}">${pairs.map(([key,text])=>`<div><dt>${key}</dt><dd>${text}</dd></div>`).join('')}</dl>`
@@ -490,12 +490,134 @@ const workGallery=(()=>{
  const caseRecords=x=>sourceCoverCount(x)?`<section class="recordShelf"><h3>${l('실물·제작 기록','実物・制作記録','Books & production archive')}</h3>${casePhotos(x.photos.slice(sourceCoverCount(x)))}</section>`:''
 
  const labelFor=x=>x.year!=null?`<span>${x.year}</span> · ${x.partner}`:x.partner
+ // Gallery labels are editorial copy. Titles and credits come from the catalogue.
+ const exhibitLabels={
+ "gaeddirang_baekbbang1": [
+  "제주에서 강릉까지, 여행지를 고르는 기준은 딱 하나. 그곳에 먹고 싶은 빵이 있을 것. 개띠랑이 빵집을 찾아다니며 만난 사람과 동네를 만화로 그렸다.",
+  "済州島から江陵まで、パン屋をめぐる旅。パンが縁で出会った人々と街の日常を漫画に。",
+  "From Jeju to Gangneung, Gaeddirang draws the people and neighbourhoods discovered one bakery at a time."
+ ],
+ "dasom_all_emotions_atlas": [
+  "“오늘 기분이 어때?” 묻는 말에 늘 “그냥”이라고 답한다면, 이다솜이 그린 서른두 가지 감정 사이에서 지금 내 마음에 가까운 말을 골라 보자.",
+  "「今日の気分は？」言葉に詰まったら、32の感情を描いた絵から今の気持ちを探してみよう。",
+  "How are you feeling? When the words won’t come, try looking through Dasom’s drawings of 32 emotions."
+ ],
+ "duru_anxiety_night_walk": [
+  "잠자리에 들면 오히려 또렷해지는 걱정들. 두루는 불면과 우울로 잠들지 못한 밤부터 다시 아침을 맞기까지의 시간을 산문으로 옮겼다.",
+  "眠れない夜、ドゥルは不安と並んで歩く。朝が来るまでの時間を綴ったエッセイ集。",
+  "On sleepless nights, anxiety walks beside Duru. These essays follow the hours until morning."
+ ],
+ "collective_breadful_day_needed": [
+  "오늘 하루를 딱 한 장 남긴다면? 개띠랑은 좋아하는 것을, 다솜은 감정을, 두루는 속마음을 기록했다. 세 사람의 서로 다른 하루가 나란히 놓인 그림 에세이.",
+  "好きなもの、今日の気分、胸の内。三人三様の一日を並べたイラストエッセイ。",
+  "One illustrated book, three ways of keeping a diary. What did I love today? How did I feel? What did I keep to myself?"
+ ],
+ "gaeddirang_baekbbang2": [
+  "첫 권에서 빵집을 따라 길을 나섰다면, 두 번째 여행에서는 사람이 보인다. 서울에서 제주까지, 빵 한 조각이 이어 준 인연에 개띠랑은 ‘빵연’이라는 이름을 붙였다.",
+  "パンが結んだ縁を、作者は「빵연（パン縁）」と呼ぶ。旅の二年目、出会った人たちが漫画の主役に。",
+  "In the second year of this comics journey, the people take centre stage. The artist calls these friendships 빵연, bonds made over bread."
+ ],
+ "dasom_uncomfortable_is_uncomfortable": [
+  "질투가 날 때, 이미 지나간 일이 자꾸 후회될 때, 그 마음과 어떻게 지낼까? 이다솜이 얼른 덮어 두고 싶던 서른다섯 가지 감정에 하나씩 말을 건넨다.",
+  "嫉妬や後悔にも話しかけられるだろうか。ダソムが目を背けたくなる35の感情と向き合う。",
+  "What would you say to jealousy or regret? Dasom sits down with 35 feelings she would rather avoid."
+ ],
+ "dasom_caught_my_emotion": [
+  "어느 날 감정이 몽땅 사라졌다! 기쁨과 슬픔, 화와 두려움을 찾아 떠나는 동화. 아이와 한 장씩 넘기며 서로에게 물어보자. “넌 어떤 감정을 제일 먼저 찾을래?”",
+  "ある日、感情が全部消えた！喜び、悲しみ、怒り、怖さを探しにいく、親子で読める物語。",
+  "One day, every feeling disappears. A read-aloud adventure in search of joy, sadness, anger and fear."
+ ],
+ "duru_someday_want_live_well": [
+  "하루를 버티기 위해 쓰기 시작한 글에 어느 날 ‘잘 살고 싶다’는 마음이 고개를 든다. 우울과 무기력 속에서 두루가 그 마음을 발견하기까지의 기록.",
+  "一日を乗り切るために書いた文章から、もう一度ちゃんと生きたいという思いが芽生えた。初版と改訂版を見比べて。",
+  "Duru wrote to get through each day and found a wish to live well again. Compare the covers of the first and revised editions."
+ ],
+ "duru_toward_outside_of_depression": [
+  "우울한 날에도 바깥이 궁금해지는 순간이 있다. 두루가 조금씩 세상에 다가간 날들을 적고, 개띠랑이 표지부터 본문까지 그림을 그렸다.",
+  "ドゥルがふたたび外の世界に目を向けた瞬間。表紙から本文まで、Gaeddirangの絵がその歩みに寄り添う。",
+  "Duru records small moments of reaching out while living with depression. Gaeddirang’s drawings accompany the essays from the cover in."
+ ],
+ "collective_gray_hair_so_what": [
+  "흰머리 한 올을 발견했다. 그런데 그 옆에 요정까지 있다면? 이다솜과 두루의 글에 개띠랑의 그림이 더해진, 나이 드는 이야기.",
+  "初めて見つけた白髪の隣に妖精がいたら？ 三人がユーモアたっぷりに語る、年を重ねる話。",
+  "What if a fairy appeared next to your first grey hair? Dasom and Duru write about growing older with humour, with illustrations by Gaeddirang."
+ ],
+ "moongori": [
+  "낯익은 물건과 가까운 사람 사이로 불안이 스며든다. 단편 한 편을 읽고 QR로 한 곡을 들어 보자. 여섯 편의 소설도, 여섯 곡의 음악도 신태림이 만들었다.",
+  "見慣れた物や身近な人との間に忍び込む不安。短編六編を読み、QRコードから作者自身が作った六曲を聴く。",
+  "Unease creeps into familiar objects and close relationships. Read six stories, then scan the QR code to hear six tracks by the author."
+ ],
+ "gaeddirang_bread_q_card": [
+  "빵을 나눠 먹다가 한 장씩. 취향에서 기억으로, 기억에서 사람 이야기로 대화가 옮겨 간다.",
+  "パンを分け合いながら一枚ずつ。好みの話が、思い出や大切な人の話へと広がっていく。",
+  "Share some bread and draw a question. A conversation about taste can lead to a memory, then to someone you miss."
+ ],
+ "dasom_32_emotion_cards": [
+  "오늘의 마음과 가장 닮은 그림을 골라 보세요. 서른두 가지 감정에 붙은 이름과 뜻을 함께 읽는 카드.",
+  "今の気分にいちばん近い絵を選んでみてください。32の感情の名前と意味を一緒に読めるカード。",
+  "Pick a picture that matches your mood. Discover the names and meanings of 32 emotions together."
+ ],
+ "dasom_35_uncomfortable_emotion_cards": [
+  "같은 감정도 사람마다 불편한 정도가 다르다. 카드에 표시된 지수와 내가 느끼는 불편함을 비교해 보세요.",
+  "同じ感情でも、居心地の悪さは人それぞれ。カードの数値と、自分の感じ方を比べてみてください。",
+  "How uncomfortable does a feeling make you? Compare your answer with the rating on the card."
+ ],
+ "duru_check_card1": [
+  "두루의 산문에서 고른 낱말 하나가 내 글의 첫 줄이 된다. 카드를 뽑고 떠오른 장면을 적어 보세요.",
+  "ドゥルのエッセイから選んだ一語が、あなたの文章の書き出しに。浮かんだ情景を書いてみてください。",
+  "Start with one word from Duru’s essays. Write down the first scene it brings to mind."
+ ],
+ "duru_check_card2": [
+  "《우울의 바깥을 향하며》의 문장에 빈칸이 있다. 그 자리를 내 말로 채우며 읽는 글쓰기 카드.",
+  "『우울의 바깥을 향하며』の一節に残された空欄。自分の言葉を入れて読み返す、書くためのカード。",
+  "A sentence from Duru’s essays has a gap. Fill it in with your own words, then read it back."
+ ],
+ "daerim6": [
+  "일곱 작가가 여덟 번 만나 각자의 사계절을 쓰고 다듬었다. 글과 이미지로 엮은 192쪽의 계절도감.",
+  "七人が八回集まり、それぞれの四季を書き、推敲した。文章とイメージで綴る192ページの図鑑。",
+  "Seven writers met eight times to revisit their seasons. Words and images fill this 192-page collection."
+ ],
+ "daerim5": [
+  "자기 감정을 쓰고 고쳐 한 권으로 엮은 시민 작가들. 출판기념회에서는 직접 쓴 문장을 소리 내어 읽었다.",
+  "自分の気持ちを書き、推敲して一冊に。出版記念会では市民作家たちが自作を朗読した。",
+  "Local writers shaped their feelings into essays, then read their own words aloud at the book launch."
+ ],
+ "forest": [
+  "같은 숲을 봄과 가을에 걸으면 어떤 문장이 남을까? 개인 책 15종과 두 계절의 공동문집이 탄생했다.",
+  "同じ森を春と秋に歩いたら、どんな言葉が残るだろう。個人の本15点と季節ごとの文集二冊が生まれた。",
+  "What changes when you walk the same woods in spring and autumn? Explore two seasonal anthologies from a project that also produced 15 individual books."
+ ],
+ "hojeo": [
+  "매일 다니는 학교가 마음 탐험의 무대가 됐다. 세 학년 어린이의 글과 그림을 모은 한 권의 문집.",
+  "通い慣れた学校が心を探検する舞台に。三つの学年の子どもたちの文章と絵を一冊に。",
+  "Children from three grades explore their feelings on familiar school grounds through writing and drawing."
+ ],
+ "heungeop": [
+  "기쁨, 분노, 당황, 슬픔, 응원. 한 반 아이들의 글과 두 컷 만화를 다섯 장으로 엮었다.",
+  "喜び、怒り、戸惑い、悲しみ、応援。ひとクラスの文章と二コマ漫画を全五章に。",
+  "One class, five chapters. Children tell their stories in words and two-panel comics."
+ ],
+ "poems": [
+  "좋아하는 노래에서 한 줄을 골랐다. 열 학교 학생들이 그 한 줄에서 출발해 자기만의 시를 썼다.",
+  "好きな歌から一行を選ぶ。十校の子どもたちが、そこから自分だけの詩を書いた。",
+  "Each student chose a line from a favourite song. Across ten schools, those lines became starting points for poems."
+ ],
+ "village-stories-2026": [
+  "영등포의 마을과 사람들을 기록한 원고를 개띠랑이 편집하고 디자인했다.",
+  "永登浦のまちと人々を記録した原稿をGaeddirangが編集し、デザインを手がけた。",
+  "Gaeddirang edited and designed this collection of stories about Yeongdeungpo and its people."
+ ]
+}
+ const exhibitLabel=x=>txt(exhibitLabels[x.book==null?x.id:catalog.books[x.book].slug]||['','',''])
  const itemLink=x=>{
+   const label=group(category)==='design'?exhibitLabel(x):''
+
    const name=`<strong${x.ko||x.id==='poems'?' lang="ko"':''}>${x.listing||x.title}</strong>`
-   const line=`<small>${x.year!=null?x.year+' · ':''}${x.caption}</small>`
+   const byline=x.book!=null&&group(category)==='design'&&catalog.books[x.book].kind==='book'?txt(catalog.books[x.book].by):x.caption
+   const line=`<small>${x.year!=null?x.year+' · ':''}${byline}</small>`
    const art=x.id==='poems'?printPair(x,'workArt','lazy'):x.art?`<span class="workArt${coverPair(x)?' coverPair':''}">${displayArt(x)}</span>`:''
    return withSeasons(x,`<a href="${path(x.key,x.id)}" data-work="${x.id}" class="${x.art?'workTile':'workLine'}">${art}
-      <span class="workCaption">${name}${line}</span><span class="openArrow" aria-hidden="true">›</span></a>`)
+      <span class="workCaption">${name}${line}${label?`<span class="exhibitLabel">${label}</span>`:''}</span><span class="openArrow" aria-hidden="true">›</span></a>`)
  }
  const groupBlock=(list,cls)=>list.length?`<div class="${cls}">${list.map(itemLink).join('')}</div>`:''
  // Selected projects show real outcomes rather than a list of programme names.
@@ -634,6 +756,13 @@ const workGallery=(()=>{
     <ul class="portfolioPast">${[4,6].map(i=>`<li>${txt(catalog.past[i])}</li>`).join('')}<li><a href="${path('joint','forest')}">${txt(catalog.past[10])} →</a></li></ul></div>`
  }
 
+ function readingRoom(){
+   return `<section class="readerStart">
+     <div><h3>${l('“나도 개띠인데!”','「私もいぬ年です！」','“I was born in the Year of the Dog, too!”')}</h3>
+     <p>${l('‘개띠와 함께’라는 뜻의 개띠랑은 빵을 찾아 떠난 여행과 말로 다 못 한 마음을 책으로 만듭니다. 개띠랑이 펴낸 열한 권 중 어떤 책에 내 이야기가 있을까요?','「いぬ年の人と一緒に」という意味のGaeddirang。パンを探す旅や、言葉にしにくい気持ちを本にしています。Gaeddirangの本11冊の中に、あなたの物語もあるでしょうか。','Gaeddirang means “with someone born in the Year of the Dog.” We make books about journeys in search of bread and feelings that are hard to put into words. Which of our eleven books has a little of your story in it?')}</p></div>
+     <img src="/assets/images/gaeddirang-book-presenter.webp" alt="">
+   </section>`
+ }
  function collection(items){
    const tab=group(category)
    const art=items.filter(x=>x.art)
@@ -642,7 +771,7 @@ const workGallery=(()=>{
    if(tab==='design'){
      const books=items.filter(x=>x.book!=null&&catalog.books[x.book].kind==='book')
      const cards=items.filter(x=>x.book!=null&&catalog.books[x.book].kind==='card')
-     return `<p class="shelfLead">${l('개띠랑이 펴낸 책과 기관·학교·도서관의 출판 제작을 살펴보세요. 책마다 편집·디자인·제작·발행의 역할을 구분했습니다.','自社の本と学校・図書館などの出版制作をご覧ください。編集・デザイン・制作・発行の担当を区別しています。','Explore our own publications and books made with schools, libraries and other institutions. Credits distinguish editing, design, production and publishing.')}</p>`+
+     return readingRoom()+
       section(l('개띠랑이 펴낸 책','自社刊行物','Our books'),books)+
       section(l('기관 협력 출판·편집디자인','連携出版・編集デザイン','Commissioned books & editorial design'),institutions().concat(commissionedBooks()))+
       section(l('기록 카드','記録カード','Card decks'),cards)
@@ -654,12 +783,31 @@ const workGallery=(()=>{
    if(tab==='more')return creators().map((name,n)=>section(name,items.filter(x=>x.person===n).concat(educationLectures().filter(x=>x.person===n)))).join('')
    return groupBlock(art,'workGrid')+groupBlock(textOnly,'workLines')
  }
+ function companion(x){
+   if(x.book==null)return ''
+   const slug=catalog.books[x.book].slug
+   const links=[
+     ['gaeddirang_baekbbang1','gaeddirang_baekbbang2'],
+     ['gaeddirang_baekbbang2','gaeddirang_bread_q_card'],
+     ['dasom_all_emotions_atlas','dasom_32_emotion_cards'],
+     ['dasom_uncomfortable_is_uncomfortable','dasom_35_uncomfortable_emotion_cards'],
+     [seriesSlug,'duru_check_card1'],
+     ['duru_toward_outside_of_depression','duru_check_card2']
+   ]
+   const pair=links.find(([a])=>a===slug)||links.find(([,b])=>b===slug)
+   if(!pair)return ''
+   const next=pair.find(id=>id!==slug)
+   const target=catalog.books.find(b=>b.slug===next)
+   if(!target)return ''
+   const url=path(target.kind==='card'?'press':'design',next===seriesSlug?'editions':next)
+   return `<a class="companion" href="${url}"><small>${l('이어 보기','あわせて見る','Explore next')}</small><strong lang="ko">${target.title}</strong><span aria-hidden="true">→</span></a>`
+ }
  function detail(x){
    const bookInfo=x.book==null?'':`<div class="workActions">
      ${buttons('book'+x.book,l('책장에서 보기','本棚で見る','View on shelf'),'textLink')}
      ${buyLink(catalog.books[x.book])}
    </div>`
-   if(x.id==='editions')return editions(bookInfo)
+   if(x.id==='editions')return editions(bookInfo+companion(x))
    const makers=x.people?`<div class="caseTeam"><h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>${creditRows(x.people,'makers')}</div>`:''
    return `<article class="caseEntry${x.photos?'':' typeOnly'}" data-project="${x.id}">
      <div class="caseTitle"><div class="casePartner">${labelFor(x)}</div>
@@ -672,7 +820,7 @@ const workGallery=(()=>{
       ${identifiers[x.id]?`<small class="reg">ISBN ${identifiers[x.id]}</small>`:''}
       ${x.links?`<div class="sources">${x.links.map(([url,name])=>koreanLink(url,name)).join('')}</div>`:''}
       ${x.volumes?volumes(x.volumes):''}
-      ${x.extra||''}${x.photos?makers:''}${bookInfo}
+      ${x.extra||''}${x.photos?makers:''}${bookInfo}${companion(x)}
      </div>
      ${!x.photos?makers:''}
      ${x.records?.length?`<section class="recordShelf"><h3>${l('모임에서 남긴 장면','活動の記録','From the workshop')}</h3>${casePhotos(x.records)}</section>`:caseRecords(x)}

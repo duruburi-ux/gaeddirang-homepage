@@ -634,3 +634,51 @@
   width:auto;
   aspect-ratio:var(--shape);
 }
+
+.galleryView .exhibitIntro{max-width:810px;margin:0 0 clamp(36px,5vw,64px);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.galleryView .exhibitIntro h3{font:700 clamp(21px,2vw,27px)/1.4 var(--sans);color:#28533c;margin:0 0 14px;text-wrap:balance}
+.galleryView .exhibitIntro p{font-size:clamp(16px,1.35vw,18px);line-height:1.8;margin:0 0 .5em;color:#363a33}
+.galleryView .exhibitLabel{display:block;color:#393b32;line-height:1.68;font-size:16px;margin-top:10px;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.galleryView [data-collection=design] .workCaption small{color:#395b44;font-size:14px}
+.galleryView .companion{margin-top:26px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:15px 0;border-block:1px solid var(--rule);color:#214c37;text-decoration:none}
+.galleryView .companion small{grid-column:1/-1;font-size:14px}
+.galleryView .companion strong{font-size:18px;word-break:keep-all}
+.galleryView .companion:is(:hover,:focus-visible) strong{text-decoration:underline}
+@media(max-width:600px){
+ .galleryView .exhibitLabel{font-size:15px;line-height:1.6;grid-column:1/-1}
+ .galleryView [data-collection=design] .workTile .workCaption{grid-column:1/-1}
+ .galleryView [data-collection=design] .workTile .openArrow{display:none}
+ .galleryView [data-collection=design] .workTile .workCaption strong{font-size:17px}
+}
+.galleryView [data-collection=design] .workTile{align-content:start}
+.galleryView :is(.exhibitIntro,.exhibitLabel):lang(ja){word-break:normal;line-break:strict}
+.galleryView .exhibitIntro:lang(ja) p{word-break:normal;line-break:strict}
+.galleryView .exhibitIntro:lang(ja) span{display:inline-block;max-width:100%}
+
+.galleryView [data-collection=design]:has(.readerStart)>.collectionTitle{font-size:15px;letter-spacing:.03em;color:#755033;margin:0 0 14px}
+.galleryView .readerStart{display:flex;align-items:center;justify-content:space-between;gap:4%;padding:24px 6%;background:#f7ebd2;border-block:1px solid #dcc7a2;margin-bottom:38px}
+.galleryView .readerStart img{width:18%;max-width:158px;height:auto}
+.galleryView .readerStart h3{font:750 clamp(26px,3.6vw,50px)/1.23 var(--sans);color:#264e39;margin:0 0 14px;letter-spacing:-.045em;text-wrap:balance}
+.galleryView .readerStart p{margin:0;font-size:clamp(16px,1.4vw,19px);max-width:36em;line-height:1.75;text-wrap:pretty;word-break:keep-all}
+.galleryView .readerStart p:lang(ja){word-break:normal}
+.galleryView .readerStart+.bookSet .workGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 2.6%;counter-reset:volume}
+.galleryView .readerStart+.bookSet .workTile{counter-increment:volume;display:block}
+#front .readerStart+.bookSet .workTile .workArt{background:#f3ede2;aspect-ratio:1.22;padding:0;margin-bottom:17px}
+#front .readerStart+.bookSet .workTile:nth-child(3n+2) .workArt{background:#e9eee4}
+#front .readerStart+.bookSet .workTile:nth-child(3n) .workArt{background:#f4e9e4}
+#front .readerStart+.bookSet .workArt:after{content:counter(volume,decimal-leading-zero);position:absolute;left:5%;top:6%;font:italic 18px Georgia,serif;color:#72563c}
+#front .readerStart+.bookSet .workTile .workCaption strong{font-size:clamp(20px,1.65vw,25px);line-height:1.36;word-break:keep-all}
+.galleryView .readerStart+.bookSet .workTile .openArrow{display:none}
+.galleryView .readerStart+.bookSet .workCaption strong:after{content:' ↗';color:#396044;font-size:16px}
+.galleryView .readerStart+.bookSet .workTile:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.galleryView .readerStart+.bookSet .workGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.galleryView .readerStart{position:relative;padding:18px;margin-bottom:28px}
+.galleryView .readerStart img{position:absolute;right:4%;top:10px;width:56px}
+.galleryView .readerStart h3{font-size:clamp(20px,6vw,28px);padding-right:49px;min-height:44px;display:flex;align-items:center}
+.galleryView .readerStart p{font-size:15px}
+.galleryView .readerStart+.bookSet .workGrid{grid-template-columns:1fr;gap:27px}
+#front .readerStart+.bookSet .workTile .workArt{aspect-ratio:1.42;margin-bottom:13px}
+}
+#front .readerStart+.bookSet .workTile{min-width:0}
+#front .readerStart+.bookSet .workTile .workArt{width:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}

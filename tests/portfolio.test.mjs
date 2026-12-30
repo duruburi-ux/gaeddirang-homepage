@@ -82,8 +82,8 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.ok(work.includes('/more'));
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
- assert.match(page,/gallery\.css\?v=height59/);
- assert.match(page,/works\.js\?v=flat58/);
+ assert.match(page,/gallery\.css\?v=exhibit63/);
+ assert.match(page,/works\.js\?v=exhibit63/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
@@ -277,5 +277,20 @@ test('Program archive keeps all eleven listings, excludes unapproved art and sup
    for(const [,img] of page.matchAll(/src="(\/assets\/program-archive\/[^"]+)"/g)){seen.add(img.split("/").pop().split(".")[0]);assert.ok((await readFile(new URL(img.slice(1),root))).length>1000)}
   }
   assert.deepEqual(seen,approved)
+ }
+})
+
+test('Each exhibit has a label and companion links resolve to actual titles in every language',()=>{
+ for(let lang=0;lang<3;lang++){
+   ctx.lang=lang
+   const page=index('design')
+   assert.equal((page.match(/class="exhibitLabel"/g)||[]).length,23)
+   let links=0
+   for(const [,tab,id] of page.matchAll(/href="#gallery\/\w+\/(design|press)\/([^"]+)" data-work=/g)){
+     const item=detail(tab,id)
+     const target=item.match(/class="companion" href="#gallery\/\w+\/(design|press)\/([^"]+)"/)
+     if(target){links++;assert.match(detail(target[1],target[2]),/data-project=/)}
+   }
+   assert.equal(links,11)
  }
 })
