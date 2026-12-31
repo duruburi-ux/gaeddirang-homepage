@@ -46,10 +46,11 @@ window.shopTour=(()=>{
    project=zone==='gallery'?workGallery.select(slug,date):''
    current=catalog.events.findIndex(e=>e.slug===slug)
    if(current<0)current=order()[0]
-   chosenDay=catalog.events[current].sessions.find(s=>s.date===date)?.date||next(current).date
+   chosenDay=catalog.events[current].sessions.find(s=>s.date===sharedSessionDate(slug,date))?.date||next(current).date
    if(page.open)page.close()
    document.querySelector('.workPhotoDialog[open]')?.close()
    render()
+   if(zone==='board'&&slug)requestAnimationFrame(()=>$('#display')?.scrollIntoView({block:'start',behavior:'instant'}))
    if(zone==='gallery'){
      const display=$('#display')
      const origin=returnToWork
@@ -111,10 +112,6 @@ window.shopTour=(()=>{
    }
    const galleryTitle=$('.caseTitle h2')||$('.folioNav [aria-current]')
    document.title=(galleryTitle?galleryTitle.textContent+' · '+zoneNames()[1]:intro())+' | Gaeddirang'
-   if(zone==='board'){
-     const list=$('.tourList'),item=$('[data-event="'+current+'"]')
-     list.scrollLeft=item.offsetLeft-list.firstElementChild.offsetLeft
-   }
    if(focus){
      $('#display').focus({preventScroll:true})
      if(zone==='gallery')$('#display').scrollIntoView({block:'start',behavior:'instant'})
@@ -155,33 +152,40 @@ window.shopTour=(()=>{
  function revisionKey(){return catalog.events.map((_,i)=>eventState(i)+next(i).date).join()+'|'+seoulDay()}
  function board(){
    revision=revisionKey()
-   const ids=order()
+   function group65(state){
+     const ids=orderedEvents(state)
+     if(!ids.length)return ''
+     const label=eventTabName(state)+' · '+ids.length
+     const rows=ids.map(i=>{
+       const e=catalog.events[i],s=next(i)
+       return `<button type="button" class="sessionRow" data-event="${i}" aria-pressed="${i===current}">
+        <time datetime="${s.date}">${s.date.slice(5).replace('-','.')}<small>${s.start}</small></time>
+        <span><b>${txt(e.title)}</b><small>${slotLabel(e,s)} · ${txt(s.place)}</small></span><i aria-hidden="true">›</i></button>`
+     }).join('')
+     return state==='past'?`<details ${ids.includes(current)?'open':''}><summary>${label}</summary>${rows}</details>`:`<h3>${label}</h3>${rows}`
+   }
    return `<div class="stopHeading"><h1>${icontext('cal',zoneNames()[2])}</h1>
-    ${buttons('calendar',calendarLabel()+'　›','textLink')}</div>
-    <div class="tourBoard">
+    ${buttons('eventList',l('전체 모임','集まり一覧','All events')+'　›','textLink')}</div>
+    <div class="tourBoard board65">
+     <div id="sessionPanel" aria-live="polite" tabindex="-1">${sessionPanel()}</div>
      <div class="tourList" role="group" aria-label="${meetingLabel()}">
-      ${ids.map(i=>{
-        const e=catalog.events[i],s=next(i)
-        const stamp=i===current?selected().s:s
-        const status=sessionTiming(stamp)
-        return `<button type="button" class="sessionRow" data-event="${i}" aria-pressed="${i===current}">
-          <time datetime="${stamp.date}">${stamp.date.slice(5).replace('-','.')}<small>${stamp.start}</small></time>
-          <span><b>${txt(e.title)}</b><small>${txt(stamp.place)} · ${status}</small></span><i>›</i></button>`
-      }).join('')}
+       ${['events','running','upcoming','past'].map(group65).join('')}
+       ${buttons('calendar',calendarLabel()+'　›','textLink')}
      </div>
-     <div id="sessionPanel" aria-live="polite">${sessionPanel()}</div>
     </div>`
  }
  function sessionPanel(){
    const {i,e,n,s,isDuru}=selected()
+   const state=eventState(i)
    return `<article class="tacked">
-    <div class="tourOverline">${l('프로그램 전체','プログラム全体','Programme')} <span>${eventTabName(eventState(i))}</span></div>
+    <div class="tourOverline"><span>${eventTabName(state)}</span> ${txt(e.host)}</div>
     <h2>${txt(e.title)}</h2>
-    <div class="slots" role="group" aria-label="${l('회차 선택','日程を選ぶ','Choose a session')}">
-     ${e.sessions.length>1?e.sessions.map((x,k)=>`<button type="button" data-day="${x.date}" aria-pressed="${k===n}" title="${dateShort(x.date)}">${e.feeBasis==='per_visit'?dateShort(x.date):l((k+1)+'회차','第'+(k+1)+'回','Session '+(k+1))}</button>`).join(''):''}
+    <div class="slots" role="group" aria-label="${l('회차 선택','日程を選ぶ','Choose a session')}">${e.sessions.length>1?e.sessions.map((x,k)=>`<button type="button" data-day="${x.date}" aria-pressed="${k===n}" title="${dateShort(x.date)}">${e.feeBasis==='per_visit'?dateShort(x.date):slotLabel(e,x)}</button>`).join(''):''}</div>
+    <div class="facts65">
+      <div class="sessionTime"><time datetime="${s.date}">${dateShort(s.date)}</time> · ${dateTime(s)} KST</div>
+      <div class="sessionFacts">${txt(s.place)} · ${feeText(i)}</div>
     </div>
-    <div class="sessionTime"><time datetime="${s.date}">${dateShort(s.date)}</time> · ${dateTime(s)} KST · ${txt(s.place)}</div>
-    <p class="sessionFacts"><strong>${sessionTiming(s)}</strong> · ${feeText(i)}</p>
+    <small>${e.feeBasis==='full_series'&&n===e.sessions.length-1&&seoulStamp()<s.date+'T'+s.start?l('마지막 회차 예정','最終回の予定','Upcoming final session'):sessionTiming(s)}</small>
     ${isDuru?`<strong class="tourStep">${writingStepNames()[n]}</strong>`:''}
     <p class="tourQuestion">${isDuru?txt(duruPrompts[n]):txt(e.intro)}</p><div class="programmeAbout"><h3>${l('함께 하는 일','当日の活動','What we’ll do')}</h3><p>${txt(e.detail)}</p></div>
     <div class="joinOptions">
@@ -193,19 +197,15 @@ window.shopTour=(()=>{
  }
  function choose(i,day,selector){
   current=i;chosenDay=day
-  const left=$('.tourList').scrollLeft
   $('#display').innerHTML=board()
-  $('.tourList').scrollLeft=left
-  const anchor=$(selector)
+  const anchor=selector.startsWith('[data-event')?$('#sessionPanel'):$(selector)
   anchor?.focus({preventScroll:true})
-  anchor?.scrollIntoView({inline:'nearest',block:'nearest'})
+  anchor?.scrollIntoView({inline:'nearest',block:anchor.id==='sessionPanel'?'start':'nearest',behavior:'instant'})
   saveRoute()
  }
  function refresh(){
    if(zone!=='board'||revisionKey()===revision)return
-   const left=$('.tourList').scrollLeft
    $('#display').innerHTML=board()
-   $('.tourList').scrollLeft=left
  }
  front.addEventListener('click',e=>{
    const filter=e.target.closest('[data-filter-work]')

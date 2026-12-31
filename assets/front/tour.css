@@ -148,3 +148,32 @@
 .creatorMeetings summary{padding:12px 0;font:700 15px/1.4 var(--sans);cursor:pointer}
 .creatorMeetings button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;font-size:14px;min-height:44px;text-align:left;border-top:1px solid #adc4a2;padding:8px 0}
 .creatorMeetings button small{flex:none;font-weight:700}
+
+.tour .board65{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4%;font-family:var(--sans);align-items:start}
+.board65 #sessionPanel{grid-column:2;grid-row:1;scroll-margin-top:18px;min-width:0}
+.tour .board65 .tourList{grid-column:1;grid-row:1;display:block;overflow:visible;margin:0;padding:0;border:0;min-width:0}
+.tour .board65 .sessionRow{width:100%;max-width:none;border:none;border-bottom:1px solid #e1d3bd;border-radius:0;box-shadow:none;padding:11px 8px;grid-template-columns:62px minmax(0,1fr) 10px;gap:12px}
+.tour .board65 .sessionRow[aria-pressed=true]{box-shadow:inset 3px 0 #26583e;background:#e9efdf}
+.tour .board65 .tourList h3{font:700 16px/1.5 var(--sans);color:#25523e;margin:0;padding:8px 0;border-bottom:2px solid #346449}
+.board65 .tourList h3:not(:first-child),.board65 details{margin-top:22px}
+.tour .board65 .tacked{background:#fffdf7;border:1px solid #dcc9ab;box-shadow:0 4px 0 #efdfc4;border-top:5px solid #27583f;border-radius:9px;word-break:keep-all;overflow-wrap:anywhere}
+.tour .board65 .tacked:before{display:none}
+.tour .board65 .tourOverline{justify-content:flex-start;font:600 14px/1.5 var(--sans);margin:0 0 10px;color:#664631}
+.tour .board65 .tourOverline span{color:#224d36;background:#e5eed9}
+.tour .board65 h2{font:750 clamp(22px,2.1vw,31px)/1.35 var(--sans);color:#2f261d;margin:0}
+.tour .board65 .slots button{box-shadow:none;min-height:44px;max-width:none;flex:auto;border-radius:5px}
+.board65 .facts65{margin:16px 0 6px;padding:14px 0;border-block:1px solid #e6dac7}
+.tour .board65 .facts65>*{font:600 16px/1.6 var(--sans);margin:0;padding:0;background:none;color:#224c38}
+.tour .board65 .facts65 .sessionFacts{font-size:15px;color:#61412a;margin-top:4px}
+.tour .board65 .tourQuestion{font:700 19px/1.55 var(--sans);margin:20px 0 12px;text-wrap:pretty}
+.tour .board65 .programmeAbout p{font:400 16px/1.75 var(--sans)}
+.tour .board65 .tacked small,.tour .board65 .sessionRow small{font-size:14px;line-height:1.6}
+.tour .board65 :lang(ja),#page .listing65 :lang(ja){word-break:normal;line-break:strict}
+@media(max-width:840px){
+ .tour .board65{display:flex;flex-direction:column;gap:30px}
+ .tour .board65>*{width:100%}
+ .tour .board65 .tacked{padding:18px}
+ .tour .board65 .tourQuestion{font-size:17px}
+ .tour .board65 .facts65>*{font-size:15px}
+}
+.tour .board65 .facts65 .sessionFacts{border:0}.tour .board65 .tourList>.textLink{margin-top:14px}.board65 .slots button{overflow-wrap:anywhere}

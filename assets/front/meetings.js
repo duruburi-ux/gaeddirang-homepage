@@ -54,6 +54,15 @@ function sessionTiming(s,now=seoulStamp()){
  if(now<s.date+'T'+s.start)return l('예정 회차','開催予定の回','Upcoming session')
  return s.end?l('진행 중인 회차','開催中の回','Session in progress'):l('시작 시간 지남','開始時刻を過ぎました','Start time passed')
 }
+function sharedSessionDate(slug,date){
+ return slug==='drama-writer-3'&&date==='2027-01-05'?'2027-01-07':date
+}
+function slotLabel(e,s){
+ if(e.sessions.length===1)return l('하루 모임','単発','One day')
+ if(e.feeBasis==='per_visit')return l('하루 선택','1日選択','Pick a day')
+ const n=e.sessions.indexOf(s)+1
+ return l(n+'회차','第'+n+'回',n+' / '+e.sessions.length)
+}
 function frontMeetings(){
  const headline=l('책공방 모임','工房の集まり','Events')
  const row=i=>{
@@ -81,24 +90,28 @@ function frontMeetings(){
  </section>`
 }
 function eventsList(act){
- const visible=eventTabs.filter(id=>id!=='running'||orderedEvents('running').length||id===act)
+ const visible=['events','running','upcoming','past'].filter(id=>id==='past'||orderedEvents(id).length||id===act)
  const ids=orderedEvents(act)
  const rows=ids.map(i=>{
-  const e=catalog.events[i]
-  return go('event'+i,`<div><strong>${txt(e.title)}</strong>
-   <span>${txt(e.date)}</span><small>${txt(e.intro)}</small>
-   <b>${feeText(i)}</b></div><i aria-hidden="true">›</i>`,'eventitem')
+  const e=catalog.events[i],s=nextSession(i)||e.sessions.at(-1)
+  const places=[...new Set(e.sessions.map(x=>txt(x.place)))]
+  const place=act==='running'?txt(s.place):places.join(' + ')
+  const cta=act==='events'?l('신청 안내','申込案内','Booking info'):act==='past'?l('기록 보기','記録','Archive'):l('상세 보기','詳細','Details')
+  return go('event'+i,`<span class="when65"><time datetime="${s.date}">${s.date.slice(5).replace('-','.')}</time>${slotLabel(e,s)}</span>
+   <span class="what65"><strong>${txt(e.title)}</strong><span>${dateTime(s)} · ${place}</span>
+   <span class="cost65"><b>${feeText(i)}</b><em>${cta} ›</em></span></span>`,'eventitem listing65')
  }).join('')
  const previous=act==='past'?catalog.past.map((t,i)=>`<p class="old">${txt(t)}${i===0?l(' · 12월 6일·9일',' · 12月6日・9日',' · 6 & 9 Dec'):''}${lang?'<small lang="ko">'+t[0]+'</small>':''}</p>`).join(''):''
  const none=l('현재 모집 안내 중인 모임이 없어요.','現在、受付を確認できた会はありません。','No events are currently confirmed open.')
- const notice=act==='events'?l('모집 안내가 게시된 모임입니다. 현재 접수 가능 여부와 잔여석은 각 네이버 예약에서 확인해 주세요.','募集案内中の集まりです。受付状況・空席はNAVER予約でご確認ください。','These programmes have been announced. Check Naver for current booking status and seats.'):
+ const notice=act==='events'?l('신청 가능 여부와 잔여석은 네이버 예약에서 확인해 주세요.','募集案内中の集まりです。受付状況・空席はNAVER予約でご確認ください。','Check Naver for availability before booking.'):
   act==='upcoming'?l('예정된 일정입니다. 접수 여부는 책공방에 문의해 주세요.','開催予定です。受付状況は工房にお問い合わせください。','These events are scheduled. Ask the workshop about registration.'):
-  act==='running'?l('이미 시작한 모임이에요. 회차별 안내를 확인해 주세요.','すでに始まった会です。各回のご案内をご覧ください。','These events have started. See each listing for details.'):''
+  act==='running'?l('다음 회차 안내입니다. 추가 모집은 확인되지 않았습니다.','次回の日程です。追加募集は未確認です。','Next sessions only. Late registration is unconfirmed.'):''
  return `<div class="scheduleTools"><b>${l('한국 시간','韓国時間','Korea time')} · KST</b>${go('calendar',icontext('cal',calendarLabel()),'calLink')}</div>
   ${tabs(visible.map(t=>[t,eventTabName(t)]),act)}
   ${!rows&&!previous?'<p class="emptyEvents">'+(act==='events'?none:l('새 일정이 정해지면 알려드릴게요.','次回の日程は決まり次第お知らせします。','We’ll post new dates here.'))+'</p>':''}
+  ${rows&&notice?'<p class="listNote65">'+notice+'</p>':''}
+  ${act==='past'?`<a class="touch" href="/bookshop/#gallery/${languages[lang]}/programs">${l('사진과 모임 후기 보기','写真と開催レポート','Photos and reports')} →</a>`:''}
   ${rows}${previous}
-  ${rows&&notice?'<p class="compact">'+notice+'</p>':''}
   ${act!=='past'?'<div class="shopInfo">'+external(catalog.visit.dm,dmLabel(),'touch')+external(catalog.visit.booking,bookingLabel(),'touch')+'</div>':''}`
 }
 function eventDetail(i){
@@ -144,7 +157,7 @@ function eventDetail(i){
    ${last||window.shopTour?'':`<a class="touch tour-session" href="/bookshop/#board/${languages[lang]}/${e.slug}/${presentDate}">${icontext('paw',l('회차별 게시판 보기','各回の掲示板へ','View session board'))}　›</a>`}
    <h4>${l('이런 분과 함께해요','こんな方に','Who it’s for')}</h4><p>${txt(e.forWhom)}</p>
    <h4>${l('함께 하는 일','当日の流れ','What we’ll do')}</h4>${how}
-   <h4>${l('일정과 장소','日程と会場','Dates & places')} · KST</h4><ul class="sessionList">${dayRows}</ul>
+   <details class="dates65" ${last?'open':''}><summary>${l('일정과 장소','日程と会場','Dates & places')} · KST</summary><ul class="sessionList">${dayRows}</ul></details>
    ${!last&&!pickedStarted?go('ics',icontext('cal',l('내 캘린더에 저장','予定を保存','Save to calendar'))+' (.ics)','touch saveMeeting'):''}
    <div class="shopInfo">${go('calendar',icontext('cal',calendarLabel()),'touch')}${location}
    ${go('eventList',meetingLabel()+'　›','touch')}</div>

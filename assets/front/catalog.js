@@ -533,9 +533,9 @@ const catalog = {
         "Writing for the screen · Group 3"
       ],
       "date": [
-        "2026년 12월 15·22·29일, 2027년 1월 5일(화) 19:30–21:00 · 첫 3회 온라인, 마지막 회차 책공방",
-        "12月15・22・29日、1月5日（火）19:30–21:00。最初の3回はオンライン、最終回は書店で。",
-        "Tuesdays, 15, 22, 29 Dec & 5 Jan · 19:30–21:00. Three online meetings, then one at the bookshop."
+        "2026년 12월 15·22·29일, 2027년 1월 7일(목) 19:30–21:00 · 첫 3회 온라인, 마지막 회차 책공방",
+        "12月15・22・29日、1月7日（木）19:30–21:00。最初の3回はオンライン、最終回は書店で。",
+        "Tue 15, 22, 29 Dec & Thu 7 Jan · 19:30–21:00. Three online meetings, then one at the bookshop."
       ],
       "price": "80,000",
       "intro": [
@@ -590,7 +590,7 @@ const catalog = {
           ]
         },
         {
-          "date": "2027-01-05",
+          "date": "2027-01-07",
           "start": "19:30",
           "end": "21:00",
           "place": [

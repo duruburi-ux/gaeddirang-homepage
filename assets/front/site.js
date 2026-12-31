@@ -75,7 +75,7 @@ function route(){
  const book=catalog.books.findIndex(b=>b.slug===target)
  const event=catalog.events.findIndex(e=>e.slug===target)
  if(book!==-1)openView('book'+book)
- else if(event!==-1)openView('event'+event,{date})
+ else if(event!==-1)openView('event'+event,{date:sharedSessionDate(target,date)})
  else if(p.has('program'))openView('past')
  else if(directModes.includes(target))openView(target)
  else if(Object.hasOwn(aliases,target))openView(aliases[target])

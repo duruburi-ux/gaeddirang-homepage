@@ -124,3 +124,22 @@ a:focus-visible{outline:3px solid #0073bd;outline-offset:3px}
 .press .eventGroup .eventline>span[aria-hidden]{font:24px/1.2 var(--sans);align-self:center}
 .press .eventGroup .eventline b .eventSummary{display:block;text-align:left}
 .press .sign .placeName{white-space:nowrap}
+
+/* A single entry per group. The date column describes one meeting, never inventory. */
+#page .inside .eventitem.listing65{display:grid;grid-template-columns:68px minmax(0,1fr);padding:17px 0;border-bottom:1px solid #deceb5;gap:14px;align-items:start;text-align:left;font:500 15px/1.55 var(--sans);width:100%;white-space:normal}
+#page .listing65 .when65{display:grid;color:#81451f;font-size:13px;text-align:center;padding:6px 2px;background:#f7ebd3;border-radius:6px;gap:3px}
+#page .listing65 time{font-size:18px;line-height:1.25;font-weight:750;font-variant-numeric:tabular-nums}
+#page .listing65 .what65{display:grid;gap:5px;word-break:keep-all;overflow-wrap:anywhere}
+#page .listing65 .what65 strong{font:700 17px/1.4 var(--sans);letter-spacing:-.02em}
+#page .listing65 .cost65{display:flex;gap:4px 10px;flex-wrap:wrap;justify-content:space-between}
+#page .listing65 em{font:650 14px/1.6 var(--sans);color:#235c40}
+#page .inside .listNote65{font:500 14px/1.6 var(--sans);color:#6e421c;margin:12px 0 4px;word-break:keep-all;overflow-wrap:anywhere}
+#page .scheduleTools+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px}
+#page .scheduleTools+.chips .key{box-shadow:none;padding:7px;min-height:44px}
+.dates65 summary,.board65 summary{cursor:pointer;font:700 16px/1.5 var(--sans);padding:14px 0;color:#245339}
+@media(max-width:440px){
+ #page .inside .eventitem.listing65{grid-template-columns:57px minmax(0,1fr);gap:10px;font-size:14px}
+ #page .listing65 time{font-size:16px}
+ #page .listing65 .what65 strong{font-size:16px}
+ #page .scheduleTools+.chips{grid-template-columns:1fr 1fr}
+}
