@@ -381,7 +381,7 @@ const workGallery=(()=>{
      const revised=b.slug===seriesSlug
      const n=featured.indexOf(b.slug)
      return {key:b.kind==='card'?'press':'design',id:revised?'editions':b.slug,year:b.date?.slice(0,4),
-       title:b.title,ko:true,book:i,art:revised?'duru-revised':covers[i],caption:revised?l('두루 · 초판과 개정판','ドゥル・初版と改訂版','Duru · Two editions'):shortCredit(b),
+       title:b.title,ko:true,book:i,art:covers[i],caption:revised?l('두루 · 초판과 개정판','ドゥル・初版と改訂版','Duru · Two editions'):shortCredit(b),
        partner:txt(b.genre),body:notes[n]||txt(b.desc),status:edition(b.slug),
        photos:[[covers[i],b.title,figureLabel()]],by:credit(b.slug)||txt(b.by)}
    })

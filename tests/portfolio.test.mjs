@@ -83,7 +83,7 @@ test('Home offers direct links to the four areas, and backing site resources are
  assert.match(src,/workGallery\.worksLabel\(\)/);
  const page=await read('bookshop/index.html');
  assert.match(page,/gallery\.css\?v=exhibit63/);
- assert.match(page,/works\.js\?v=exhibit63/);
+ assert.match(page,/works\.js\?v=cover64/);
 });
 
 test('Showroom features verified outcomes and excludes Maeumbbang in all public views',()=>{
