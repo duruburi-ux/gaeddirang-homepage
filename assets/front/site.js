@@ -83,21 +83,37 @@ function route(){
 route()
 window.addEventListener('hashchange',route)
 // Refresh expiring program and closure notices without changing a draft.
-let displayedMinute=seoulStamp()
-function refreshTimes(){
+// Refresh only at midnight or a session boundary. Idle minutes must not
+// discard a focused link, the user's scroll position, or an expanded schedule.
+function scheduleRevision(){
  const now=seoulStamp()
- if(displayedMinute===now||document.hidden)return
- displayedMinute=now
+ return now.slice(0,10)+'|'+catalog.events.flatMap(e=>e.sessions.map(s=>
+   now<s.date+'T'+s.start?0:now<sessionEnd(s)?1:2)).join('')
+}
+let displayedRevision=scheduleRevision()
+function refreshTimes(){
+ if(document.hidden)return
+ const revision=scheduleRevision()
+ if(displayedRevision===revision)return
+ displayedRevision=revision
  window.shopTour?.refresh()
  if(!isFair){
    const list=front.querySelector('.ourdates')
-   if(list)list.outerHTML=frontMeetings()
+   if(list){
+     const focused=list.contains(document.activeElement)?document.activeElement.dataset.act:null
+     list.outerHTML=frontMeetings()
+     if(focused)(front.querySelector('.ourdates [data-act="'+focused+'"]')||front.querySelector('.ourdates button'))?.focus({preventScroll:true})
+   }
    const notice=front.querySelector('.closed')
    if(notice)notice.textContent=closureMessage()
  }
  if(page.open&&(eventTabs.includes(activeView)||/^event\d+$/.test(activeView)||['visit','calendar'].includes(activeView))){
-   const previous=stateOfPage()
+   const previous=stateOfPage(),expanded=$ui('.dates65')?.open
    openView(activeView,{replace:true,focus:previous.act,scroll:previous.scroll})
+   if(expanded&&$ui('.dates65')){
+     $ui('.dates65').open=true
+     $ui('.inside').scrollTop=previous.scroll
+   }
  }
 }
 document.addEventListener('visibilitychange',refreshTimes)

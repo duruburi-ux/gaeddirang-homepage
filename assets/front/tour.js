@@ -7,16 +7,13 @@ window.shopTour=(()=>{
  const intro=()=>l('온라인 책방','オンライン書店','Online bookshop')
  const friendLabel=()=>l('열두 띠 친구','十二支の仲間','Zodiac friends')
  const duru='duru-writing-7'
- let workFilter='all',project='',returnToWork=null,seasonIndex=0
+ let reportDate='',workFilter='all',project='',returnToWork=null,seasonIndex=0
  function setSeason(wrap){
    wrap.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.season)===seasonIndex)))
    wrap.querySelectorAll('.book34').forEach((b,i)=>b.hidden=i!==seasonIndex)
  }
  let zone='board',current=-1,chosenDay='',practice=0,revision=''
- function next(i){
-   const e=catalog.events[i]
-   return nextSession(i)||e.sessions.at(-1)
- }
+ const next=listingSession
  function order(){
   const rank=i=>eventState(i)==='past'?1:0
   return catalog.events.map((_,i)=>i).sort((a,b)=>{
@@ -34,16 +31,17 @@ window.shopTour=(()=>{
    if(zone==='board')hash+='/'+e.slug+'/'+s.date
    if(zone==='gallery'&&workGallery.current()!=='all'){
      hash+='/'+workGallery.current()
-     if(project)hash+='/'+project
+     if(project)hash+='/'+project+(reportDate?'/'+reportDate:'')
    }
    if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash)
  }
  function enter(){
-   const [spot,locale,slug,date]=location.hash.slice(1).split('/')
+   const [spot,locale,slug,date,fromDate]=location.hash.slice(1).split('/')
    zone=zones.includes(spot)?spot:'board'
    lang=languages.indexOf(locale)
    if(lang<0)lang=0
    project=zone==='gallery'?workGallery.select(slug,date):''
+   reportDate=workGallery.reportDay(project,fromDate)
    current=catalog.events.findIndex(e=>e.slug===slug)
    if(current<0)current=order()[0]
    chosenDay=catalog.events[current].sessions.find(s=>s.date===sharedSessionDate(slug,date))?.date||next(current).date
@@ -105,7 +103,7 @@ window.shopTour=(()=>{
     if(b.dataset.zone===zone)b.setAttribute('aria-current','location')
     else b.removeAttribute('aria-current')
    })
-   $('#display').innerHTML=zone==='gallery'?workGallery.render(project,returnToWork?.showroom,workFilter):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
+   $('#display').innerHTML=zone==='gallery'?workGallery.render(project,returnToWork?.showroom,workFilter,reportDate):zone==='shelf'?bookshelf():zone==='desk'?deskNote():board()
    if(zone==='gallery'){
      front.querySelectorAll('.seasonBooks').forEach(setSeason)
      if(returnToWork) $('.caseEntry[data-project="forest"] .coverShelf')?.querySelectorAll('button')[seasonIndex]?.classList.add('pickedEdition')
@@ -245,7 +243,7 @@ window.shopTour=(()=>{
      const i=Number(d.event)
      choose(i,current===i?chosenDay:next(i).date,'[data-event="'+i+'"]')
    }else if(d.day)choose(current,d.day,'[data-day="'+d.day+'"]')
-   else if(d.tour==='info')openView('event'+current,{date:chosenDay})
+   else if(d.tour==='info')openView('event'+current,{date:chosenDay,trigger:b})
    else if(d.tour==='friend')shopFriend.open()
    else if(d.tour==='practice'){
      practice=-1;zone='desk';showZone(true)

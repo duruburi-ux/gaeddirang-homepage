@@ -5,6 +5,7 @@ function render(){
  html.lang=['ko','ja','en'][lang]
  document.title=isFair?l('개띠랑의 책장 | 도서전','Gaeddirang の本棚','Gaeddirang Books | Book fair'):l('개띠랑 | 동탄 책공방','Gaeddirang 本の工房','Gaeddirang Books | Dongtan')
  const locale=languages[lang]
+ const bookCount=catalog.books.filter(b=>b.kind==='book').length
  const tourPath='/bookshop/#shelf/'+locale
  const workPath='/bookshop/#gallery/'+locale
  const nav=isFair?[
@@ -24,7 +25,7 @@ function render(){
  const shopName=isFair?fairName():l('개띠랑 <em>책공방</em>','Gaeddirang <em>本の工房</em>','Gaeddirang <em>Books</em>')
  const headline=isFair?fairPitch():l('빵을 찾아 떠난 여행은 만화로, 마음은 책과 카드로.<br>동탄에서 함께 읽고 쓰며 책을 만듭니다.','パン屋を巡る旅は漫画に、気持ちは本やカードに。<span class="placeName">トンタンの工房</span>で一緒に読み、書き、本を作ります。','We turn bakery trips into comics and feelings into books and cards. Join us in Dongtan to read, write and make books.')
  const location=l('동탄 라크몽 B동 2층 W241호','東灘 ラクモン B棟 2階 W241号','Lac Mong, Dongtan · B, 2F, W241')
- const hours=shopHours()
+ const hours=shopHours(true).split(lang===1?'・':' · ').map(t=>'<span>'+t+'</span>').join('')
  const closed=closureMessage()
  const contact=l('출판·판권 문의','出版・版権のご相談','Publishing & rights')
  const names=[l('개띠랑','Gaeddirang','Gaeddirang'),l('이다솜','ダソム','Dasom'),l('장두루','ドゥル','Duru')]
@@ -57,21 +58,16 @@ function render(){
    ${closed?'<span class="closed">'+closed+'</span>':''}
    ${buttons('contact',icontext('mail',contact)+'<i aria-hidden="true">›</i>','rights')}
   </section>
-  ${caseEntry()}
-  <a class="playInvite" href="/play/#${locale}">
-   <span class="playInviteBadge" aria-hidden="true">PLAY</span>
-   <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('사라진 한 권을 찾고, 세 가지 놀이로 도장을 모아요.','消えた一冊を探して、3つのゲームでスタンプを集めよう。','Find the missing book and collect three game stamps!')}</small></span>
-   <span class="playInviteArrow" aria-hidden="true">→</span>
-  </a>
-  ${workGallery.activityGuide(true)}
-  ${daerimShelf(workPath)}
   <div class="tables activityTables">
    ${frontMeetings()}
    <section class="ourbooks">
-    <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('books',l('전체 '+catalog.books.length+'종 보기','全'+catalog.books.length+'点','All '+catalog.books.length+' titles')+'　→')}</div>
+    <div class="sectionhead"><h2>${icontext('books',l('개띠랑의 책','私たちの本','Our books'))}</h2>${buttons('printed',l('책 '+bookCount+'종 보기','全'+bookCount+'冊','All '+bookCount+' books')+'　→')}</div>
     <div class="realbooks">${catalog.books.slice(0,4).map((book,n)=>buttons('book'+n,workGallery.frontCover(covers[n],book.title)+'<span aria-hidden="true">'+book.title+'</span>','volume')).join('')}</div>
    </section>
+   ${workGallery.studioStories()}
   </div>
+  ${workGallery.activityGuide(true)}
+  ${daerimShelf(workPath)}
   <section class="atBench">
     <div class="sectionhead"><h2>${icontext('books',l('책이 되기까지','本ができるまで','Making books'))}</h2>
     <a class="benchLink" href="${workPath}">${l('책과 활동 보기','本と活動を見る','Explore books & activities')}　→</a></div>
@@ -83,6 +79,12 @@ function render(){
     </a>
 
   </section>
+  ${caseEntry()}
+  <a class="playInvite" href="/play/#${locale}">
+   <span class="playInviteBadge" aria-hidden="true">PLAY</span>
+   <span><b>${l('책방 놀이터','本の遊び場','Bookshop playroom')}</b><small>${l('사라진 한 권을 찾고, 세 가지 놀이로 도장을 모아요.','消えた一冊を探して、3つのゲームでスタンプを集めよう。','Find the missing book and collect three game stamps!')}</small></span>
+   <span class="playInviteArrow" aria-hidden="true">→</span>
+  </a>
   <div class="bottomrow">
    ${buttons('people','<div><h2>'+icontext('paw',l('책을 만든 세 사람','三人の作り手','Meet the team'))+'</h2><p>'+catalog.people.map(p=>'<span style="white-space:nowrap">'+txt(p.name)+'</span>').join(' · ')+'</p></div><aside>'+faces.map(f=>'<img src="'+f+'" alt="">').join('')+'</aside>','bottomlink people')}
    <a class="one-card-link" href="/cards/${lang?'#'+locale:''}"><img alt="" src="/cards/back.svg" width="23" height="38"><b>${l('카드 한 장','カードを一枚','Pick a card')}</b><span>${l('책공방의 질문 카드 한 장을 만나보세요.','工房の問いのカードを一枚引いてみましょう。','Try a question card from our bookshop.')}</span><i aria-hidden="true">→</i></a>

@@ -143,3 +143,102 @@ a:focus-visible{outline:3px solid #0073bd;outline-offset:3px}
  #page .listing65 .what65 strong{font-size:16px}
  #page .scheduleTools+.chips{grid-template-columns:1fr 1fr}
 }
+
+/* A visitor can compare the programme, browse the shelf and see work from previous groups. */
+.press .welcome .place{min-width:0;flex-wrap:wrap}
+.press .welcome .place .hours{display:flex;flex-wrap:wrap;gap:0 14px;line-height:1.65;white-space:normal}
+.press .welcome .hours>span{white-space:nowrap}
+.press .welcome .rights{flex-shrink:0}
+#front .realbooks .volume:last-child>span{left:auto;right:0;transform:translateY(-11px);max-width:35vw}
+@supports(width:1cqw){
+ #front .activityTables .realbooks{container-type:inline-size}
+ #front .activityTables .realbooks .book34[data-flat]{width:auto;height:min(25cqw,180px);max-width:none;aspect-ratio:auto}
+ #front .activityTables .realbooks .book34[data-flat] img{width:auto;height:100%}
+}
+.press .activityTables .sectionhead{flex-wrap:wrap;gap:4px 10px}
+.press .activityTables .sectionhead button{min-height:44px}
+.press .activityTables .ourdates{grid-row:1 / span 2}
+.press:not(.fair) .tables.activityTables{grid-template-rows:auto 1fr;row-gap:clamp(30px,3.4vw,64px)}
+.press .activityTables .eventGroup[data-event-group] h3{font-weight:700;font-size:17px;margin:0;padding:6px 0;border:0;border-radius:0;background:none}
+.press .activityTables .eventGroup h3 span{background:var(--wash);min-width:26px;text-align:center;line-height:1.8}
+.press .activityTables [data-event-group=running] h3 span{background:var(--stock)}
+.press .activityTables .eventGroupNote{font-size:14px;margin:0 0 12px;line-height:1.6;text-wrap:pretty}
+.press .activityTables .eventGroup .eventline{grid-template-columns:4.4em minmax(0,1fr) auto;align-items:start;gap:1.2em;padding:16px 0}
+.press .activityTables .eventline b:lang(ja){text-wrap:balance}
+.press .activityTables .eventline time{font-size:1em;line-height:1.5}
+.press .activityTables .eventline time small{font-size:14px;font-weight:500;color:var(--pencil);margin-top:3px}
+.press .activityTables .eventline b{font-size:clamp(17px,1.25vw,22px);letter-spacing:-.02em;line-height:1.45;text-wrap:pretty}
+.press .activityTables .eventGroup .eventline b .eventSummary{font-size:clamp(14px,1.04vw,17px);color:#5c4c40;word-break:keep-all;overflow-wrap:anywhere;line-height:1.6;letter-spacing:0;text-wrap:pretty}
+.press .activityTables .eventGroup .eventline b .eventSummary:lang(ja){word-break:normal}
+.press .activityTables .eventline .rowFacts{display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;margin-top:7px;letter-spacing:0}
+.press .activityTables .eventline .rowFacts span{font:500 clamp(13px,.98vw,17px)/1.5 var(--sans);color:var(--pencil);display:inline}
+.press .activityTables .eventline .rowFacts span:last-child{color:var(--pine);font-weight:650}
+.press .activityTables .eventline>span[aria-hidden]{align-self:center}
+.studioStory:hover strong,.reportSchedule:hover{text-decoration:underline;text-underline-offset:4px}
+.press .playInvite+.bottomrow{margin-top:24px}
+.studioStories{min-width:0}
+.studioStory{display:block;color:var(--graphite);text-decoration:none}
+.studioStory .storyArt{display:grid;grid-template-columns:1.65fr 1fr;gap:6px}
+.studioStory .storyArt img{width:100%;min-width:0;display:block;object-fit:cover;height:100%}
+.walkStory .storyArt{aspect-ratio:2.25;grid-template-rows:minmax(0,1fr)}
+.walkStory .storyArt img:first-child{object-position:center 52%}
+.studioStory .storyText{display:grid;gap:6px;margin-top:15px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+.studioStory .storyText:lang(ja){word-break:normal}
+.studioStory .storyText small,#page .studioStory small{font:600 14px/1.5 var(--sans);color:var(--oxide)}
+.studioStory .storyText strong{font:700 clamp(18px,1.42vw,24px)/1.45 var(--sans);letter-spacing:-.025em}
+.studioStory .storyText i{font:inherit;color:var(--pine)}
+.studioStory .storyText>span{font:450 clamp(15px,1.1vw,18px)/1.75 var(--sans);color:#574536}
+.bookStory,#page .studioStory{display:grid;grid-template-columns:25% minmax(0,1fr);gap:clamp(14px,1.6vw,28px);align-items:center;margin-top:22px;padding:22px 0;border-block:1px solid var(--rule-ink)}
+.bookStory .storyText,#page .studioStory .storyText{margin:0}
+.bookStory .storyArt{display:block}
+.bookStory .storyArt img{height:auto;object-fit:contain}
+#page .studioStory{grid-template-columns:60px minmax(0,1fr);gap:14px;margin-top:14px;padding:12px 0}
+#page .walkStory .storyArt{display:block;aspect-ratio:1}
+#page .walkStory img:first-child{display:none}
+#page .studioStory strong{font-size:16px;color:var(--pine)}
+#page .eventdetail .timeRange{white-space:nowrap}
+#page .singleVisit{padding-top:13px;border-top:1px solid var(--rule-ink);margin-top:15px}
+#page .singleVisit strong{color:var(--pine);float:right;font-size:15px}
+#page .singleVisit .dayChoice{display:block;margin-top:0}
+#page .singleVisit .dayChoice b{display:block;line-height:1.7;color:var(--pencil);margin-bottom:9px}
+#page .singleVisit .dayChoice button{width:32%;display:inline-flex;margin-right:2%;box-shadow:none}
+#page .singleVisit .dayChoice button:last-child{margin-right:0}
+#page .singleVisit .selectedSession{margin-block:10px 0;line-height:1.65}
+@media(max-width:500px){
+ #page .singleVisit strong{float:none;display:block}
+ #page .singleVisit .dayChoice{margin-top:6px}
+}
+#page .eventdetail .dayChoice .key{min-width:4.6em;min-height:44px;white-space:normal;font-size:14px}
+#page .eventdetail .eventFacts p{line-height:1.65;text-wrap:pretty}
+#page .eventdetail .eventFacts{border-radius:5px}
+#page .eventdetail .selectedSession{font-size:15px}
+#page .eventdetail .tour-session{min-height:44px}
+.galleryView [data-collection=programs] .caseTitle h2{text-wrap:balance;overflow-wrap:anywhere}
+.galleryView .caseTitle .programmeOriginal{font-size:15px;margin-top:8px;color:var(--pencil)}
+.galleryView .caseTitle .reportSchedule{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;min-height:48px;padding-block:10px;line-height:1.55;margin-top:14px;font-weight:650;font-size:15px;color:var(--pine);border-block:1px solid #dfd9cc;text-underline-offset:4px;text-wrap:pretty}
+.galleryView .caseTitle .reportSchedule span:last-child{white-space:nowrap}
+@media(max-width:1050px){
+ .press .activityTables .eventGroup .eventline{font-size:15px;gap:10px;grid-template-columns:4.3em minmax(0,1fr) auto}
+ .press .activityTables .eventline time:lang(en) i{display:block}
+ .press .activityTables .eventline .rowFacts{column-gap:9px}
+ .press .welcome .place .hours{display:flex;flex-wrap:wrap;gap:0 10px;text-align:left}
+}
+@media(max-width:790px){
+ .press:not(.fair) .tables.activityTables{gap:26px}
+ .press:not(.fair) .activityTables .ourbooks{order:-2;padding-bottom:10px}
+ .press .activityTables .eventGroup:last-child{margin-bottom:0}
+ .press .activityTables .eventGroup .eventline{padding-block:14px}
+ .press .activityTables .eventline b{font-size:16px}
+ .press .activityTables .eventline .rowFacts span{font-size:13px}
+ .press .activityTables .eventline time small{font-size:13px}
+ .press .activityTables .eventline>span[aria-hidden]{font-size:20px}
+ .press .activityTables .sectionhead .benchLink{font-size:14px}
+ .press .activityTables .bookStory{grid-template-columns:23% 1fr;align-items:start}
+ .press .welcome .place .hours{font-size:13px;word-break:keep-all}
+}
+@media(max-width:380px){
+ .press .activityTables .eventGroup .eventline{grid-template-columns:3.85em minmax(0,1fr) auto;gap:6px}
+ .press .activityTables .eventline b:lang(ja){text-wrap:balance}
+.press .activityTables .eventline time{font-size:14px}
+ #page .eventdetail .dayChoice .key{min-width:4.3em;font-size:13px;padding-inline:3px}
+}

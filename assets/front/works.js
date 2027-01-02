@@ -715,7 +715,7 @@ const workGallery=(()=>{
      <div class="directoryList">${tabs().map(([key,label],i)=>`<a href="${path(key)}" class="directoryLink"><span class="directoryIndex">0${i+1}</span><span class="directoryCaption"><strong>${label}</strong><span>${subtitles[i]}</span></span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`
  }
  const showroomInvite=()=>`<section class="showroomInvite"><div><span class="folioEyebrow">WORK WITH US</span><h2>${l('함께 만들고 싶은 책이 있나요?','一緒につくりたい本はありますか？','Have a book you’d like to make?')}</h2><p>${l('교육 기획부터 글쓰기, 편집·디자인, 책 제작까지 필요한 협업 범위를 함께 이야기해요.','教育企画、文章、編集・デザイン、製本まで、ご相談ください。','Let’s discuss the scope of your project, from educational planning and writing to editorial design and book production.')}</p></div>${buttons('contact',l('협업 문의','連携のご相談','Discuss a collaboration')+' ↗','textLink')}</section>`
- const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 안내','集まりの案内','Programmes')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} ↗</a></nav>`
+ const showroomPortal=()=>`<nav class="showroomPortal" aria-label="${l('온라인 책방 둘러보기','オンライン書店を巡る','Explore the online bookshop')}"><span>${l('개띠랑 온라인 책방','Gaeddirang オンライン書店','Gaeddirang online bookshop')}</span><a href="#shelf/${languages[lang]}">${l('책장','本棚','Books')}</a><a href="#board/${languages[lang]}">${l('모임 안내','集まりの案内','Programmes')}</a><a href="/#home/${languages[lang]}">${l('홈','ホーム','Home')} →</a></nav>`
 
  const archiveImage=id=>'/assets/program-archive/'+id+'.webp'
  function studioArchive(){
@@ -735,15 +735,53 @@ const workGallery=(()=>{
     ['ai-writing',7,'ai','224401746381',9,l('기쁨과 화, 슬픔과 즐거움에 대해 직접 쓴 글을 AI와 함께 다듬는 모임입니다.','喜怒哀楽について自分で書いた文章を、AIとともに推敲します。','Writers draft their own stories of joy, anger, sorrow and delight, then use AI to help revise them.')],
    ]
    return rows.map(([id,i,art,source,m,body,review,photos=[]])=>{
-    const title=i<0?walk.title:txt(catalog.past[i])
+    const title=i<0?l(walk.title,'散歩と文章・第3期','Walk and write · Group 3'):txt(catalog.past[i])
     const date=art==='books'?l('2026년 10–12월','2026年10〜12月','Oct–Dec 2026'):l('2026년 '+m+'월','2026年'+m+'月',({9:'Sep',11:'Nov',12:'Dec'})[m]+' 2026')
     const url=n=>'https://blog.naver.com/gaeddirang085/'+n
-    return {...(i<0?walk:{}),id,key:'programs',title,ko:i<0,year:2026,art:archiveImage(art),review,date,body,
+    return {...(i<0?walk:{}),id,key:'programs',title,ko:false,originalTitle:i<0?walk.title:catalog.past[i][0],year:2026,art:archiveImage(art),review,date,body,
      partner:i<0?walk.partner:l('개띠랑 프로그램 기록','Gaeddirangのプログラム記録','Gaeddirang programme archive'),
      photos:[[archiveImage(art),title+' · '+feed,feed]],records:photos.map(([k,t])=>[archiveImage(k),t,t]),
      links:[...(review?[[url(review),l('모임 후기 읽기','開催レポート','Read the report')]]:[]),[url(source),l('당시 공지 원문','当時のお知らせ','Original post')]],
     }
    })
+ }
+ // Only use reports already published in the programme archive.
+ const seriesReports={
+   'walk-and-write-3-review':'walk-and-write-4',
+   'make-my-book-1':'make-my-book-second-2027'
+ }
+ function reportDay(id,day){
+   const e=catalog.events.find(e=>e.slug===seriesReports[id])
+   return e?.sessions.some(s=>s.date===day)?day:''
+ }
+ function returnToMeeting(id,day){
+   const e=catalog.events.find(e=>e.slug===seriesReports[id])
+   if(!e)return ''
+   const suffix=reportDay(id,day)?'/'+day:''
+   return `<a class="reportSchedule" href="/#home/${languages[lang]}/${e.slug}${suffix}"><span>${txt(e.title)}</span><span>${l('일정 보기','日程を見る','See dates')} →</span></a>`
+ }
+ function reportCard(x,compact=false,day=''){
+   const walk=x.id==='walk-and-write-3-review'
+   const title=x.title
+   const story=walk?l('회양목 열매가 벌어지면 작은 부엉이를 닮습니다. 겨울 호숫가에서 주운 자연의 조각을 작은 책에 담았어요.','ツゲの実が開くと、小さなフクロウのよう。冬の湖畔で見つけた自然のかけらを、小さな本にまとめました。','An open boxwood pod looks like a tiny owl. On a winter walk by the lake, we gathered little finds and made them into books.'):
+     l('여섯 주 동안 원고를 다듬고 표지와 본문을 만들었어요. 12월 4일, 책공방에 모여 인쇄를 마친 책을 처음 펼쳤습니다.','原稿を推敲し、表紙と本文をデザインした6週間。12月4日、工房で刷り上がった本を初めて開きました。','After six weeks of editing and designing pages and covers, the group met at the studio on 4 December to open their freshly printed books.')
+   const images=walk?x.records.map(([url,alt])=>`<img src="${url}" alt="${alt}" loading="lazy">`).join(''):`<img src="${x.art}" alt="${l('1기 당시 홍보물','第1期の告知','Original Group 1 poster')}" loading="lazy">`
+   return `<a class="studioStory ${walk?'walkStory':'bookStory'}" href="/bookshop/${path('programs',x.id)}${reportDay(x.id,day)?'/'+day:''}">
+     <span class="storyArt">${images}</span>
+     <span class="storyText"><small>${x.date} · ${l('모임 후기','開催レポート','Workshop report')}</small><strong>${title} <i aria-hidden="true">→</i></strong>
+     ${compact?'':'<span>'+story+'</span>'}</span></a>`
+ }
+ function studioStories(){
+   const stories=studioArchive().filter(x=>x.review&&seriesReports[x.id])
+   return `<section class="studioStories"><div class="sectionhead">
+     <h2>${icontext('pencil',l('지난 모임에서','工房の記録','Workshop stories'))}</h2>
+     <a class="benchLink" href="/bookshop/${path('programs')}">${l('전체 기록','記録一覧','Archive')} →</a>
+    </div>${stories.map(x=>reportCard(x)).join('')}</section>`
+ }
+ function relatedReport(slug,day){
+   const id=Object.keys(seriesReports).find(id=>seriesReports[id]===slug)
+   if(!id)return ''
+   return reportCard(studioArchive().find(x=>x.id===id),true,day)
  }
  const pastNote=()=>l('종료된 모임입니다. 홍보물의 날짜·금액·신청 안내는 당시 기준입니다.','終了したプログラムです。画像内の日程・料金・申込情報は当時のものです。','These programmes have ended. Dates, fees and registration details on the posters are historical.')
  function studioWall(items){
@@ -802,7 +840,7 @@ const workGallery=(()=>{
    const url=path(target.kind==='card'?'press':'design',next===seriesSlug?'editions':next)
    return `<a class="companion" href="${url}"><small>${l('이어 보기','あわせて見る','Explore next')}</small><strong lang="ko">${target.title}</strong><span aria-hidden="true">→</span></a>`
  }
- function detail(x){
+ function detail(x,day){
    const bookInfo=x.book==null?'':`<div class="workActions">
      ${buttons('book'+x.book,l('책장에서 보기','本棚で見る','View on shelf'),'textLink')}
      ${buyLink(catalog.books[x.book])}
@@ -811,7 +849,7 @@ const workGallery=(()=>{
    const makers=x.people?`<div class="caseTeam"><h4>${l('함께 만든 사람들','一緒に作った人たち','Who made it')}</h4>${creditRows(x.people,'makers')}</div>`:''
    return `<article class="caseEntry${x.photos?'':' typeOnly'}" data-project="${x.id}">
      <div class="caseTitle"><div class="casePartner">${labelFor(x)}</div>
-       <h2${x.ko?' lang="ko"':''}>${x.title}</h2>${x.key==='programs'?`<p class="archiveWarning">${pastNote()}</p>`:''}</div>
+       <h2${x.ko?' lang="ko"':''}>${x.title}</h2>${x.key==='programs'?`${lang&&x.originalTitle?'<p class="programmeOriginal" lang="ko">'+x.originalTitle+'</p>':''}<p class="archiveWarning">${pastNote()}</p>${returnToMeeting(x.id,day)}`:''}</div>
      ${x.photos?caseExhibition(x):''}
      <div class="caseText">
       <p>${x.body}</p>
@@ -849,14 +887,14 @@ const workGallery=(()=>{
      ${step(1,l('다음 작업','次の作品','Next project'))}
    </nav>`
  }
- function render(project,fromShowroom=false,filter="all"){
+ function render(project,fromShowroom=false,filter="all",day=""){
    const pager=project&&fromShowroom?projectPager(project,filter):''
 
    const items=itemsFor(category)
    const overview=category==='all'
    const tab=overview?'all':group(category)
    const work=items.find(x=>x.id===project)
-   const inquiry=buttons('contact',l('제작 문의','制作のご相談','Work with us')+' ↗','textLink')
+   const inquiry=buttons('contact',l('제작 문의','制作のご相談','Work with us')+' →','textLink')
    const title=l('개띠랑의 책과 활동','Gaeddirang の本と活動','Gaeddirang’s books & activities')
    const lead=l('책을 읽고 쓰고 만드는 작은 문화공간','本を読み、書き、つくる小さな文化の場','A small cultural space to read, write and make books')
    const heading=work?`<div class="workBreadcrumb"><a href="${path('all')}">${title}</a><span aria-hidden="true">/</span><a class="workReturn" href="${path(tab)}">${tabName(tab)}</a></div>`:
@@ -866,11 +904,11 @@ const workGallery=(()=>{
    return `<div class="galleryView">
      ${pager||showroomPortal()+`<div class="galleryHead">${heading}${inquiry}</div>`}
      ${work?'':nav}
-     <div class="collections" data-collection="${tab}">${work?detail(work):overview?activityGuide()+showroom(filter)+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
+     <div class="collections" data-collection="${tab}">${work?detail(work,day):overview?activityGuide()+showroom(filter)+showroomDirectory()+showroomInvite():`<h2 class="collectionTitle">${tabName(tab)}</h2>`+collection(items)+showroomInvite()}</div>
      ${pager?`<div class="projectEnd">${inquiry}${pager}${showroomPortal()}</div>`:''}
    </div>`
  }
 
  const binding=(art,alt="",flat=false)=>displayArt({art,key:"design"},"lazy",flat).replaceAll("<span","<i").replaceAll("</span>","</i>").replace('class="book34','role="img" aria-label="'+alt+'" class="book34')
- return {showroom,binding,frontCover:(art,alt)=>binding(art,alt,true),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
+ return {studioStories,relatedReport,reportDay,showroom,binding,frontCover:(art,alt)=>binding(art,alt,true),render,entrance,byAuthor,credit,enlarge,select,current,activityGuide,worksLabel}
 })()

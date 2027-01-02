@@ -1,16 +1,40 @@
 let historyStack=[],returnFocus=null, shelf='books', visitDate=''
 const $ui=q=>page.querySelector(q)
-const stateOfPage=()=>({mode:activeView,visitDate,scroll:$ui('.inside')?.scrollTop||0,act:document.activeElement?.dataset.act,shelf})
-function openView(id,{replace=false,focus=null,scroll=0,date}={}){
+const stateOfPage=(trigger=document.activeElement)=>({mode:activeView,visitDate,scroll:$ui('.inside')?.scrollTop||0,act:trigger?.dataset.act,shelf})
+// A language switch or schedule change can replace the opener while the dialog is open.
+// Match within its original section: the header, hero and agenda share some actions.
+function openerFor(view,trigger){
+ if(front.contains(trigger)&&trigger.matches('button,a'))return trigger
+ if(window.shopTour)return front.querySelector('[data-tour="info"]')||front.querySelector('#display')
+ return front.querySelector('.ourdates [data-act="'+view+'"]')||
+   front.querySelector('[data-act="'+view+'"]')||front.querySelector('[data-act="events"]')
+}
+function currentOpener(){
+ if(returnFocus?.isConnected)return returnFocus
+ const act=returnFocus?.dataset.act,tour=returnFocus?.dataset.tour
+ if(tour)return front.querySelector('[data-tour="'+tour+'"]')
+ const section=returnFocus?.closest('header,.ourdates,.tools,.connections,.welcome')
+ const scope=section?.tagName==='HEADER'?'header':section?.classList[0]?'.'+section.classList[0]:''
+ const button=scope&&act&&front.querySelector(scope+' [data-act="'+act+'"]')
+ return button||(scope==='.ourdates'&&front.querySelector('.ourdates button'))||openerFor(act, null)
+}
+function restoreOpener(){
+ const next=currentOpener()
+ if(!next)return
+ next.focus({preventScroll:true})
+ const box=next.getBoundingClientRect()
+ if(box.top<5||box.bottom>innerHeight-5)next.scrollIntoView({block:'center',behavior:'instant'})
+}
+function openView(id,{replace=false,focus=null,scroll=0,date,trigger=document.activeElement}={}){
  if(id==='events'&&!page.open)id=preferredTab()
  if(!page.open){
-   returnFocus=document.activeElement
+   returnFocus=openerFor(id,trigger)
    historyStack=[]
    if(/^book\d+$/.test(id))shelf='books'
  }else if(!replace && id!==activeView){
    const i=historyStack.findIndex(entry=>entry.mode===id)
    if(i>=0)historyStack.length=i
-   else historyStack.push(stateOfPage())
+   else historyStack.push(stateOfPage(trigger))
  }
  const detail=/^event\d+$/.test(id)?catalog.events[Number(id.slice(5))]:null
  const pick=date??(page.open&&activeView==='calendar'?gdCalendar.selectedDay():replace&&id===activeView?visitDate:'')
@@ -33,10 +57,18 @@ function previous(){
  shelf=last.shelf
  openView(last.mode,{replace:true,focus:last.act,scroll:last.scroll,date:last.visitDate})
 }
+// Escape from an agenda item returns to its row, just like the back arrow.
+page.addEventListener('cancel',event=>{
+ const parent=historyStack.at(-1)?.mode
+ if(/^event\d+$/.test(activeView)&&(eventTabs.includes(parent)||parent==='calendar')){
+   event.preventDefault()
+   previous()
+ }
+})
 page.addEventListener('close',()=>{
  if(page.open)return
- const next=returnFocus?.isConnected?returnFocus:front.querySelector('[data-act="lang'+lang+'"]')
- next?.focus({preventScroll:true})
+ restoreOpener()
+ returnFocus=null
  activeView='';page.replaceChildren();historyStack=[]
  saveRoute()
 })
@@ -75,10 +107,9 @@ document.addEventListener('click',ev=>{
  if(a==='take')return getTakeaway(b)
  if(/^mark\d+$/.test(a))return togglePick(Number(a.slice(4)))
  if(a.startsWith('lang')){
-   const prev=page.open?stateOfPage():null, focus=returnFocus?.dataset.act
+   const prev=page.open?stateOfPage():null
    lang=Number(a.slice(4));render();saveRoute()
    if(prev){
-    returnFocus=front.querySelector('[data-act="'+focus+'"]')||front.querySelector('[data-act="lang'+lang+'"]')
     openView(activeView,{replace:true,focus:a,scroll:prev.scroll})
    }else front.querySelector('[data-act="'+a+'"]').focus({preventScroll:true})
    return
@@ -101,10 +132,10 @@ document.addEventListener('click',ev=>{
    nextGeneralPrompt()
    return openView('write',{replace:true,focus:a})
  }
- if(a==='eventList')return openView(preferredTab())
+ if(a==='eventList')return openView(preferredTab(),{trigger:b})
  if(a==='returnShelf')return openView(shelf)
  const sameTabs=page.open&&((caseIds.slice(1,4).includes(a)&&caseIds.slice(1,4).includes(activeView))||(isList(a)&&isList(activeView))||(eventTabs.includes(activeView)&&eventTabs.includes(a)))
- openView(a,{replace:sameTabs,focus:sameTabs?a:null})
+ openView(a,{replace:sameTabs,focus:sameTabs?a:null,trigger:b})
 })
 page.addEventListener('click',e=>{
  if(e.target!==page)return
